@@ -41,7 +41,7 @@ export default async function PortalLayout({ children, params }: Props) {
 
   return (
     <div className="min-h-dvh">
-      <a href="#portal-main" className="sr-only-focusable fixed left-2 top-2 z-50 rounded bg-electric px-3 py-2">{t('nav.skip')}</a>
+      <a href="#portal-main" className="sr-only-focusable fixed left-2 top-2 z-50 rounded bg-action px-3 py-2">{t('nav.skip')}</a>
       <header className="border-b border-line bg-night-950/80">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 lg:px-8">
           <div className="flex items-center gap-3">

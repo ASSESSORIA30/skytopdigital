@@ -102,7 +102,7 @@ export function Header() {
 
         <div className="relative z-10 flex items-center gap-2">
           {languageLink}
-          <Link href="/configurador" className="hidden rounded-full bg-electric px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-electric-400 sm:inline-flex">
+          <Link href="/configurador" className="hidden rounded-full bg-action px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-action-hover sm:inline-flex">
             {t('cta')}
           </Link>
           <button
@@ -143,7 +143,7 @@ export function Header() {
             </li>
           </ul>
           <div className="mt-10 space-y-3">
-            <Link href="/configurador" className="flex w-full items-center justify-center rounded-full bg-electric px-6 py-4 font-medium text-white">
+            <Link href="/configurador" className="flex w-full items-center justify-center rounded-full bg-action px-6 py-4 font-medium text-white">
               {t('cta')}
             </Link>
             <Link href="/area-client" className="block text-center text-sm text-mist underline-offset-4 hover:underline">

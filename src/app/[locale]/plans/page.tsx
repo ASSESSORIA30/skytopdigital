@@ -81,7 +81,7 @@ export default async function PlansPage({ params }: { params: Promise<{ locale: 
           <div className="mt-14 rounded-xl border border-line p-7">
             <h3 className="text-xl font-semibold">{t('customTitle')}</h3>
             <p className="mt-2 text-mist">{t('customText')}</p>
-            <Link href="/configurador" className="mt-5 inline-flex rounded-full bg-electric px-6 py-3 font-medium text-white hover:bg-electric-400">{tc('cta.configure')}</Link>
+            <Link href="/configurador" className="mt-5 inline-flex rounded-full bg-action px-6 py-3 font-medium text-white hover:bg-action-hover">{tc('cta.configure')}</Link>
           </div>
         </div>
       </section>

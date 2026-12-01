@@ -113,7 +113,7 @@ export default async function ServicePage({ params }: { params: Params }) {
 
       <section className="border-t border-line py-16">
         <div className="container-site flex flex-wrap items-center justify-between gap-6">
-          <Link href="/configurador" className="rounded-full bg-electric px-7 py-4 font-medium text-white hover:bg-electric-400">{tc('cta.configure')}</Link>
+          <Link href="/configurador" className="rounded-full bg-action px-7 py-4 font-medium text-white hover:bg-action-hover">{tc('cta.configure')}</Link>
           <Link href={{ pathname: '/serveis/[slug]', params: { slug: next.slug[locale] } }} className="group text-right">
             <span className="block text-sm text-mist">{t('nextService')}</span>
             <span className="wdth-expanded text-3xl font-bold group-hover:text-cyan-200">{next.short[locale]}</span>

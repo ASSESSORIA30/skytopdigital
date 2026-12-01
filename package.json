@@ -15,7 +15,8 @@
     "test": "vitest run",
     "test:e2e": "playwright test --trace off",
     "test:db": "node supabase/tests/rls.test.mjs",
-    "brand:build": "node scripts/build-logo.mjs"
+    "brand:build": "node scripts/build-logo.mjs",
+    "test:all": "npm run typecheck && npm test && npm run test:db && node scripts/check-messages.mjs"
   },
   "dependencies": {
     "@ai-sdk/react": "^4.0.192",

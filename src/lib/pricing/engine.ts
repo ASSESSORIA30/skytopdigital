@@ -66,6 +66,12 @@ export interface Quote {
 }
 
 const BUSINESS_360_EQUIVALENT = ['web-signature', 'crm', 'automation', 'ai-web-agent'];
+/** What Business 360 includes per unit. Selections above these quantities are not covered by the bundle. */
+const BUSINESS_360_INCLUDES: Record<string, Record<string, number>> = {
+  crm: { users: 3 },
+  automation: { workflows: 2 },
+  'ai-web-agent': { conversation_packs: 1 },
+};
 
 function requirementMet(requirement: string, selected: Set<string>) {
   return requirement.split('|').some((id) => selected.has(id));
@@ -166,7 +172,11 @@ export function computeQuote(input: QuoteInput, catalog: Catalog, now: Date = ne
   if (bundle?.active && !seen.has('business-360')) {
     const hasWeb = ['web-premium', 'web-signature'].some((id) => seen.has(id));
     const covered = BUSINESS_360_EQUIVALENT.filter((id) => seen.has(id) || (id === 'web-signature' && hasWeb));
-    if (covered.length >= 3) {
+    // Only suggest it when the bundle really covers the selected quantities (honest saving).
+    const fits = parsed.items.every((item) =>
+      Object.entries(BUSINESS_360_INCLUDES[item.productId] ?? {}).every(([unit, max]) => (item.units?.[unit] ?? 0) <= max),
+    );
+    if (covered.length >= 3 && fits) {
       const replaced = lines.filter((l) => BUSINESS_360_EQUIVALENT.includes(l.productId) || l.productId === 'web-premium');
       const replacedCost = replaced.reduce((s, l) => s + l.monthlyCents, 0);
       if (replacedCost > bundle.monthlyPriceCents) {

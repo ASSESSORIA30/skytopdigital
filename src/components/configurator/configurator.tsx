@@ -122,7 +122,7 @@ export function Configurator({ catalog, bookingUrl, preselect }: { catalog: Cata
                   className="group w-full text-left disabled:cursor-default"
                 >
                   <span className={`block h-1 rounded-full transition-colors duration-500 ${i <= step ? 'bg-cyan' : 'bg-line-strong'}`} />
-                  <span className={`mt-2 hidden text-xs sm:block ${i === step ? 'text-ice' : 'text-mist-600'}`}>{t(`steps.${s}`)}</span>
+                  <span className={`mt-2 block text-xs max-sm:sr-only ${i === step ? 'text-ice' : 'text-mist-600'}`}>{t(`steps.${s}`)}</span>
                 </button>
               </li>
             ))}
@@ -224,7 +224,7 @@ export function Configurator({ catalog, bookingUrl, preselect }: { catalog: Cata
             <button type="button" onClick={() => go(step - 1)} disabled={step === 0} className="min-h-11 rounded-full px-5 text-mist hover:text-ice disabled:invisible">
               {t('back')}
             </button>
-            <button type="button" onClick={() => go(step + 1)} className="min-h-12 rounded-full bg-electric px-7 font-medium text-white hover:bg-electric-400">
+            <button type="button" onClick={() => go(step + 1)} className="min-h-12 rounded-full bg-action px-7 font-medium text-white hover:bg-action-hover">
               {t('next')}
               <span className="sr-only">: {t(`steps.${STEPS[step + 1]}`)}</span>
             </button>
@@ -478,7 +478,8 @@ function StepSend({ answers, items, bookingUrl, onReset }: { answers: Answers; i
         body: JSON.stringify({
           locale,
           contact: { ...contact, website: answers.website ?? '' },
-          answers,
+          // budgetMonthlyCents: upper bound of the chosen band, read by the AI qualification.
+          answers: { ...answers, budgetMonthlyCents: answers.budget ? (budgetCeilingCents[answers.budget] ?? undefined) : undefined },
           items,
           consents: { privacy: true, commercialEmail: consents.commercialEmail, whatsapp: consents.whatsapp },
           booking: preferredSlots.length ? { preferredSlots, channel } : undefined,
@@ -523,7 +524,7 @@ function StepSend({ answers, items, bookingUrl, onReset }: { answers: Answers; i
         <p className="mt-3 text-lg text-mist">{t('done.text', { name: result.name })}</p>
         {result.demo ? <p className="mt-3 text-sm text-warning">{t('done.demo')}</p> : null}
         <div className="mt-8 flex flex-wrap gap-3">
-          <button type="button" onClick={downloadPdf} disabled={pdf === 'loading'} className="rounded-full bg-electric px-6 py-3.5 font-medium text-white hover:bg-electric-400 disabled:opacity-60">
+          <button type="button" onClick={downloadPdf} disabled={pdf === 'loading'} className="rounded-full bg-action px-6 py-3.5 font-medium text-white hover:bg-action-hover disabled:opacity-60">
             {pdf === 'loading' ? t('done.pdfLoading') : t('done.pdf')}
           </button>
           {result.proposalToken ? (
@@ -606,7 +607,7 @@ function StepSend({ answers, items, bookingUrl, onReset }: { answers: Answers; i
         </div>
       </fieldset>
 
-      <button type="submit" disabled={status === 'sending'} className="mt-10 min-h-14 w-full rounded-full bg-electric px-8 text-lg font-medium text-white hover:bg-electric-400 disabled:opacity-60 sm:w-auto">
+      <button type="submit" disabled={status === 'sending'} className="mt-10 min-h-14 w-full rounded-full bg-action px-8 text-lg font-medium text-white hover:bg-action-hover disabled:opacity-60 sm:w-auto">
         {status === 'sending' ? t('send.sending') : t('send.submit')}
       </button>
       {status === 'error' ? <p role="alert" className="mt-4 text-danger">{t('send.error')}</p> : null}

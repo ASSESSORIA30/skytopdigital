@@ -213,7 +213,7 @@ export function AdvisorChat({ locale, context, onSuggestItems }: AdvisorChatProp
                               onSuggestItems(out.items);
                               setApplied(key);
                             }}
-                            className="rounded-md bg-electric px-3 py-1.5 text-xs font-medium text-white hover:bg-electric-400 focus-visible:outline-2 focus-visible:outline-cyan"
+                            className="rounded-md bg-action px-3 py-1.5 text-xs font-medium text-white hover:bg-action-hover focus-visible:outline-2 focus-visible:outline-cyan"
                           >
                             {applied === key ? t('quote.applied') : t('quote.apply')}
                           </button>
@@ -289,7 +289,7 @@ export function AdvisorChat({ locale, context, onSuggestItems }: AdvisorChatProp
             <button
               type="submit"
               disabled={!input.trim() || limitReached || unavailable}
-              className="min-h-10 rounded-md bg-electric px-4 text-sm font-medium text-white hover:bg-electric-400 disabled:cursor-not-allowed disabled:opacity-50"
+              className="min-h-10 rounded-md bg-action px-4 text-sm font-medium text-white hover:bg-action-hover disabled:cursor-not-allowed disabled:opacity-50"
             >
               {t('send')}
             </button>

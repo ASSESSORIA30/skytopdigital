@@ -74,7 +74,7 @@ export function MiniBuilder({ catalog }: { catalog: Catalog }) {
           <span className="text-xl font-normal text-mist">{tp('perMonth')}</span>
         </p>
         <p className="mt-3 text-sm text-mist-600">{t('hint')}</p>
-        <Link href="/configurador" className="mt-6 inline-flex w-full items-center justify-center rounded-full bg-electric px-6 py-4 font-medium text-white hover:bg-electric-400">
+        <Link href="/configurador" className="mt-6 inline-flex w-full items-center justify-center rounded-full bg-action px-6 py-4 font-medium text-white hover:bg-action-hover">
           {t('start')}
         </Link>
       </div>

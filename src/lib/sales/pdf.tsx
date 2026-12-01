@@ -90,7 +90,7 @@ const s = StyleSheet.create({
   header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', borderBottomWidth: 1, borderBottomColor: C.line, paddingBottom: 14, marginBottom: 18 },
   brand: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   meta: { textAlign: 'right', fontSize: 8.5, color: C.mist },
-  h1: { fontSize: 20, fontFamily: 'Helvetica-Bold', color: C.navy, marginBottom: 4 },
+  h1: { fontSize: 20, lineHeight: 1.25, fontFamily: 'Helvetica-Bold', color: C.navy, marginBottom: 6 },
   h2: { fontSize: 11, fontFamily: 'Helvetica-Bold', color: C.navy, marginTop: 18, marginBottom: 6, textTransform: 'uppercase', letterSpacing: 0.6 },
   muted: { color: C.mist },
   box: { backgroundColor: C.soft, borderRadius: 4, padding: 10 },

@@ -34,7 +34,13 @@ export default async function ProjectPage({ params }: { params: Params }) {
       <header className="pt-[calc(var(--header-h)+4rem)]">
         <div className="container-site">
           <Link href="/projectes" className="text-sm text-cyan hover:text-ice">{t('back')}</Link>
-          <h1 className="wdth-expanded mt-6 font-extrabold tracking-[-0.03em] [font-size:var(--text-display)] [line-height:var(--text-display--line-height)]">{p.name}</h1>
+          <h1
+            className="wdth-expanded mt-6 font-extrabold tracking-[-0.03em] [line-height:var(--text-display--line-height)]"
+            // The longest word must fit the viewport: giant type, never horizontal scroll.
+            style={{ fontSize: `min(var(--text-display), calc((100vw - 3rem) / ${(Math.max(...p.name.split(' ').map((w) => w.length)) * 0.86).toFixed(2)}))` }}
+          >
+            {p.name}
+          </h1>
           <dl className="mt-10 grid max-w-3xl grid-cols-2 gap-6 border-t border-line pt-6 text-sm">
             <div><dt className="text-mist-600">{t('service')}</dt><dd className="mt-1 text-lg">{p.service[locale]}</dd></div>
             <div><dt className="text-mist-600">{t('status')}</dt><dd className="mt-1 text-lg">{tc(`status.${p.status}`)}</dd></div>
@@ -70,7 +76,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
       <section className="border-t border-line py-20">
         <div className="container-site flex flex-wrap items-center justify-between gap-6">
           <h2 className="wdth-semi text-3xl font-semibold">{t('similar')}</h2>
-          <Link href="/configurador" className="rounded-full bg-electric px-7 py-4 font-medium text-white hover:bg-electric-400">{tc('cta.configure')}</Link>
+          <Link href="/configurador" className="rounded-full bg-action px-7 py-4 font-medium text-white hover:bg-action-hover">{tc('cta.configure')}</Link>
         </div>
       </section>
     </article>

@@ -57,7 +57,7 @@ export function Badge({ tone = 'neutral', children }: { tone?: Tone; children: R
 
 type BtnVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
 const btn: Record<BtnVariant, string> = {
-  primary: 'bg-electric text-white hover:bg-electric-400',
+  primary: 'bg-action text-white hover:bg-action-hover',
   secondary: 'border border-line-strong text-ice hover:border-cyan hover:text-cyan',
   ghost: 'text-mist hover:text-ice',
   danger: 'border border-danger/50 text-danger hover:bg-danger/10',
@@ -87,7 +87,7 @@ export const inputClass =
 
 export function Table({ head, children }: { head: ReactNode[]; children: ReactNode }) {
   return (
-    <div className="overflow-x-auto rounded-lg border border-line">
+    <div className="overflow-x-auto rounded-lg border border-line" tabIndex={0} role="region" aria-label="Taula">
       <table className="w-full min-w-[640px] text-left text-sm">
         <thead className="bg-night-800 text-xs text-mist">
           <tr>{head.map((h, i) => <th key={i} scope="col" className="px-4 py-3 font-medium">{h}</th>)}</tr>

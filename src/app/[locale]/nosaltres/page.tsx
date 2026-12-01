@@ -38,7 +38,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           <div>
             <h2 id="own-case" className="wdth-expanded font-bold tracking-tight [font-size:var(--text-headline)] [line-height:var(--text-headline--line-height)]">{t('ownCaseTitle')}</h2>
             <p className="mt-6 max-w-[56ch] text-lg text-mist">{t('ownCaseText')}</p>
-            <Link href="/configurador" className="mt-8 inline-flex rounded-full bg-electric px-6 py-3.5 font-medium text-white hover:bg-electric-400">{tc('cta.configure')}</Link>
+            <Link href="/configurador" className="mt-8 inline-flex rounded-full bg-action px-6 py-3.5 font-medium text-white hover:bg-action-hover">{tc('cta.configure')}</Link>
           </div>
           <SkySymbol className="mx-auto w-48 md:w-72" />
         </div>

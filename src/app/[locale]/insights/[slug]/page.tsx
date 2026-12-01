@@ -57,7 +57,7 @@ export default async function InsightPage({ params }: { params: Params }) {
             <h2 className="wdth-semi text-2xl font-semibold">{t('cta')}</h2>
             <p className="mt-1 text-mist">{t('ctaText')}</p>
           </div>
-          <Link href="/configurador" className="rounded-full bg-electric px-6 py-3.5 font-medium text-white hover:bg-electric-400">{tc('cta.configure')}</Link>
+          <Link href="/configurador" className="rounded-full bg-action px-6 py-3.5 font-medium text-white hover:bg-action-hover">{tc('cta.configure')}</Link>
         </div>
       </aside>
       <JsonLd

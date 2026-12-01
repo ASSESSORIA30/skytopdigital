@@ -11,6 +11,7 @@ import { Footer } from '@/components/site/footer';
 import { AlternatesProvider } from '@/components/site/alternates';
 import { SmoothScroll } from '@/components/motion/smooth-scroll';
 import { organizationJsonLd, JsonLd } from '@/lib/seo';
+import { archivo } from '@/fonts';
 import '@/styles/globals.css';
 
 export function generateStaticParams() {
@@ -44,11 +45,11 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   setRequestLocale(locale);
   const t = await getTranslations('common');
   return (
-    <html lang={locale} id="top">
+    <html lang={locale} id="top" className={archivo.variable}>
       <body className="grain">
         <NextIntlClientProvider>
           <AlternatesProvider>
-            <a href="#main" className="sr-only-focusable fixed left-3 top-3 z-[70] rounded-md bg-electric px-4 py-2 text-white">
+            <a href="#main" className="sr-only-focusable fixed left-3 top-3 z-[70] rounded-md bg-action px-4 py-2 text-white">
               {t('skip')}
             </a>
             <Header />

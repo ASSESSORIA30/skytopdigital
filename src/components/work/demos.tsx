@@ -26,20 +26,20 @@ export function CrmDemo({ locale }: { locale: Locale }) {
         <span className="h-2.5 w-2.5 rounded-full bg-line-strong" /><span className="h-2.5 w-2.5 rounded-full bg-line-strong" /><span className="h-2.5 w-2.5 rounded-full bg-line-strong" />
         <span className="ml-3 text-xs text-mist-600">crm.demo</span>
       </div>
-      <div className="grid gap-6 p-5 md:grid-cols-[1fr_1.4fr] md:p-8">
+      <div className="grid gap-6 p-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] md:p-8">
         <div>
           <p className="text-sm text-mist">{locale === 'ca' ? 'Embut de vendes' : 'Embudo de ventas'}</p>
           <ul className="mt-4 space-y-2">
             {stages.map((s, i) => (
               <li key={s} className="flex items-center gap-3 text-sm">
-                <span className="w-28 shrink-0 text-mist">{s}</span>
-                <span className="h-6 rounded bg-electric/70" style={{ width: `${counts[i]! * 9}%` }} />
+                <span className="w-24 shrink-0 text-mist sm:w-28">{s}</span>
+                <span className="min-w-0 flex-1"><span className="block h-6 rounded bg-electric/70" style={{ width: `${counts[i]! * 10}%` }} /></span>
                 <span className="tabular text-ice">{counts[i]}</span>
               </li>
             ))}
           </ul>
         </div>
-        <table className="w-full text-left text-sm">
+        <table className="w-full table-fixed text-left text-sm">
           <caption className="sr-only">{locale === 'ca' ? 'Oportunitats fictícies' : 'Oportunidades ficticias'}</caption>
           <thead className="text-xs text-mist-600"><tr><th className="pb-2 font-normal">{locale === 'ca' ? 'Client' : 'Cliente'}</th><th className="pb-2 font-normal">{locale === 'ca' ? 'Estat' : 'Estado'}</th><th className="pb-2 text-right font-normal">{locale === 'ca' ? 'Quota/mes' : 'Cuota/mes'}</th></tr></thead>
           <tbody className="divide-y divide-line">
@@ -70,7 +70,7 @@ export function AiDemo({ locale }: { locale: Locale }) {
     <figure className="mx-auto max-w-xl rounded-xl border border-line-strong bg-night-950 p-5">
       <ul className="space-y-3">
         {msgs.map((m, i) => (
-          <li key={i} className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm ${m.me ? 'ml-auto bg-electric text-white' : 'bg-night-800 text-ice'}`}>{m.t}</li>
+          <li key={i} className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm ${m.me ? 'ml-auto bg-action text-white' : 'bg-night-800 text-ice'}`}>{m.t}</li>
         ))}
       </ul>
     </figure>

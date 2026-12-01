@@ -31,7 +31,7 @@ export default async function WorkPage({ params }: { params: Promise<{ locale: L
                 </div>
                 <div className="mt-5 flex items-start justify-between gap-4">
                   <div>
-                    <h2 className="wdth-expanded text-3xl font-bold tracking-tight">{p.name}</h2>
+                    <h2 className="wdth-expanded text-2xl font-bold tracking-tight sm:text-3xl">{p.name}</h2>
                     <p className="mt-1 text-mist">{p.service[locale]}</p>
                   </div>
                   <span className="shrink-0 rounded-full border border-line-strong px-3 py-1 text-xs text-mist">{tc(`status.${p.status}`)}</span>

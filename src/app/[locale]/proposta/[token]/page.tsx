@@ -10,11 +10,6 @@ import { DEMO_PROPOSAL_TOKEN, demoProposal } from '@/lib/demo/sales';
 import { getProposalByToken, recordProposalView, type PublicProposal } from '@/lib/sales/proposals';
 import { AcceptanceForm } from './acceptance-form';
 
-export const metadata: Metadata = {
-  robots: { index: false, follow: false, nocache: true },
-  referrer: 'no-referrer',
-};
-
 type Params = Promise<{ locale: string; token: string }>;
 
 async function load(token: string, locale: 'ca' | 'es'): Promise<{ p: PublicProposal; demo: boolean } | null> {
@@ -26,7 +21,7 @@ async function load(token: string, locale: 'ca' | 'es'): Promise<{ p: PublicProp
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'advisor' });
-  return { title: t('proposal.metaTitle'), robots: { index: false, follow: false } };
+  return { title: t('proposal.metaTitle'), robots: { index: false, follow: false, nocache: true }, referrer: 'no-referrer' };
 }
 
 export default async function ProposalPage({ params }: { params: Params }) {
@@ -53,21 +48,14 @@ export default async function ProposalPage({ params }: { params: Params }) {
 
   return (
     <div className="min-h-dvh bg-night-900 text-ice">
-      <header className="border-b border-line">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-5 py-4">
-          <img src="/brand/logo-dark-bg.svg" alt="SkyTopDigital" width={120} height={145} className="h-10 w-auto" />
-          <p className="tabular text-sm text-mist">{p.number}</p>
-        </div>
-      </header>
-
-      <main id="main" className="mx-auto max-w-5xl px-5 py-10 sm:py-14">
+      <div className="mx-auto max-w-5xl px-5 py-10 sm:py-14">
         {demo ? (
           <p role="status" className="mb-6 rounded-md border border-warning/40 bg-warning/5 px-4 py-2 text-sm text-warning">
             {t('proposal.demo')}
           </p>
         ) : null}
 
-        <p className="text-sm uppercase tracking-[0.18em] text-cyan">{t('proposal.eyebrow')}</p>
+        <p className="text-sm uppercase tracking-[0.18em] text-cyan">{t('proposal.eyebrow')} · <span className="tabular">{p.number}</span></p>
         <h1 className="wdth-expanded mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">{p.title}</h1>
         <p className="mt-3 text-mist">
           {t('proposal.for', { name: p.contact.name })}
@@ -93,7 +81,7 @@ export default async function ProposalPage({ params }: { params: Params }) {
 
         <section aria-labelledby="services" className="mt-10">
           <h2 id="services" className="wdth-semi text-xl font-semibold">{t('proposal.services')}</h2>
-          <div className="mt-4 overflow-x-auto rounded-lg border border-line">
+          <div className="mt-4 overflow-x-auto rounded-lg border border-line" tabIndex={0} role="region" aria-label={locale === 'es' ? 'Servicios de la propuesta' : 'Serveis de la proposta'}>
             <table className="w-full min-w-[560px] text-left text-sm">
               <caption className="sr-only">{t('proposal.tableCaption')}</caption>
               <thead className="bg-night-800 text-xs text-mist">
@@ -192,7 +180,7 @@ export default async function ProposalPage({ params }: { params: Params }) {
             <AcceptanceForm token={p.token} locale={locale} demo={demo} />
           </section>
         ) : null}
-      </main>
+      </div>
     </div>
   );
 }

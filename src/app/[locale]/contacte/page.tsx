@@ -28,7 +28,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
         <aside className="self-start rounded-2xl border border-line p-8 lg:sticky lg:top-[calc(var(--header-h)+2rem)]">
           <h2 className="text-xl font-semibold">{t('configureTitle')}</h2>
           <p className="mt-2 text-mist">{t('configureText')}</p>
-          <Link href="/configurador" className="mt-6 inline-flex rounded-full bg-electric px-6 py-3 font-medium text-white hover:bg-electric-400">{tc('cta.configure')}</Link>
+          <Link href="/configurador" className="mt-6 inline-flex rounded-full bg-action px-6 py-3 font-medium text-white hover:bg-action-hover">{tc('cta.configure')}</Link>
         </aside>
       </div>
     </>

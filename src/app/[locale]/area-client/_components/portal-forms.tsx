@@ -173,7 +173,7 @@ export function UploadForm({ clientId, disabled }: { clientId: string; disabled?
       <button
         type="submit"
         disabled={disabled || busy}
-        className="inline-flex min-h-10 items-center justify-center rounded-md bg-electric px-4 text-sm font-medium text-white hover:bg-electric-400 disabled:cursor-not-allowed disabled:opacity-50"
+        className="inline-flex min-h-10 items-center justify-center rounded-md bg-action px-4 text-sm font-medium text-white hover:bg-action-hover disabled:cursor-not-allowed disabled:opacity-50"
       >
         {busy ? t('documents.uploading') : t('documents.upload')}
       </button>

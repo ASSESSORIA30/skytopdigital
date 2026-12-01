@@ -35,7 +35,7 @@ export async function PlanSpec({ product, locale, featured }: { product: Product
       ) : null}
       <Link
         href={{ pathname: '/configurador', query: { p: product.id } }}
-        className={`mt-6 inline-flex items-center justify-center rounded-full px-5 py-3 text-sm font-medium ${featured ? 'bg-electric text-white hover:bg-electric-400' : 'border border-line-strong hover:border-cyan hover:text-cyan'}`}
+        className={`mt-6 inline-flex items-center justify-center rounded-full px-5 py-3 text-sm font-medium ${featured ? 'bg-action text-white hover:bg-action-hover' : 'border border-line-strong hover:border-cyan hover:text-cyan'}`}
       >
         {tp('choose', { name: product.name[locale] })}
       </Link>

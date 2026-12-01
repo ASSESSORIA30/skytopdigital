@@ -88,6 +88,13 @@ describe('computeQuote', () => {
     expect(r.suggestions[0]?.savingCents).toBe(14900 + 9900 + 2900 + 3900 - 24900);
   });
 
+  it('does not suggest Business 360 when quantities exceed what it includes', () => {
+    const r = q([{ productId: 'web-premium' }, { productId: 'crm' }, { productId: 'automation', units: { workflows: 3 } }, { productId: 'ai-web-agent' }]);
+    expect(r.suggestions).toEqual([]);
+    const ok = q([{ productId: 'web-premium' }, { productId: 'crm', units: { users: 3 } }, { productId: 'automation', units: { workflows: 2 } }, { productId: 'ai-web-agent' }]);
+    expect(ok.suggestions[0]?.productId).toBe('business-360');
+  });
+
   it('marks from-prices as indicative', () => {
     expect(q([{ productId: 'software' }]).indicative).toBe(true);
     expect(q([{ productId: 'web-premium' }]).indicative).toBe(false);

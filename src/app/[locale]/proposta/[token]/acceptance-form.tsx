@@ -112,7 +112,7 @@ export function AcceptanceForm({ token, locale, demo }: { token: string; locale:
         <button
           type="submit"
           disabled={state.kind === 'sending'}
-          className="inline-flex min-h-11 items-center rounded-md bg-electric px-5 text-sm font-semibold text-white hover:bg-electric-400 disabled:opacity-60"
+          className="inline-flex min-h-11 items-center rounded-md bg-action px-5 text-sm font-semibold text-white hover:bg-action-hover disabled:opacity-60"
         >
           {state.kind === 'sending' ? t('sending') : t('submit')}
         </button>

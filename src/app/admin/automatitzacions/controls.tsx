@@ -72,7 +72,7 @@ export function DryRunButton({ automationKey }: { automationKey: string }) {
   return (
     <form action={action} className="space-y-1">
       <input type="hidden" name="key" value={automationKey} />
-      <Button type="submit" variant="secondary" disabled={pending} className="min-h-8 px-3 text-xs">
+      <Button type="submit" variant="secondary" disabled={pending} className="min-h-8 whitespace-nowrap px-3 text-xs">
         {pending ? 'Provant…' : 'Prova en sec'}
       </Button>
       {state ? (

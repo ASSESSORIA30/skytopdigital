@@ -22,6 +22,7 @@ describe('recommend', () => {
     const r = recommend({ goals: ['brand', 'organise', 'support_24h', 'save_time'], processes: ['contacts', 'quotes', 'invoicing', 'documents', 'internal_comms', 'support'], teamSize: '21-50', sector: 'retail' });
     const q = computeQuote({ items: r.items }, defaultCatalog);
     expect(q.issues).toEqual([]);
-    expect(q.suggestions[0]?.productId).toBe('business-360');
+    // 20 CRM users and 5 workflows exceed Business 360's inclusions: no bundle suggestion.
+    expect(q.suggestions).toEqual([]);
   });
 });

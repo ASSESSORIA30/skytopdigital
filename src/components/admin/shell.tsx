@@ -11,7 +11,7 @@ export function AdminShell({ children, role, userName, demo }: { children: React
   const isActive = (href: string) => (href === '/admin' ? pathname === href : pathname.startsWith(href));
   return (
     <div className="min-h-dvh lg:grid lg:grid-cols-[16rem_1fr]">
-      <a href="#admin-main" className="sr-only-focusable fixed left-2 top-2 z-50 rounded bg-electric px-3 py-2">Salta al contingut</a>
+      <a href="#admin-main" className="sr-only-focusable fixed left-2 top-2 z-50 rounded bg-action px-3 py-2">Salta al contingut</a>
       <aside className={cx('border-r border-line bg-night-950 lg:sticky lg:top-0 lg:block lg:h-dvh lg:overflow-y-auto', open ? 'block' : 'hidden')}>
         <div className="flex items-center gap-3 border-b border-line px-5 py-4">
           <img src="/brand/symbol.svg" alt="" width={28} height={28} />

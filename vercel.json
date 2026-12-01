@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "schedules": {
+    "proposal-followups": {
+      "schedule": "17 8 * * *",
+      "timezone": "Europe/Madrid",
+      "path": "/api/cron/followups",
+      "requestMethod": "GET"
+    }
+  }
+}

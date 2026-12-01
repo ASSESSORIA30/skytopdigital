@@ -92,7 +92,7 @@ export function ContactForm() {
       </label>
       {errors.privacy ? <p id={`${id}-privacy`} className="text-sm text-danger">{errors.privacy}</p> : null}
       <label className="flex items-start gap-3"><input type="checkbox" checked={commercial} onChange={(e) => setCommercial(e.target.checked)} className="mt-1 h-5 w-5 accent-cyan" /><span className="text-mist">{t('commercialEmail')}</span></label>
-      <button type="submit" disabled={status === 'sending'} className="min-h-13 rounded-full bg-electric px-8 py-3.5 font-medium text-white hover:bg-electric-400 disabled:opacity-60">
+      <button type="submit" disabled={status === 'sending'} className="min-h-13 rounded-full bg-action px-8 py-3.5 font-medium text-white hover:bg-action-hover disabled:opacity-60">
         {status === 'sending' ? t('sending') : t('submit')}
       </button>
       {status === 'error' ? <p role="alert" className="text-danger">{t('error')}</p> : null}

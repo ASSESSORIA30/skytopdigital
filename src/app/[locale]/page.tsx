@@ -49,11 +49,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
             {services.map((s) => {
               const first = product(s.productIds[0]!);
               return (
-                <article key={s.key} data-layer className="grid gap-8 border-t border-line pt-10 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
+                <article key={s.key} data-layer className="grid gap-8 border-t border-line pt-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-16">
                   <div>
                     <h3
                       data-layer-name
-                      className="font-extrabold leading-[0.85] tracking-[-0.03em] text-ice [font-size:clamp(3.5rem,2rem+8vw,10rem)] [font-variation-settings:'wdth'_var(--w,125)]"
+                      className="font-extrabold leading-[0.85] tracking-[-0.03em] text-ice [font-variation-settings:'wdth'_var(--w,125)]"
+                      // Size the giant word so even the longest name fits the viewport at full width.
+                      style={{ fontSize: `min(10rem, calc((100vw - 9rem) / ${(s.short[locale].length * 0.82).toFixed(2)}))` }}
                     >
                       {s.short[locale]}
                     </h3>
@@ -108,7 +110,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
               </div>
             ))}
           </dl>
-          <Link href="/plans" className="mt-10 inline-flex rounded-full bg-electric px-6 py-3.5 font-medium text-white hover:bg-electric-400">
+          <Link href="/plans" className="mt-10 inline-flex rounded-full bg-action px-6 py-3.5 font-medium text-white hover:bg-action-hover">
             {tc('cta.seePlans')}
           </Link>
         </div>
@@ -196,7 +198,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
           </h2>
           <p className="mx-auto mt-8 max-w-[50ch] text-lg text-mist">{t('final.lead')}</p>
           <div className="mt-10 flex flex-wrap justify-center gap-3">
-            <Link href="/configurador" className="rounded-full bg-electric px-7 py-4 font-medium text-white hover:bg-electric-400">{tc('cta.configure')}</Link>
+            <Link href="/configurador" className="rounded-full bg-action px-7 py-4 font-medium text-white hover:bg-action-hover">{tc('cta.configure')}</Link>
             <Link href="/contacte" className="rounded-full border border-line-strong px-7 py-4 font-medium hover:border-cyan hover:text-cyan">{t('final.contact')}</Link>
           </div>
         </div>

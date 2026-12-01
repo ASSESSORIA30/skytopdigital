@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import { NextIntlClientProvider, hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { routing } from '@/i18n/routing';
+import { isLiveSite } from '@/lib/site';
 import { SITE_URL } from '@/i18n/urls';
 import { Header } from '@/components/site/header';
 import { Footer } from '@/components/site/footer';
@@ -35,7 +36,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     twitter: { card: 'summary_large_image' },
     icons: { icon: '/brand/symbol.svg' },
     // Preview builds must never be indexed; only the production domain is.
-    robots: process.env.VERCEL_ENV === 'production' ? undefined : { index: false, follow: false },
+    robots: isLiveSite ? undefined : { index: false, follow: false },
   };
 }
 

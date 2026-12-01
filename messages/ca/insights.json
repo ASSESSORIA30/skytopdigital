@@ -1,0 +1,12 @@
+{
+  "meta": { "title": "Insights", "description": "Guies pràctiques sobre disseny web, intel·ligència artificial, automatització, CRM, SEO i transformació digital." },
+  "title": "Insights",
+  "lead": "Guies pràctiques i opinions de l’equip sobre webs, IA, automatització, CRM i posicionament.",
+  "all": "Tots",
+  "filter": "Filtra per categoria",
+  "empty": "Encara no hi ha articles en aquesta categoria.",
+  "back": "Tots els articles",
+  "published": "Publicat el {date}",
+  "cta": "Vols aplicar-ho al teu negoci?",
+  "ctaText": "Explica’ns el cas i et direm, sense compromís, què faríem i quant costaria."
+}

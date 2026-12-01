@@ -1,0 +1,107 @@
+{
+  "chat": {
+    "title": "Parla amb l’assessor",
+    "intro": "Explica’ns el teu negoci i què vols millorar. T’ajudarem a triar els serveis que encaixen i a veure’n el cost real.",
+    "logLabel": "Conversa amb l’assessor",
+    "empty": "Pots començar amb una d’aquestes preguntes o escriure la teva:",
+    "starters": [
+      "Tinc un negoci local i gairebé no rebo contactes per la web. Per on començo?",
+      "Fem els pressupostos a mà i perdem temps. Què es podria automatitzar?",
+      "Quant costaria una web bilingüe amb blog i SEO local?"
+    ],
+    "you": "Tu",
+    "advisor": "Assessor",
+    "thinking": "L’assessor està pensant…",
+    "inputLabel": "La teva pregunta",
+    "placeholder": "Escriu aquí…",
+    "hint": "Retorn per enviar · Maj+Retorn per a una línia nova",
+    "send": "Envia",
+    "stop": "Atura",
+    "limit": "Has arribat al límit de missatges d’aquesta conversa. Envia la sol·licitud i et respondrà una persona de l’equip.",
+    "disclaimer": "L’assessor és una IA. Els imports surten sempre del nostre motor de preus i les condicions finals les confirma una persona de l’equip.",
+    "tools": {
+      "quoting": "Calculant el pressupost amb el motor de preus…",
+      "catalog": "Consultant el catàleg…",
+      "analyzing": "Analitzant la web…",
+      "analyzed": "Revisió ràpida de {url}",
+      "analyzeFailed": "No hem pogut analitzar aquesta web. Comprova l’adreça o prova-ho més tard."
+    },
+    "severity": {
+      "good": "Correcte",
+      "improve": "A millorar",
+      "issue": "Problema"
+    },
+    "quote": {
+      "caption": "Pressupost calculat amb el motor de preus",
+      "service": "Servei",
+      "monthly": "Al mes",
+      "from": "des de",
+      "custom": "A mida",
+      "net": "Total sense IVA",
+      "vat": "IVA",
+      "total": "Total amb IVA",
+      "minTerm": "Permanència mínima: {months} mesos",
+      "noTerm": "Sense permanència",
+      "indicative": "import orientatiu",
+      "apply": "Aplica al configurador",
+      "applied": "Aplicat"
+    },
+    "errors": {
+      "unavailable": "L’assessor no està disponible ara mateix. Pots continuar amb el configurador o escriure’ns i et respondrà una persona.",
+      "rateLimited": "Has enviat molts missatges en poc temps. Espera uns minuts i torna-ho a provar.",
+      "tooLong": "El missatge és massa llarg. Escurça’l una mica.",
+      "generic": "Hi ha hagut un error. Torna-ho a provar."
+    }
+  },
+  "proposal": {
+    "metaTitle": "Proposta comercial",
+    "demo": "Proposta de demostració amb dades fictícies.",
+    "eyebrow": "Proposta comercial",
+    "for": "Per a {name}",
+    "validUntil": "vàlida fins al {date}",
+    "accepted": "Proposta acceptada per {name}. Ens posarem en contacte per confirmar les condicions finals i començar.",
+    "expired": "Aquesta proposta ha caducat. Escriu-nos i te la preparem de nou amb les tarifes actuals.",
+    "needs": "El que ens has explicat",
+    "services": "Serveis recomanats",
+    "tableCaption": "Serveis de la proposta i quota mensual de cadascun",
+    "service": "Servei",
+    "monthly": "Quota mensual",
+    "limits": "Límits",
+    "minTerm": "Permanència mínima: {months} mesos",
+    "custom": "Pressupost a mida",
+    "from": "des de",
+    "discount": "Descompte ({percent}%)",
+    "net": "Total mensual sense IVA",
+    "vat": "IVA ({rate}%)",
+    "total": "Total mensual amb IVA",
+    "minTermLabel": "Permanència mínima",
+    "months": "{months} mesos",
+    "noTerm": "Sense permanència",
+    "indicative": "Alguns serveis tenen preu “des de” o pressupost a mida: l’import és orientatiu i te’l confirmarem per escrit abans de començar.",
+    "conditions": "Condicions",
+    "validity": "Proposta vàlida fins al {date}.",
+    "human": "Les condicions finals les confirma sempre una persona de l’equip de SkyTopDigital.",
+    "downloadPdf": "Descarrega la proposta en PDF",
+    "accept": {
+      "title": "Acceptar la proposta",
+      "intro": "Si tot és correcte, pots acceptar-la aquí. Després et contactarem per revisar les condicions finals, signar el contracte i començar.",
+      "name": "Nom i cognoms de qui accepta",
+      "taxId": "NIF / CIF",
+      "taxIdHint": "De l’empresa o de la persona autònoma que contracta.",
+      "checkbox": "He llegit la proposta i n’accepto el contingut, els imports i les condicions indicades, entenent que les condicions finals es confirmen en el contracte.",
+      "evidence": "En acceptar desem el nom, el NIF, la data i hora, una empremta xifrada de la teva IP i del navegador, i una empremta del pressupost, com a prova de l’acceptació.",
+      "submit": "Accepto la proposta",
+      "sending": "Enviant…",
+      "success": "Gràcies. Hem registrat l’acceptació de la proposta {number}. T’escriurem aviat per als passos següents.",
+      "errors": {
+        "invalid": "Revisa el nom, el NIF i la casella de condicions.",
+        "alreadyAccepted": "Aquesta proposta ja s’havia acceptat.",
+        "expired": "Aquesta proposta ha caducat.",
+        "disabled": "L’acceptació en línia no està disponible ara mateix. Escriu-nos i ho farem per correu.",
+        "demo": "Això és una demostració: l’acceptació no es desa.",
+        "rateLimited": "Massa intents. Espera uns minuts.",
+        "generic": "No s’ha pogut registrar l’acceptació. Torna-ho a provar o escriu-nos."
+      }
+    }
+  }
+}

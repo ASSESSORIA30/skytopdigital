@@ -1,0 +1,12 @@
+{
+  "meta": { "title": "Insights", "description": "Guías prácticas sobre diseño web, inteligencia artificial, automatización, CRM, SEO y transformación digital." },
+  "title": "Insights",
+  "lead": "Guías prácticas y opiniones del equipo sobre webs, IA, automatización, CRM y posicionamiento.",
+  "all": "Todos",
+  "filter": "Filtra por categoría",
+  "empty": "Todavía no hay artículos en esta categoría.",
+  "back": "Todos los artículos",
+  "published": "Publicado el {date}",
+  "cta": "¿Quieres aplicarlo a tu negocio?",
+  "ctaText": "Cuéntanos el caso y te diremos, sin compromiso, qué haríamos y cuánto costaría."
+}

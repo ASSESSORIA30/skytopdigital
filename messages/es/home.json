@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "title": "SkyTopDigital · Webs premium, CRM y agentes IA por cuota mensual",
+    "description": "Diseñamos webs premium, CRM y software a medida, automatizaciones y agentes de IA. Por una cuota mensual desde 39 €/mes sin IVA y sin cuota de alta en los planes web."
+  },
+  "hero": {
+    "display": "Más arriba.",
+    "sub": "Webs premium, CRM, automatizaciones y agentes de IA por cuota mensual.",
+    "lead": "Diseñamos y programamos las herramientas digitales que hacen crecer tu negocio, y las mantenemos cada mes. Los planes web no tienen cuota de alta.",
+    "scroll": "Desplázate para subir"
+  },
+  "ascent": {
+    "title": "Todo lo que tu negocio necesita en internet, hecho por el mismo equipo.",
+    "lead": "Empezamos por la web y, cuando hace falta, conectamos el CRM, las automatizaciones y los agentes de IA. Cada pieza funciona sola y todavía mejor junta.",
+    "includes": "Incluye"
+  },
+  "model": {
+    "title": "Pagas cada mes lo que usas, no una factura grande el primer día.",
+    "lead": "La cuota incluye el diseño, el desarrollo, el alojamiento, el mantenimiento y unas horas de cambios cada mes. Cada plan tiene límites claros para que sepas siempre qué incluye.",
+    "facts": [
+      { "value": "0 €", "label": "de cuota de alta en los planes web" },
+      { "value": "39 €", "label": "al mes, el plan web más pequeño, sin IVA" },
+      { "value": "24", "label": "meses de permanencia en los planes web estándar" },
+      { "value": "1–6 h", "label": "de cambios incluidos cada mes, según el plan" }
+    ]
+  },
+  "work": {
+    "title": "Proyectos",
+    "lead": "Webs, CRM y proyectos de IA que hemos construido o estamos construyendo. Cuando los datos son internos, los mostramos con datos ficticios."
+  },
+  "builder": {
+    "title": "Dinos qué necesitas. El precio lo ves al momento.",
+    "lead": "Elige servicios y mira cómo cambia la cuota. En el configurador completo, nuestro asesor con IA te ayuda a decidir y te prepara una propuesta en PDF.",
+    "total": "Cuota mensual estimada",
+    "hint": "Precio orientativo sin IVA. Los precios “desde” se concretan en la propuesta.",
+    "start": "Abre el configurador completo"
+  },
+  "insights": {
+    "title": "Insights",
+    "lead": "Guías prácticas sobre webs, IA, automatización y posicionamiento.",
+    "all": "Todos los artículos"
+  },
+  "final": {
+    "title": "Hablemos.",
+    "lead": "Cuéntanos dónde está tu negocio hoy y adónde lo quieres llevar. Te responderemos con una propuesta concreta.",
+    "contact": "Escríbenos"
+  }
+}

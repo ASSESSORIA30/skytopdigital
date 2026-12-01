@@ -1,0 +1,39 @@
+{
+  "meta": {
+    "title": "Nosotros",
+    "description": "Somos un equipo de diseño e ingeniería que construye webs, CRM, automatizaciones y agentes de IA para empresas, y los mantiene por cuota mensual."
+  },
+  "title": "Diseñamos y programamos. Y después lo mantenemos.",
+  "lead": "SkyTopDigital es un equipo de diseño e ingeniería. Hacemos webs, CRM, automatizaciones y agentes de IA para empresas que quieren herramientas digitales de nivel sin hacer una inversión inicial grande.",
+  "principlesTitle": "Cómo trabajamos",
+  "principles": [
+    {
+      "title": "Precios claros, límites claros",
+      "text": "Cada plan dice qué incluye y qué no. Si algo queda fuera, te lo decimos antes de hacerlo."
+    },
+    {
+      "title": "Oficio visual y técnico",
+      "text": "El diseño y el código los hace el mismo equipo. Por eso las ideas llegan a producción tal como se pensaron."
+    },
+    {
+      "title": "IA con control humano",
+      "text": "Usamos la inteligencia artificial donde aporta, con límites y con una persona que revisa lo que importa."
+    },
+    {
+      "title": "Tus datos, protegidos",
+      "text": "Permisos por roles, separación estricta entre clientes y registro de actividad en todos nuestros sistemas."
+    }
+  ],
+  "ownCaseTitle": "Somos nuestro propio caso",
+  "ownCaseText": "Esta web funciona con el mismo sistema que ofrecemos: el configurador, el asesor con IA, la generación de propuestas, el CRM y el área de clientes los hemos construido nosotros.",
+  "stackTitle": "Con qué trabajamos",
+  "stack": [
+    "Next.js y React",
+    "TypeScript",
+    "GSAP y Three.js",
+    "Supabase y PostgreSQL",
+    "Stripe",
+    "Vercel",
+    "Modelos de IA de varios proveedores"
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "chat": {
+    "title": "Habla con el asesor",
+    "intro": "Cuéntanos tu negocio y qué quieres mejorar. Te ayudaremos a elegir los servicios que encajan y a ver su coste real.",
+    "logLabel": "Conversación con el asesor",
+    "empty": "Puedes empezar con una de estas preguntas o escribir la tuya:",
+    "starters": [
+      "Tengo un negocio local y casi no recibo contactos por la web. ¿Por dónde empiezo?",
+      "Hacemos los presupuestos a mano y perdemos tiempo. ¿Qué se podría automatizar?",
+      "¿Cuánto costaría una web bilingüe con blog y SEO local?"
+    ],
+    "you": "Tú",
+    "advisor": "Asesor",
+    "thinking": "El asesor está pensando…",
+    "inputLabel": "Tu pregunta",
+    "placeholder": "Escribe aquí…",
+    "hint": "Intro para enviar · Mayús+Intro para una línea nueva",
+    "send": "Enviar",
+    "stop": "Detener",
+    "limit": "Has llegado al límite de mensajes de esta conversación. Envía la solicitud y te responderá una persona del equipo.",
+    "disclaimer": "El asesor es una IA. Los importes salen siempre de nuestro motor de precios y las condiciones finales las confirma una persona del equipo.",
+    "tools": {
+      "quoting": "Calculando el presupuesto con el motor de precios…",
+      "catalog": "Consultando el catálogo…",
+      "analyzing": "Analizando la web…",
+      "analyzed": "Revisión rápida de {url}",
+      "analyzeFailed": "No hemos podido analizar esta web. Comprueba la dirección o inténtalo más tarde."
+    },
+    "severity": {
+      "good": "Correcto",
+      "improve": "A mejorar",
+      "issue": "Problema"
+    },
+    "quote": {
+      "caption": "Presupuesto calculado con el motor de precios",
+      "service": "Servicio",
+      "monthly": "Al mes",
+      "from": "desde",
+      "custom": "A medida",
+      "net": "Total sin IVA",
+      "vat": "IVA",
+      "total": "Total con IVA",
+      "minTerm": "Permanencia mínima: {months} meses",
+      "noTerm": "Sin permanencia",
+      "indicative": "importe orientativo",
+      "apply": "Aplicar al configurador",
+      "applied": "Aplicado"
+    },
+    "errors": {
+      "unavailable": "El asesor no está disponible en este momento. Puedes seguir con el configurador o escribirnos y te responderá una persona.",
+      "rateLimited": "Has enviado muchos mensajes en poco tiempo. Espera unos minutos y vuelve a intentarlo.",
+      "tooLong": "El mensaje es demasiado largo. Acórtalo un poco.",
+      "generic": "Ha habido un error. Vuelve a intentarlo."
+    }
+  },
+  "proposal": {
+    "metaTitle": "Propuesta comercial",
+    "demo": "Propuesta de demostración con datos ficticios.",
+    "eyebrow": "Propuesta comercial",
+    "for": "Para {name}",
+    "validUntil": "válida hasta el {date}",
+    "accepted": "Propuesta aceptada por {name}. Nos pondremos en contacto para confirmar las condiciones finales y empezar.",
+    "expired": "Esta propuesta ha caducado. Escríbenos y te la preparamos de nuevo con las tarifas actuales.",
+    "needs": "Lo que nos has contado",
+    "services": "Servicios recomendados",
+    "tableCaption": "Servicios de la propuesta y cuota mensual de cada uno",
+    "service": "Servicio",
+    "monthly": "Cuota mensual",
+    "limits": "Límites",
+    "minTerm": "Permanencia mínima: {months} meses",
+    "custom": "Presupuesto a medida",
+    "from": "desde",
+    "discount": "Descuento ({percent}%)",
+    "net": "Total mensual sin IVA",
+    "vat": "IVA ({rate}%)",
+    "total": "Total mensual con IVA",
+    "minTermLabel": "Permanencia mínima",
+    "months": "{months} meses",
+    "noTerm": "Sin permanencia",
+    "indicative": "Algunos servicios tienen precio “desde” o presupuesto a medida: el importe es orientativo y te lo confirmaremos por escrito antes de empezar.",
+    "conditions": "Condiciones",
+    "validity": "Propuesta válida hasta el {date}.",
+    "human": "Las condiciones finales las confirma siempre una persona del equipo de SkyTopDigital.",
+    "downloadPdf": "Descargar la propuesta en PDF",
+    "accept": {
+      "title": "Aceptar la propuesta",
+      "intro": "Si todo es correcto, puedes aceptarla aquí. Después te contactaremos para revisar las condiciones finales, firmar el contrato y empezar.",
+      "name": "Nombre y apellidos de quien acepta",
+      "taxId": "NIF / CIF",
+      "taxIdHint": "De la empresa o de la persona autónoma que contrata.",
+      "checkbox": "He leído la propuesta y acepto su contenido, los importes y las condiciones indicadas, entendiendo que las condiciones finales se confirman en el contrato.",
+      "evidence": "Al aceptar guardamos el nombre, el NIF, la fecha y hora, una huella cifrada de tu IP y del navegador, y una huella del presupuesto, como prueba de la aceptación.",
+      "submit": "Acepto la propuesta",
+      "sending": "Enviando…",
+      "success": "Gracias. Hemos registrado la aceptación de la propuesta {number}. Te escribiremos pronto con los siguientes pasos.",
+      "errors": {
+        "invalid": "Revisa el nombre, el NIF y la casilla de condiciones.",
+        "alreadyAccepted": "Esta propuesta ya se había aceptado.",
+        "expired": "Esta propuesta ha caducado.",
+        "disabled": "La aceptación en línea no está disponible en este momento. Escríbenos y lo haremos por correo.",
+        "demo": "Esto es una demostración: la aceptación no se guarda.",
+        "rateLimited": "Demasiados intentos. Espera unos minutos.",
+        "generic": "No se ha podido registrar la aceptación. Vuelve a intentarlo o escríbenos."
+      }
+    }
+  }
+}

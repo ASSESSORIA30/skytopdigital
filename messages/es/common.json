@@ -1,0 +1,55 @@
+{
+  "skip": "Saltar al contenido",
+  "nav": {
+    "label": "Navegación principal",
+    "services": "Servicios",
+    "work": "Proyectos",
+    "plans": "Planes",
+    "insights": "Insights",
+    "about": "Nosotros",
+    "contact": "Contacto",
+    "cta": "Configura tu proyecto",
+    "menu": "Menú",
+    "close": "Cerrar el menú",
+    "clientArea": "Área de clientes",
+    "language": "Idioma",
+    "switchTo": "Llegir en català"
+  },
+  "footer": {
+    "tagline": "Webs premium, CRM a medida, automatizaciones y agentes de IA por cuota mensual.",
+    "services": "Servicios",
+    "company": "Empresa",
+    "legal": "Legal",
+    "legalNotice": "Aviso legal",
+    "privacy": "Privacidad",
+    "cookies": "Cookies",
+    "terms": "Condiciones de suscripción",
+    "rights": "© {year} SkyTopDigital. Precios sin IVA.",
+    "backToTop": "Volver arriba"
+  },
+  "price": {
+    "from": "desde",
+    "perMonth": "/mes",
+    "noVat": "sin IVA",
+    "minTerm": "Permanencia de {months} meses",
+    "noSetup": "Sin cuota de alta"
+  },
+  "status": {
+    "live": "Publicado",
+    "in_development": "En desarrollo",
+    "pending": "Caso en preparación",
+    "demo": "Demostración con datos ficticios"
+  },
+  "cta": {
+    "configure": "Configura tu proyecto",
+    "talk": "Hablemos de tu proyecto",
+    "seePlans": "Ver planes y precios",
+    "seeWork": "Ver proyectos",
+    "readMore": "Leer más",
+    "explore": "Descubre el servicio"
+  },
+  "motion": {
+    "pause": "Detener la animación",
+    "play": "Reanudar la animación"
+  }
+}

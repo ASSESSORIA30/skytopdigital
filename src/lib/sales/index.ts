@@ -1,37 +1,41 @@
 import 'server-only';
 import type { QuoteInput } from '@/lib/pricing/engine';
+import { createProposalForLead, sendProposalById } from './proposals';
+import { qualifyLeadById } from './qualification';
+import type { ProposalRef, SendResult } from './types';
 
 /**
  * Sales engine public API (implemented by the sales/automation module).
  * Admin and portal code must call these functions instead of re-implementing sales logic.
  */
-export type AutomationKey =
-  | 'lead_capture'
-  | 'lead_qualification'
-  | 'proposal_generation'
-  | 'proposal_email'
-  | 'proposal_whatsapp'
-  | 'proposal_followup'
-  | 'interest_detection'
-  | 'sales_assistant'
-  | 'human_handoff'
-  | 'proposal_acceptance'
-  | 'contracting_kickoff';
+export type { AutomationKey } from './registry';
+export type { ProposalRef, SendResult } from './types';
 
-export interface ProposalRef { id: string; number: string; token: string }
-export type SendResult = { status: 'sent' | 'blocked' | 'dry_run'; reason?: string };
+export { AUTOMATIONS, GATE_REASON_LABEL, automationDef } from './registry';
+export { isEnabled, canSendExternally, logRun, getAutomationSettings, dryRunAutomation } from './automations';
+export { notifyHuman } from './notify';
+export { acceptProposal, getProposalByToken, proposalUrl, recomputeQuote } from './proposals';
+export { runFollowups } from './followup';
+export { analyzeWebsite } from './website-analysis';
 
+/** Creates a draft proposal for a lead. The quote is always recomputed on the server from the catalog. */
 export async function createProposalFromLead(
-  _leadId: string,
-  _opts?: { items?: QuoteInput['items']; validDays?: number; actorId?: string },
+  leadId: string,
+  opts?: { items?: QuoteInput['items']; validDays?: number; actorId?: string },
 ): Promise<ProposalRef> {
-  throw new Error('createProposalFromLead: not implemented yet');
+  return createProposalForLead(leadId, opts);
 }
 
-export async function sendProposal(_proposalId: string, _channel: 'email' | 'whatsapp', _actorId?: string): Promise<SendResult> {
-  throw new Error('sendProposal: not implemented yet');
+/**
+ * Sends the proposal link. Never sends unless the automation and its external-sending switch are on,
+ * the channel is configured and the lead consented; otherwise records a 'blocked' communication.
+ */
+export async function sendProposal(proposalId: string, channel: 'email' | 'whatsapp', actorId?: string): Promise<SendResult> {
+  return sendProposalById(proposalId, channel, actorId);
 }
 
-export async function qualifyLead(_leadId: string): Promise<{ score: number; summary: string }> {
-  throw new Error('qualifyLead: not implemented yet');
+/** Scores the lead (AI with rule-based fallback) and stores the result. */
+export async function qualifyLead(leadId: string): Promise<{ score: number; summary: string }> {
+  const q = await qualifyLeadById(leadId);
+  return { score: q.score, summary: q.summary };
 }

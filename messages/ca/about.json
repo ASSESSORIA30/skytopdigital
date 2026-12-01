@@ -1,0 +1,39 @@
+{
+  "meta": {
+    "title": "Nosaltres",
+    "description": "Som un equip de disseny i enginyeria que construeix webs, CRM, automatitzacions i agents d’IA per a empreses, i els manté per quota mensual."
+  },
+  "title": "Dissenyem i programem. I després ho mantenim.",
+  "lead": "SkyTopDigital és un equip de disseny i enginyeria. Fem webs, CRM, automatitzacions i agents d’IA per a empreses que volen eines digitals de nivell sense fer una inversió inicial gran.",
+  "principlesTitle": "Com treballem",
+  "principles": [
+    {
+      "title": "Preus clars, límits clars",
+      "text": "Cada pla diu què inclou i què no. Si alguna cosa queda fora, t’ho diem abans de fer-la."
+    },
+    {
+      "title": "Ofici visual i tècnic",
+      "text": "El disseny i el codi els fa el mateix equip. Per això les idees arriben a producció tal com es van pensar."
+    },
+    {
+      "title": "IA amb control humà",
+      "text": "Fem servir la intel·ligència artificial on aporta, amb límits i amb una persona que revisa el que importa."
+    },
+    {
+      "title": "Les teves dades, protegides",
+      "text": "Permisos per rols, separació estricta entre clients i registre d’activitat en tots els nostres sistemes."
+    }
+  ],
+  "ownCaseTitle": "Som el nostre propi cas",
+  "ownCaseText": "Aquesta web funciona amb el mateix sistema que oferim: el configurador, l’assessor amb IA, la generació de propostes, el CRM i l’àrea de clients els hem construït nosaltres.",
+  "stackTitle": "Amb què treballem",
+  "stack": [
+    "Next.js i React",
+    "TypeScript",
+    "GSAP i Three.js",
+    "Supabase i PostgreSQL",
+    "Stripe",
+    "Vercel",
+    "Models d’IA de diversos proveïdors"
+  ]
+}

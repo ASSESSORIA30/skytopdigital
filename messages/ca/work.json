@@ -1,0 +1,14 @@
+{
+  "meta": { "title": "Projectes", "description": "Webs, CRM i projectes d’intel·ligència artificial de SkyTopDigital." },
+  "title": "Projectes",
+  "lead": "Una selecció de webs, CRM i projectes d’IA. Quan treballem amb informació interna, les demostracions utilitzen dades fictícies.",
+  "service": "Servei",
+  "status": "Estat",
+  "pendingTitle": "Cas en preparació",
+  "pendingText": "Estem preparant aquest cas amb el client. Hi afegirem el repte, la solució i els resultats quan els puguem publicar amb el seu permís.",
+  "demoTitle": "Demostració",
+  "demoNote": "Totes les dades d’aquesta demostració són fictícies.",
+  "visit": "Visita el projecte",
+  "back": "Tots els projectes",
+  "similar": "Vols alguna cosa semblant?"
+}

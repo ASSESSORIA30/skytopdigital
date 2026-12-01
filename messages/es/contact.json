@@ -1,0 +1,28 @@
+{
+  "meta": {
+    "title": "Contacto",
+    "description": "Cuéntanos tu proyecto o pide un análisis gratuito de tu web."
+  },
+  "title": "Hablemos de tu proyecto.",
+  "lead": "Escríbenos y te responderemos con una propuesta concreta. Si ya tienes web, te hacemos un primer análisis gratuito.",
+  "formTitle": "Envíanos un mensaje",
+  "name": "Nombre y apellidos",
+  "email": "Correo electrónico",
+  "phone": "Teléfono (opcional)",
+  "company": "Empresa (opcional)",
+  "website": "Tu web (opcional)",
+  "message": "¿En qué te podemos ayudar?",
+  "freeAnalysis": "Quiero un análisis gratuito de mi web",
+  "privacy": "He leído y acepto la <link>política de privacidad</link>.",
+  "commercialEmail": "Acepto recibir respuestas y seguimiento comercial por correo electrónico.",
+  "submit": "Envía el mensaje",
+  "sending": "Enviando…",
+  "sent": "Mensaje enviado. Te responderemos pronto.",
+  "demo": "Versión de previsualización: el mensaje no se ha guardado.",
+  "error": "No hemos podido enviar el mensaje. Vuelve a intentarlo en unos minutos.",
+  "required": "Campo obligatorio",
+  "invalidEmail": "Escribe un correo válido, por ejemplo nombre@empresa.com.",
+  "privacyRequired": "Hay que aceptar la política de privacidad.",
+  "configureTitle": "¿Prefieres ver el precio al momento?",
+  "configureText": "Usa el configurador: elige servicios, mira la cuota y recibe una propuesta en PDF."
+}

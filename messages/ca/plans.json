@@ -1,0 +1,17 @@
+{
+  "meta": { "title": "Plans i preus", "description": "Plans mensuals per a webs, CRM, software a mida, automatitzacions i agents d’IA. Preus sense IVA, límits clars i sense quota d’alta als plans web." },
+  "title": "Plans clars, quotes mensuals.",
+  "lead": "Tots els preus són mensuals i sense IVA. Cada pla té uns límits definits: no oferim desenvolupament, canvis ni consum d’IA il·limitats, perquè així podem mantenir la qualitat i el preu.",
+  "webTitle": "Webs",
+  "servicesTitle": "CRM, software, automatització i IA",
+  "addonsTitle": "Complements",
+  "termsTitle": "Condicions principals",
+  "fullTerms": "Llegeix les condicions de subscripció",
+  "recommended": "El més triat per a empreses de serveis",
+  "choose": "Configura amb {name}",
+  "compare": "Compara els plans web",
+  "feature": "Característica",
+  "faqTitle": "Preguntes freqüents",
+  "customTitle": "Projectes complexos",
+  "customText": "Software a mida, integracions amb sistemes existents o un Business 360 ampliat tenen condicions personalitzades. Explica’ns el projecte i et preparem una proposta."
+}

@@ -1,0 +1,17 @@
+{
+  "meta": { "title": "Planes y precios", "description": "Planes mensuales para webs, CRM, software a medida, automatizaciones y agentes de IA. Precios sin IVA, límites claros y sin cuota de alta en los planes web." },
+  "title": "Planes claros, cuotas mensuales.",
+  "lead": "Todos los precios son mensuales y sin IVA. Cada plan tiene unos límites definidos: no ofrecemos desarrollo, cambios ni consumo de IA ilimitados, porque así podemos mantener la calidad y el precio.",
+  "webTitle": "Webs",
+  "servicesTitle": "CRM, software, automatización e IA",
+  "addonsTitle": "Complementos",
+  "termsTitle": "Condiciones principales",
+  "fullTerms": "Lee las condiciones de suscripción",
+  "recommended": "El más elegido por empresas de servicios",
+  "choose": "Configura con {name}",
+  "compare": "Compara los planes web",
+  "feature": "Característica",
+  "faqTitle": "Preguntas frecuentes",
+  "customTitle": "Proyectos complejos",
+  "customText": "Software a medida, integraciones con sistemas existentes o un Business 360 ampliado tienen condiciones personalizadas. Cuéntanos el proyecto y te preparamos una propuesta."
+}

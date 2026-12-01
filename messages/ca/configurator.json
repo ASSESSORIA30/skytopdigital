@@ -1,0 +1,185 @@
+{
+  "meta": {
+    "title": "Configurador de projectes",
+    "description": "Explica’ns el teu negoci, tria serveis i obtén al moment una recomanació personalitzada i la quota mensual, amb proposta en PDF."
+  },
+  "title": "Configura el teu projecte",
+  "lead": "Cinc passos, uns tres minuts. Veuràs la quota mensual en temps real i, al final, et preparem una proposta en PDF.",
+  "autosave": "Les respostes es desen en aquest navegador.",
+  "reset": "Torna a començar",
+  "stepOf": "Pas {current} de {total}",
+  "steps": {
+    "business": "El teu negoci",
+    "processes": "Processos",
+    "services": "Serveis",
+    "budget": "Pressupost",
+    "send": "Proposta"
+  },
+  "next": "Continua",
+  "back": "Enrere",
+  "business": {
+    "title": "Comencem pel teu negoci",
+    "sector": "Sector",
+    "teamSize": "Persones a l’equip",
+    "goals": "Què vols aconseguir?",
+    "goalsHint": "Pots triar-ne més d’una.",
+    "hasWebsite": "Ja tens web?",
+    "yes": "Sí",
+    "no": "No",
+    "website": "Adreça de la web",
+    "analyze": "Analitza la web",
+    "analyzing": "Analitzant…",
+    "analysisTitle": "Primera lectura de la teva web",
+    "analysisError": "No hem pogut analitzar aquesta adreça. Comprova que sigui pública i comenci per https://.",
+    "analysisNote": "És una revisió automàtica i superficial. A la proposta t’ho detallem.",
+    "analysisConsent": "Accepto que analitzeu automàticament la web pública indicada."
+  },
+  "sector": {
+    "professional_services": "Serveis professionals",
+    "retail": "Comerç",
+    "hospitality": "Hostaleria i turisme",
+    "construction": "Construcció i habitatge",
+    "health": "Salut i benestar",
+    "industry": "Indústria",
+    "education": "Formació",
+    "energy": "Energia",
+    "other": "Altres"
+  },
+  "goal": {
+    "leads": "Aconseguir més clients",
+    "sell_online": "Vendre online",
+    "brand": "Diferenciar la marca",
+    "organise": "Organitzar l’equip i els clients",
+    "save_time": "Estalviar temps en tasques repetitives",
+    "support_24h": "Atendre clients a qualsevol hora"
+  },
+  "processes": {
+    "title": "Què vols digitalitzar?",
+    "lead": "Marca el que avui fas a mà o amb fulls de càlcul. Hi detectarem oportunitats d’automatització.",
+    "other": "Altres processos (opcional)",
+    "opportunities": "Oportunitats que detectem",
+    "none": "Marca algun procés per veure-hi oportunitats."
+  },
+  "process": {
+    "contacts": "Gestió de contactes i clients",
+    "quotes": "Pressupostos",
+    "invoicing": "Facturació i cobraments",
+    "bookings": "Reserves i cites",
+    "support": "Atenció al client",
+    "reports": "Informes i seguiment",
+    "documents": "Documentació i expedients",
+    "internal_comms": "Comunicació interna"
+  },
+  "opportunity": {
+    "auto_lead_capture": "Cada contacte de la web entra sol al CRM, classificat i amb resposta immediata.",
+    "auto_quotes_pdf": "Pressupostos en PDF generats a partir de les dades del client.",
+    "auto_invoice_reminders": "Avisos automàtics de pagaments pendents.",
+    "auto_booking": "Reserves amb confirmació i recordatoris automàtics.",
+    "auto_support_triage": "Un agent d’IA respon les preguntes freqüents i deriva la resta.",
+    "auto_weekly_report": "Un resum setmanal amb les dades clau al teu correu.",
+    "auto_document_requests": "Sol·licitud i recollida de documents amb recordatoris.",
+    "auto_internal_notifications": "Avisos a l’equip quan passa alguna cosa important."
+  },
+  "services": {
+    "title": "La nostra recomanació",
+    "lead": "L’hem preparat amb les teves respostes. Pots canviar qualsevol cosa: el preu s’actualitza al moment.",
+    "recommended": "Recomanat",
+    "webPlan": "Pla web",
+    "noWeb": "Sense web",
+    "more": "Més serveis",
+    "addons": "Complements",
+    "quantity": "{label}",
+    "decrease": "Menys {label}",
+    "increase": "Més {label}",
+    "askAdvisor": "Pregunta a l’assessor IA",
+    "bundle": "Amb Business 360 t’estalvies {amount} al mes.",
+    "applyBundle": "Canvia a Business 360"
+  },
+  "reason": {
+    "web_base": "Una base professional per començar.",
+    "web_premium_goals": "Per captar clients necessites disseny a mida i SEO.",
+    "web_signature_brand": "Per diferenciar la marca, una experiència immersiva.",
+    "crm_contacts": "Centralitza contactes i pressupostos.",
+    "crm_team": "El teu equip necessita compartir la informació de clients.",
+    "automation_processes": "Hi ha processos repetitius que es poden automatitzar.",
+    "ai_web_support": "Per atendre a qualsevol hora des de la web.",
+    "ai_whatsapp_support": "Els teus clients probablement escriuen per WhatsApp.",
+    "software_custom": "Els teus processos interns poden necessitar una eina a mida.",
+    "language_addon": "Per arribar a més clients en un altre idioma."
+  },
+  "budget": {
+    "title": "Pressupost i terminis",
+    "monthly": "Quant vols invertir cada mes?",
+    "timeline": "Quan ho necessites?",
+    "notes": "Vols afegir alguna cosa? (opcional)",
+    "over": "La selecció actual supera el pressupost que has indicat. Et proposem començar per la web i afegir la resta per fases.",
+    "fit": "La selecció encaixa amb el pressupost que has indicat."
+  },
+  "budgets": {
+    "lt50": "Menys de 50 €",
+    "50-100": "50–100 €",
+    "100-200": "100–200 €",
+    "200-400": "200–400 €",
+    "gt400": "Més de 400 €",
+    "unknown": "Encara no ho sé"
+  },
+  "timelines": {
+    "asap": "Com més aviat millor",
+    "1-3m": "En 1–3 mesos",
+    "3-6m": "En 3–6 mesos",
+    "exploring": "Només m’informo"
+  },
+  "send": {
+    "title": "On t’enviem la proposta?",
+    "name": "Nom i cognoms",
+    "email": "Correu electrònic",
+    "phone": "Telèfon (opcional)",
+    "company": "Empresa (opcional)",
+    "privacy": "He llegit i accepto la <link>política de privadesa</link>.",
+    "commercialEmail": "Accepto rebre la proposta i el seguiment comercial per correu electrònic.",
+    "whatsapp": "Accepto que em contacteu per WhatsApp sobre aquesta proposta.",
+    "meeting": "Vols reservar una reunió?",
+    "meetingBook": "Tria dia i hora al calendari",
+    "meetingSlots": "O proposa’ns fins a tres franges",
+    "slot": "Franja {n}",
+    "channel": "Format",
+    "channels": {
+      "video": "Videotrucada",
+      "phone": "Telèfon",
+      "in_person": "Presencial"
+    },
+    "submit": "Envia i rep la proposta",
+    "sending": "Enviant…",
+    "required": "Camp obligatori",
+    "invalidEmail": "Escriu un correu vàlid, per exemple nom@empresa.com.",
+    "privacyRequired": "Cal acceptar la política de privadesa per enviar la sol·licitud.",
+    "error": "No hem pogut enviar la sol·licitud. Torna-ho a provar o escriu-nos des de la pàgina de contacte."
+  },
+  "summary": {
+    "title": "Quota mensual",
+    "empty": "Tria almenys un servei.",
+    "net": "Total sense IVA",
+    "vat": "IVA ({rate} %)",
+    "total": "Total amb IVA",
+    "term": "Permanència mínima: {months} mesos",
+    "indicative": "Inclou preus “des de”: l’import final es confirma a la proposta.",
+    "verified": "Preu validat al servidor",
+    "verifying": "Validant el preu…",
+    "custom": "Algun servei necessita una proposta personalitzada."
+  },
+  "done": {
+    "title": "Sol·licitud rebuda",
+    "text": "Gràcies, {name}. Revisarem la teva sol·licitud i et respondrem aviat amb la proposta definitiva.",
+    "demo": "Aquesta és una versió de previsualització: la sol·licitud no s’ha desat.",
+    "pdf": "Descarrega la proposta en PDF",
+    "pdfLoading": "Preparant el PDF…",
+    "pdfError": "No hem pogut generar el PDF ara mateix.",
+    "view": "Veure la proposta en línia",
+    "again": "Configura un altre projecte"
+  },
+  "advisor": {
+    "open": "Pregunta a l’assessor IA",
+    "close": "Tanca l’assessor",
+    "title": "Assessor comercial IA"
+  }
+}

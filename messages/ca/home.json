@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "title": "SkyTopDigital · Webs premium, CRM i agents IA per quota mensual",
+    "description": "Dissenyem webs premium, CRM i software a mida, automatitzacions i agents d’IA. Per una quota mensual des de 39 €/mes sense IVA i sense quota d’alta als plans web."
+  },
+  "hero": {
+    "display": "Més amunt.",
+    "sub": "Webs premium, CRM, automatitzacions i agents d’IA per quota mensual.",
+    "lead": "Dissenyem i programem les eines digitals que fan créixer el teu negoci, i les mantenim cada mes. Els plans web no tenen quota d’alta.",
+    "scroll": "Desplaça’t per pujar"
+  },
+  "ascent": {
+    "title": "Tot el que el teu negoci necessita a internet, fet pel mateix equip.",
+    "lead": "Comencem per la web i, quan cal, hi connectem el CRM, les automatitzacions i els agents d’IA. Cada peça funciona sola i encara millor junta.",
+    "includes": "Inclou"
+  },
+  "model": {
+    "title": "Pagues cada mes el que fas servir, no una factura gran el primer dia.",
+    "lead": "La quota inclou el disseny, el desenvolupament, l’allotjament, el manteniment i unes hores de canvis cada mes. Cada pla té límits clars perquè sàpigues sempre què inclou.",
+    "facts": [
+      { "value": "0 €", "label": "de quota d’alta als plans web" },
+      { "value": "39 €", "label": "al mes, el pla web més petit, sense IVA" },
+      { "value": "24", "label": "mesos de permanència als plans web estàndard" },
+      { "value": "1–6 h", "label": "de canvis inclosos cada mes, segons el pla" }
+    ]
+  },
+  "work": {
+    "title": "Projectes",
+    "lead": "Webs, CRM i projectes d’IA que hem construït o estem construint. Quan les dades són internes, les mostrem amb dades fictícies."
+  },
+  "builder": {
+    "title": "Digues què necessites. El preu el veus al moment.",
+    "lead": "Tria serveis i mira com canvia la quota. Al configurador complet, el nostre assessor amb IA t’ajuda a decidir i et prepara una proposta en PDF.",
+    "total": "Quota mensual estimada",
+    "hint": "Preu orientatiu sense IVA. Els preus “des de” es concreten a la proposta.",
+    "start": "Obre el configurador complet"
+  },
+  "insights": {
+    "title": "Insights",
+    "lead": "Guies pràctiques sobre webs, IA, automatització i posicionament.",
+    "all": "Tots els articles"
+  },
+  "final": {
+    "title": "Parlem.",
+    "lead": "Explica’ns on és el teu negoci avui i on el vols portar. Et respondrem amb una proposta concreta.",
+    "contact": "Escriu-nos"
+  }
+}

@@ -73,6 +73,8 @@ export function Configurator({ catalog, bookingUrl, preselect }: { catalog: Cata
       const items = WEB_IDS.includes(preselect) ? [...next.items.filter((i) => !WEB_IDS.includes(i.productId)), { productId: preselect }] : [...next.items, { productId: preselect }];
       next = { ...next, items, touchedItems: true };
     }
+    // Syncing from an external store (localStorage) after hydration is the intended use of an effect.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setState(next);
     setHydrated(true);
   }, [preselect, byId]);
@@ -266,12 +268,12 @@ function useServerQuote(items: Items) {
   const [state, setState] = useState<{ quote: Quote | null; loading: boolean }>({ quote: null, loading: false });
   const key = JSON.stringify(items);
   useEffect(() => {
+    const ctrl = new AbortController();
     if (!items.length) {
-      setState({ quote: null, loading: false });
+      queueMicrotask(() => setState({ quote: null, loading: false }));
       return;
     }
-    const ctrl = new AbortController();
-    setState((s) => ({ ...s, loading: true }));
+    queueMicrotask(() => !ctrl.signal.aborted && setState((s) => ({ ...s, loading: true })));
     const id = window.setTimeout(async () => {
       try {
         const res = await fetch('/api/quote', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: key === '[]' ? '{"items":[]}' : JSON.stringify({ items: JSON.parse(key) }), signal: ctrl.signal });

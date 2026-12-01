@@ -193,14 +193,26 @@ function CloudSea({ progressRef, reducedMotion }: Omit<HeroSceneProps, 'quality'
   );
 }
 
+/** Deterministic PRNG (mulberry32): the same sky on every render, and pure for React. */
+function mulberry32(seed: number) {
+  return () => {
+    seed |= 0;
+    seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
 function Stars({ count }: { count: number }) {
   const geo = useMemo(() => {
+    const rand = mulberry32(20261201);
     const g = new THREE.BufferGeometry();
     const p = new Float32Array(count * 3);
     for (let i = 0; i < count; i++) {
-      const r = 18 + Math.random() * 12;
-      const th = Math.random() * Math.PI * 2;
-      const ph = Math.random() * Math.PI * 0.45;
+      const r = 18 + rand() * 12;
+      const th = rand() * Math.PI * 2;
+      const ph = rand() * Math.PI * 0.45;
       p.set([r * Math.sin(ph) * Math.cos(th), r * Math.cos(ph) - 2, r * Math.sin(ph) * Math.sin(th) - 6], i * 3);
     }
     g.setAttribute('position', new THREE.BufferAttribute(p, 3));

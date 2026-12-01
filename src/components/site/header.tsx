@@ -34,8 +34,12 @@ export function Header() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Close the menu on navigation and with Escape; lock page scroll while open.
-  useEffect(() => setOpen(false), [pathname]);
+  // Close the menu on navigation (state reset during render, no effect needed) and with Escape.
+  const [lastPath, setLastPath] = useState(pathname);
+  if (lastPath !== pathname) {
+    setLastPath(pathname);
+    setOpen(false);
+  }
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
@@ -61,7 +65,6 @@ export function Header() {
     </a>
   ) : (
     <Link
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       href={{ pathname, params } as any}
       locale={other}
       hrefLang={other}

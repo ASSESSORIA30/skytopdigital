@@ -40,7 +40,6 @@ export async function Footer() {
                   <Link href={{ pathname: '/serveis/[slug]', params: { slug: s.slug[locale] } }} className={linkCls}>{s.name[locale]}</Link>
                 </li>
               ))}
-              <li><Link href="/lab" className={linkCls}>{t('nav.lab')}</Link></li>
             </ul>
           </nav>
           <nav aria-labelledby="f-company">
@@ -50,8 +49,7 @@ export async function Footer() {
               <li><Link href="/plans" className={linkCls}>{t('nav.plans')}</Link></li>
               <li><Link href="/insights" className={linkCls}>{t('nav.insights')}</Link></li>
               <li><Link href="/nosaltres" className={linkCls}>{t('nav.about')}</Link></li>
-              <li><Link href="/contacte" className={linkCls}>{t('nav.contact')}</Link></li>
-              <li><Link href="/area-client" className={linkCls}>{t('nav.clientArea')}</Link></li>
+              <li><Link href="/configurador" className={linkCls}>{t('nav.contact')}</Link></li>
             </ul>
           </nav>
           <nav aria-labelledby="f-legal">

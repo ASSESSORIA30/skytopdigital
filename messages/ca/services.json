@@ -1,66 +1,20 @@
 {
   "meta": {
-    "title": "Solucions",
-    "description": "Webs premium, botigues online, CRM i software a mida, automatitzacions, agents d’IA i SEO per a empreses, per quota mensual."
+    "title": "Serveis",
+    "description": "Webs premium per subscripció i, quan cal, software, automatitzacions i intel·ligència artificial a mida."
   },
-  "eyebrow": "Solucions",
-  "title1": "Tot el que el negoci",
-  "title2": "necessita en digital.",
-  "title": "Quatre serveis que treballen junts.",
-  "lead": "Catorze solucions agrupades en quatre àmbits. Pots començar per una i afegir-ne quan el negoci ho demani: tot ho fa el mateix equip, amb la mateixa base tècnica.",
-  "main": {
-    "tag": "Servei principal",
-    "discover": "Descobreix el servei",
-    "configure": "Vull una solució com aquesta",
-    "demo": "Prova la demo"
-  },
-  "solution": {
-    "service": "Servei",
-    "configure": "Vull una solució com aquesta",
-    "configureShort": "Configura",
-    "demo": "Demo",
-    "count": "{count, plural, one {# solució} other {# solucions}}",
-    "estimate": "Estimació amb els preus del catàleg"
-  },
-  "servicesTitle": "Els quatre serveis",
-  "servicesLead": "Cada solució pertany a un servei. Aquí tens com treballem cadascun, amb plans i preus.",
-  "solutionsTitle": "Solucions d’aquest servei",
-  "solutionsLead": "Tria’n una i la portem al configurador amb els serveis que necessita.",
-  "builds": "Què construïm",
+  "title": "Tres coses. Molt ben fetes.",
+  "lead": "Les webs són el nostre ofici principal. Al seu voltant, software, automatitzacions i IA fets a mida per al teu negoci.",
+  "builds": "Què fem",
   "process": "Com treballem",
   "plans": "Plans",
   "faq": "Preguntes freqüents",
-  "allServices": "Totes les solucions",
+  "allServices": "Tots els serveis",
   "nextService": "Següent servei",
-  "mock": {
-    "demo": "Demo",
-    "webHeadline": "La teva marca, a una altra altitud",
-    "webToast": "Web publicada",
-    "webToastSub": "Rendiment i SEO revisats",
-    "crmTitle": "Pipeline",
-    "crmLabel": "Oportunitats obertes",
-    "crmCols": [
-      "Nou",
-      "Proposta",
-      "Guanyat"
-    ],
-    "crmToast": "Pressupost enviat",
-    "crmToastSub": "PDF generat a partir de la fitxa",
-    "flowTitle": "Flux: nou contacte",
-    "flowSteps": [
-      "Formulari web",
-      "Fitxa al CRM",
-      "Correu de benvinguda",
-      "Avís a l’equip"
-    ],
-    "flowToast": "Flux executat",
-    "flowToastSub": "4 passos, sense errors",
-    "aiName": "Assistent IA",
-    "chat1": "Teniu hora dijous a la tarda?",
-    "chat2": "Sí: a les 17 h o a les 18.30 h. Quina et va millor?",
-    "chat3": "A les 18.30 h, gràcies!",
-    "typing": "escrivint…",
-    "aiToast": "Cita proposada",
-    "aiToastSub": "Pendent de confirmació"
-  }
+  "custom": "Pressupost a mida",
+  "from": "Des de 39 €/mes",
+  "more": "Descobreix-ho",
+  "related": "Projecte relacionat",
+  "cta": "Parlem del teu projecte",
+  "customLead": "Aquest servei es pressuposta a mida després d’una primera conversa."
 }

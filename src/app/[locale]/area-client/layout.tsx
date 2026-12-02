@@ -1,3 +1,4 @@
+import { ScopedMessages } from '@/components/site/scoped-messages';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { hasLocale } from 'next-intl';
@@ -19,7 +20,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: { default: t('meta.title'), template: `%s · ${t('meta.title')}` }, robots: { index: false, follow: false } };
 }
 
-export default async function PortalLayout({ children, params }: Props) {
+export default async function PortalLayoutWithMessages(props: Props) {
+  return <ScopedMessages namespaces={['portal']}>{await PortalLayout(props)}</ScopedMessages>;
+}
+
+async function PortalLayout({ children, params }: Props) {
   const { locale: raw } = await params;
   const locale = hasLocale(routing.locales, raw) ? raw : routing.defaultLocale;
   setRequestLocale(locale);

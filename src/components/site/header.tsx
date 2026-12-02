@@ -10,12 +10,11 @@ import { wordmark } from '@/components/brand/logo-data';
 import { useAlternates } from './alternates';
 
 const NAV = [
+  { href: '/', key: 'home' },
   { href: '/serveis', key: 'services' },
-  { href: '/lab', key: 'lab' },
   { href: '/projectes', key: 'work' },
   { href: '/plans', key: 'plans' },
   { href: '/insights', key: 'insights' },
-  { href: '/nosaltres', key: 'about' },
 ] as const;
 
 /**
@@ -63,7 +62,7 @@ export function Header() {
     };
   }, [open]);
 
-  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  const isActive = (href: string) => (href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`));
   const scaleFor = (i: number) => (hover === null ? 1 : i === hover ? 1.14 : Math.abs(i - hover) === 1 ? 1.06 : 1);
 
   const languageHref = alternates[other];
@@ -149,7 +148,7 @@ export function Header() {
       <div id="mobile-menu" hidden={!open} className="pointer-events-auto fixed inset-x-3 top-20 bottom-3 lg:hidden">
         <nav aria-label={t('label')} className="glass glass-rim flex h-full flex-col justify-between overflow-y-auto rounded-[2rem] p-6">
           <ul className="space-y-1">
-            {[{ href: '/', key: 'home' } as const, ...NAV, { href: '/contacte', key: 'contact' } as const].map((item) => (
+            {[...NAV, { href: '/configurador', key: 'contact' } as const].map((item) => (
               <li key={item.href}>
                 <Link href={item.href} className="block rounded-2xl px-3 py-2.5 text-3xl font-light tracking-tight text-ink hover:bg-white/60">
                   {t(item.key)}
@@ -160,7 +159,6 @@ export function Header() {
           <div className="mt-8 space-y-3">
             <p className="text-center text-sm font-medium text-electric-ink">{t('priceChip')}</p>
             <Link href="/configurador" className="flex w-full items-center justify-center rounded-full bg-action px-6 py-4 font-medium text-white">{t('cta')}</Link>
-            <Link href="/area-client" className="block text-center text-sm text-ink-soft underline-offset-4 hover:underline">{t('clientArea')}</Link>
           </div>
         </nav>
       </div>

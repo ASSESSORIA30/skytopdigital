@@ -2,10 +2,9 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
 const PAGES = [
-  '/', '/serveis', '/serveis/webs-premium', '/plans', '/configurador', '/projectes', '/projectes/crm-modulardom',
-  '/insights', '/nosaltres', '/contacte', '/avis-legal', '/privadesa', '/cookies', '/condicions-subscripcio',
-  '/es', '/es/servicios/agentes-ia', '/es/planes', '/es/proyectos', '/es/contacto',
-  '/lab', '/lab/crm', '/lab/ai-agent', '/lab/shop', '/lab/document-ai', '/es/lab', '/es/lab/bookings',
+  '/', '/serveis', '/serveis/webs-premium', '/serveis/software-i-automatitzacio', '/tarifes', '/parlem', '/projectes',
+  '/blog', '/blog/web-per-subscripcio-o-pagament-unic', '/nosaltres', '/avis-legal', '/privadesa', '/cookies', '/condicions-subscripcio',
+  '/es', '/es/servicios/inteligencia-artificial', '/es/tarifas', '/es/hablemos', '/es/proyectos', '/es/blog',
 ];
 
 test.describe('public pages', () => {
@@ -28,52 +27,47 @@ test.describe('public pages', () => {
 });
 
 test('localized SEO: lang, canonical and hreflang', async ({ page }) => {
-  await page.goto('/serveis/automatitzacions');
+  await page.goto('/serveis/software-i-automatitzacio');
   await expect(page.locator('html')).toHaveAttribute('lang', 'ca');
   const es = await page.locator('link[rel="alternate"][hreflang="es"]').getAttribute('href');
-  expect(es).toContain('/es/servicios/automatizaciones');
+  expect(es).toContain('/es/servicios/software-y-automatizacion');
   await expect(page.locator('link[rel="alternate"][hreflang="x-default"]')).toHaveCount(1);
-  await page.goto('/es/servicios/automatizaciones');
+  await page.goto('/es/servicios/software-y-automatizacion');
   await expect(page.locator('html')).toHaveAttribute('lang', 'es');
 });
 
 test('language switcher keeps the equivalent page', async ({ page, isMobile }) => {
   test.skip(isMobile, 'switcher is identical on mobile');
-  await page.goto('/serveis/agents-ia');
+  await page.goto('/serveis/intelligencia-artificial');
   await page.getByRole('link', { name: /castellano|castellà/i }).click();
-  await expect(page).toHaveURL(/\/es\/servicios\/agentes-ia$/);
+  await expect(page).toHaveURL(/\/es\/servicios\/inteligencia-artificial$/);
 });
 
-test('configurator: live quote, server validation, lead and PDF', async ({ page }) => {
-  await page.goto('/configurador');
-  await page.getByText('Serveis professionals').click();
-  await page.getByText('Aconseguir més clients').click();
+test('Parlem: 3-step commercial configurator sends the request', async ({ page }) => {
+  await page.goto('/parlem');
   await page.getByRole('button', { name: /Continua/ }).click();
-  await page.getByText('Pressupostos', { exact: true }).click();
+  await expect(page.getByText('Tria almenys una opció.')).toBeVisible();
+  await page.getByText('Una web nova').click();
+  await page.getByText('Automatitzar processos').click();
   await page.getByRole('button', { name: /Continua/ }).click();
-  const total = page.getByRole('complementary').locator('[aria-live="polite"]').first();
-  await expect(total).toContainText('€');
-  await expect(page.getByText('Preu validat al servidor')).toBeVisible();
-  await page.getByRole('button', { name: /Continua/ }).click();
-  await page.getByRole('button', { name: /Continua/ }).click();
-  // Validation messages are announced and linked to their fields.
-  await page.getByRole('button', { name: /Envia i rep/ }).click();
-  await expect(page.getByText('Cal acceptar la política de privadesa')).toBeVisible();
   await page.getByRole('textbox', { name: 'Nom i cognoms' }).fill('Persona Prova');
   await page.getByRole('textbox', { name: 'Correu electrònic' }).fill('prova@example.com');
+  await page.getByRole('textbox', { name: 'Nom del negoci' }).fill('Negoci Prova');
   await page.getByRole('checkbox', { name: /política de privadesa/ }).check();
-  await page.getByRole('button', { name: /Envia i rep/ }).click();
-  await expect(page.getByText('Sol·licitud rebuda')).toBeVisible();
-  const download = page.waitForEvent('download');
-  await page.getByRole('button', { name: /PDF/ }).click();
-  expect((await download).suggestedFilename()).toMatch(/\.pdf$/);
+  await page.getByRole('button', { name: /Continua/ }).click();
+  await expect(page.getByText('Web Premium')).toBeVisible();
+  await expect(page.getByText('Preu validat', { exact: false })).toBeVisible();
+  await expect(page.getByText('Pressupost a mida')).toBeVisible();
+  await page.getByRole('button', { name: 'Envia la sol·licitud' }).click();
+  await expect(page.getByText('Gràcies, Persona.')).toBeVisible();
 });
 
-test('Lab demo CTA opens the configurator with the solution preselected', async ({ page }) => {
-  await page.goto('/lab/crm');
-  await page.getByRole('link', { name: /Vull una solució com aquesta/ }).first().click();
-  await expect(page).toHaveURL(/\/configurador\?s=crm/);
-  await expect(page.getByText(/CRM/).first()).toBeVisible();
+test('old URLs redirect to the new structure', async ({ request }) => {
+  for (const [from, to] of [['/plans', '/tarifes'], ['/configurador', '/parlem'], ['/lab', '/'], ['/insights', '/blog']]) {
+    const res = await request.get(from!, { maxRedirects: 0 });
+    expect(res.status()).toBe(308);
+    expect(res.headers()['location']).toContain(to);
+  }
 });
 
 test('the quote API ignores prices sent by the browser', async ({ request }) => {

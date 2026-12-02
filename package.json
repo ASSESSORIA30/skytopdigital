@@ -16,7 +16,8 @@
     "test:e2e": "playwright test --trace off",
     "test:db": "node supabase/tests/rls.test.mjs",
     "brand:build": "node scripts/build-logo.mjs",
-    "test:all": "npm run typecheck && npm test && npm run test:db && node scripts/check-messages.mjs"
+    "test:all": "npm run typecheck && npm test && npm run test:db && node scripts/check-messages.mjs",
+    "media:build": "node scripts/process-media.mjs"
   },
   "dependencies": {
     "@ai-sdk/react": "^4.0.192",

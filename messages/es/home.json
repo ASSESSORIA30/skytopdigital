@@ -1,96 +1,54 @@
 {
   "meta": {
-    "title": "SkyTopDigital · Webs premium, CRM e IA por suscripción desde 39 €/mes",
-    "description": "Diseñamos webs premium, CRM y software a medida, automatizaciones y agentes de IA. Por una cuota mensual desde 39 €/mes sin IVA y sin cuota de alta en los planes web."
+    "title": "SkyTopDigital · Diseño que impacta. Webs que venden.",
+    "description": "Estudio digital: webs premium a medida por suscripción desde 39 €/mes sin IVA. Software, automatizaciones e IA a medida."
   },
   "hero": {
-    "line1": "Tu negocio,",
-    "line2": "a otra altitud.",
-    "lead": "Webs premium, CRM, automatizaciones y agentes de IA, diseñados y mantenidos por un solo equipo.",
-    "priceFrom": "Suscripción desde",
+    "titleA": "Diseño que impacta.",
+    "titleB": "Webs que venden.",
+    "claim": "Tu web por menos de un café al día.",
+    "from": "Desde",
     "price": "39 €",
     "perMonth": "/mes",
-    "priceNote": "Sin cuota de alta en los planes web. Precios sin IVA.",
-    "labPill": "Nuevo: prueba nuestras soluciones en el SkyTop Lab",
-    "labCta": "Explora el SkyTop Lab",
-    "scroll": "Desplázate",
-    "mock": {
-      "demo": "Demo",
-      "webTitle": "Web Signature",
-      "webHeadline": "Diseño que se nota",
-      "phoneName": "Asistente IA",
-      "chat1": "¡Hola! Quería reservar mesa para el sábado.",
-      "chat2": "Perfecto. ¿Para cuántas personas y a qué hora?",
-      "chat3": "Somos 4, a las 21 h.",
-      "typing": "escribiendo…",
-      "dashTitle": "Pipeline",
-      "dashValue": "Oportunidades",
-      "toast": "Propuesta aceptada",
-      "toastSub": "Contratación iniciada automáticamente"
-    }
-  },
-  "model": {
-    "title": "Una cuota mensual. Sin pagar miles de euros de entrada.",
-    "lead": "La cuota incluye diseño, desarrollo, alojamiento, mantenimiento y horas de cambios cada mes. Cada plan tiene límites claros.",
-    "facts": [
-      {
-        "value": "0 €",
-        "label": "de cuota de alta en los planes web"
-      },
-      {
-        "value": "39 €",
-        "label": "al mes, el plan web más pequeño, sin IVA"
-      },
-      {
-        "value": "24",
-        "label": "meses de permanencia en los planes web estándar"
-      },
-      {
-        "value": "1–6 h",
-        "label": "de cambios incluidos cada mes, según el plan"
-      }
-    ],
-    "plansCta": "Compara los planes"
+    "note": "39 €/mes son unos 1,28 € al día. Sin cuota de alta y sin IVA.",
+    "cta": "Hablemos de tu proyecto",
+    "secondary": "Ver proyectos",
+    "promises": [
+      "Diseño a medida",
+      "Alojamiento y mantenimiento incluidos",
+      "Cambios cada mes"
+    ]
   },
   "work": {
     "title": "Proyectos",
-    "lead": "Webs, CRM y proyectos de IA que hemos construido o estamos construyendo. Cuando los datos son internos, lo mostramos con datos ficticios.",
-    "prev": "Proyecto anterior",
-    "next": "Proyecto siguiente",
-    "open": "Abre el proyecto"
+    "lead": "Una selección de webs, software e IA que hemos hecho. Míralo tal como funciona.",
+    "open": "Ver el proyecto",
+    "all": "Todos los proyectos"
   },
-  "builder": {
-    "title": "Dinos qué necesitas. El precio lo ves al momento.",
-    "lead": "Elige servicios y mira cómo cambia la cuota. En el configurador completo, nuestro asesor con IA te ayuda a decidir y te prepara una propuesta en PDF.",
-    "total": "Cuota mensual estimada",
-    "hint": "Precio orientativo sin IVA. Los precios “desde” se concretan en la propuesta.",
-    "start": "Abre el configurador completo"
+  "services": {
+    "title": "Qué hacemos",
+    "lead": "Las webs son nuestro oficio principal. Cuando el negocio lo pide, añadimos software, automatizaciones e inteligencia artificial a medida.",
+    "main": "Servicio principal",
+    "custom": "Presupuesto a medida",
+    "from": "Desde 39 €/mes",
+    "more": "Descúbrelo"
   },
-  "insights": {
-    "title": "Insights",
-    "lead": "Guías prácticas sobre webs, IA, automatización y posicionamiento.",
+  "pricing": {
+    "title": "Tres planes. Todo incluido.",
+    "lead": "Diseño, desarrollo, alojamiento, mantenimiento y horas de cambios cada mes. Sin cuota de alta.",
+    "customTitle": "Software, CRM, automatizaciones e IA",
+    "customText": "Cada proyecto es distinto: te lo presupuestamos a medida tras una primera conversación.",
+    "customCta": "Pide presupuesto",
+    "all": "Ver todas las tarifas"
+  },
+  "blog": {
+    "title": "Blog",
+    "lead": "Guías prácticas sobre webs, IA y negocio digital.",
     "all": "Todos los artículos"
   },
   "final": {
     "title": "Hablemos.",
-    "lead": "Cuéntanos dónde está tu negocio hoy y adónde lo quieres llevar. Te responderemos con una propuesta concreta.",
-    "contact": "Escríbenos"
-  },
-  "solutions": {
-    "title": "Catorce soluciones. Un solo equipo.",
-    "lead": "Las webs premium son nuestro oficio principal. A su alrededor conectamos el software, la IA y las automatizaciones que tu negocio necesita.",
-    "configure": "Configúralo",
-    "demo": "Prueba la demo",
-    "previewLabel": "Vista previa"
-  },
-  "macbook": {
-    "title": "Webs que se notan desde el primer segundo.",
-    "lead": "Dirección de arte, movimiento y rendimiento. Diseñamos cada web a medida y la mantenemos cada mes dentro de la cuota.",
-    "cta": "Descubre las webs premium"
-  },
-  "lab": {
-    "title": "Pruébalo antes de pedirlo.",
-    "lead": "En el SkyTop Lab puedes usar demostraciones reales de CRM, dashboards, agentes de IA, tiendas, reservas y automatizaciones, con datos ficticios.",
-    "cta": "Entra en el SkyTop Lab"
+    "lead": "Cuéntanos tu proyecto y te propondremos el plan que mejor encaja.",
+    "cta": "Empieza ahora"
   }
 }

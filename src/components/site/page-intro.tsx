@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 export function PageIntro({ eyebrow, title, lead, children }: { eyebrow?: ReactNode; title: ReactNode; lead?: ReactNode; children?: ReactNode }) {
   return (
     <header className="relative isolate overflow-hidden pt-[calc(var(--header-h)+5rem)] pb-16 md:pb-24 md:pt-[calc(var(--header-h)+8rem)]">
-      <div aria-hidden className="sky-backdrop absolute inset-0 -z-20" />
+      <div aria-hidden className="absolute inset-0 -z-20 bg-[radial-gradient(120%_90%_at_80%_0%,#bfe3ff_0%,#dcefff_35%,transparent_70%),linear-gradient(180deg,#e6f4ff,#f5f9fd)]" />
       <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-b from-transparent via-white/20 to-canvas" />
       <div className="container-site relative">
         {eyebrow ? <div className="mb-6 text-sm font-medium text-electric-ink">{eyebrow}</div> : null}

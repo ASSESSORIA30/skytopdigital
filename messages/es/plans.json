@@ -1,160 +1,22 @@
 {
   "meta": {
-    "title": "Planes y precios",
-    "description": "Planes mensuales para webs, CRM, software a medida, automatizaciones y agentes de IA. Precios sin IVA, límites claros y sin cuota de alta en los planes web."
+    "title": "Tarifas",
+    "description": "Tres planes de web por suscripción: Essential 39 €/mes, Premium 79 €/mes y Signature 149 €/mes, sin IVA y sin cuota de alta. Software, CRM, automatizaciones e IA a medida."
   },
-  "eyebrow": "Planes y precios",
-  "title1": "Planes claros,",
-  "title2": "cuotas mensuales.",
-  "lead": "Todos los precios son mensuales y sin IVA. Cada plan tiene unos límites definidos: no ofrecemos desarrollo, cambios ni consumo de IA ilimitados, porque así podemos mantener la calidad y el precio.",
-  "facts": {
-    "term": "{months} meses de permanencia en los planes web",
-    "setup": "Sin cuota de alta",
-    "vat": "Precios mensuales sin IVA",
-    "hours": "Horas de cambios incluidas cada mes"
-  },
-  "railLabel": "Escala de planes web",
-  "webTitle": "Webs",
-  "webLead": "Diseño, alojamiento, mantenimiento y horas de cambios en una sola cuota.",
-  "servicesTitle": "CRM, software, automatización e IA",
-  "servicesLead": "Se pueden contratar solos o con cualquier plan web. Los precios «desde» dependen de usuarios, flujos o volumen, y se confirman en la propuesta.",
-  "addonsTitle": "Complementos",
+  "title": "Tarifas claras.",
+  "lead": "Tres planes mensuales para tu web, con todo incluido. El resto de servicios se presupuestan a medida.",
+  "recommended": "Recomendado",
+  "choose": "Quiero el plan {name}",
+  "customTitle": "Software, CRM, automatizaciones e IA",
+  "customText": "Cada proyecto es distinto. Te escuchamos, definimos el alcance y te preparamos una propuesta con fases, plazos y cuota de mantenimiento.",
+  "customItems": [
+    "CRM y software a medida",
+    "Automatizaciones",
+    "Agentes de IA y WhatsApp IA",
+    "Portales privados y herramientas internas"
+  ],
+  "customCta": "Pide presupuesto",
   "termsTitle": "Condiciones principales",
   "fullTerms": "Lee las condiciones de suscripción",
-  "recommended": "Recomendado para captar clientes",
-  "bundle": "Todo en uno",
-  "choose": "Configura con {name}",
-  "includes": "Incluye",
-  "compare": "Compara los planes web",
-  "compareLead": "Los límites de cada plan, fila por fila.",
-  "compareCaption": "Comparación de los planes web: cuota, permanencia y límites de cada plan",
-  "compareScroll": "Tabla de comparación (desplaza horizontalmente para ver todos los planes)",
-  "feature": "Característica",
-  "yes": "Incluido",
-  "no": "No incluido",
-  "rows": {
-    "price": "Cuota mensual",
-    "term": "Permanencia",
-    "setup": "Cuota de alta",
-    "setupValue": "0 €",
-    "termValue": "{months} meses"
-  },
-  "compareRows": [
-    {
-      "label": "Páginas",
-      "values": [
-        "5",
-        "10",
-        "20",
-        "20"
-      ]
-    },
-    {
-      "label": "Idiomas",
-      "values": [
-        "1",
-        "2",
-        "2",
-        "2"
-      ]
-    },
-    {
-      "label": "Diseño",
-      "values": [
-        "Sistema visual adaptado",
-        "A medida",
-        "Dirección de arte, 3D y scroll",
-        "Dirección de arte, 3D y scroll"
-      ]
-    },
-    {
-      "label": "Horas de cambios al mes",
-      "values": [
-        "1 h",
-        "2 h",
-        "4 h",
-        "6 h"
-      ]
-    },
-    {
-      "label": "Rondas de revisión en la creación",
-      "values": [
-        "2",
-        "3",
-        "4",
-        "4"
-      ]
-    },
-    {
-      "label": "SEO",
-      "values": [
-        "Técnico básico",
-        "On-page y analítica",
-        "Avanzado y datos estructurados",
-        "Avanzado y datos estructurados"
-      ]
-    },
-    {
-      "label": "Informe de resultados",
-      "values": [
-        "no",
-        "Trimestral",
-        "Mensual",
-        "Mensual y reunión de seguimiento"
-      ]
-    },
-    {
-      "label": "Soporte prioritario",
-      "values": [
-        "no",
-        "no",
-        "yes",
-        "yes"
-      ]
-    },
-    {
-      "label": "CRM",
-      "values": [
-        "no",
-        "no",
-        "no",
-        "3 usuarios"
-      ]
-    },
-    {
-      "label": "Automatizaciones",
-      "values": [
-        "no",
-        "no",
-        "no",
-        "2 flujos"
-      ]
-    },
-    {
-      "label": "Agente IA web",
-      "values": [
-        "no",
-        "no",
-        "no",
-        "500 conversaciones/mes"
-      ]
-    }
-  ],
-  "tray": {
-    "title": "Monta tu plan y mira el total",
-    "lead": "Elige un plan web y añade complementos. El total se actualiza al momento con el mismo motor de precios del configurador.",
-    "base": "Plan web",
-    "addons": "Complementos",
-    "total": "Cuota mensual estimada",
-    "detail": "Detalle de la cuota",
-    "requires": "Necesita {plans}",
-    "note": "Importe orientativo. En el configurador el precio se vuelve a calcular y se valida en el servidor.",
-    "cta": "Continúa al configurador",
-    "selected": "Añadido",
-    "add": "Añade"
-  },
-  "extraHour": "Hora puntual de desarrollo",
-  "customTitle": "Proyectos complejos",
-  "customText": "Software a medida, integraciones con sistemas existentes o un Business 360 ampliado tienen condiciones personalizadas. Cuéntanos el proyecto y te preparamos una propuesta.",
-  "faqTitle": "Preguntas frecuentes"
+  "extraHour": "Horas adicionales: {price}/h sin IVA"
 }

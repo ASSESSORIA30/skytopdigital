@@ -2,12 +2,10 @@ import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
-import { projects } from '@/content/projects';
+import { publishedProjects } from '@/content/portfolio';
 import { pageMetadata } from '@/lib/seo';
 import { PageIntro } from '@/components/site/page-intro';
-import { ProjectCover } from '@/components/work/project-cover';
-import { Showcase } from '@/components/work/showcase';
-import { ChatScreen, DashCard, Phone } from '@/components/aero/mockups';
+import { ProjectStage } from '@/components/showcase/project-stage';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -19,54 +17,38 @@ export default async function WorkPage({ params }: { params: Promise<{ locale: L
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('work');
-  const tc = await getTranslations('common');
+  const work = publishedProjects();
   return (
     <>
       <PageIntro title={t('title')} lead={t('lead')} />
-      <Showcase count={projects.length}>
-        {projects.map((p, i) => (
-          <article key={p.slug} data-scene aria-labelledby={`p-${p.slug}`} className="relative flex w-full items-center px-5 lg:h-full lg:w-[86vw] lg:px-[4vw]">
-            <div className="grid w-full items-center gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
-              <div className="relative z-10">
-                <p className="tabular text-sm text-electric-ink">{String(i + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}</p>
-                <h2 id={`p-${p.slug}`} className="mt-3 font-light tracking-[-0.045em] text-ink [font-size:clamp(2.6rem,1.5rem+4vw,6rem)] [line-height:0.95]">{p.name}</h2>
-                <p className="mt-4 text-lg text-ink-soft">{p.service[locale]}</p>
-                <p className="mt-4 max-w-[44ch] text-ink-soft">{p.summary[locale]}</p>
-                <div className="mt-7 flex flex-wrap items-center gap-3">
-                  <Link href={{ pathname: '/projectes/[slug]', params: { slug: p.slug } }} className="rounded-full bg-action px-5 py-3 text-sm font-medium text-white hover:bg-action-hover">
-                    {tc('cta.readMore')}<span className="sr-only">: {p.name}</span>
+      <div className="container-site pb-28">
+        {work.length ? (
+          <div className="space-y-32 md:space-y-44">
+            {work.map((p, i) => (
+              <article key={p.slug} aria-labelledby={`p-${p.slug}`} className="scene-rise">
+                <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
+                  <div>
+                    <p className="tabular text-sm font-medium text-electric-ink">{String(i + 1).padStart(2, '0')} · {p.kind[locale]}</p>
+                    <h2 id={`p-${p.slug}`} className="mt-2 font-light tracking-[-0.045em] text-ink [font-size:clamp(2.6rem,1.5rem+4vw,6rem)] [line-height:0.95]">{p.name}</h2>
+                    <p className="mt-4 max-w-[52ch] text-lg text-ink-soft">{p.summary[locale]}</p>
+                  </div>
+                  <Link href={{ pathname: '/projectes/[slug]', params: { slug: p.slug } }} className="rounded-full bg-action px-6 py-3.5 font-medium text-white hover:bg-action-hover">
+                    {locale === 'ca' ? 'Veure el projecte' : 'Ver el proyecto'}<span className="sr-only">: {p.name}</span>
                   </Link>
-                  <span className="rounded-full bg-sky-100 px-3 py-1.5 text-xs font-medium text-electric-ink">{tc(`status.${p.status}`)}</span>
                 </div>
-              </div>
-              <div aria-hidden className="sky-backdrop relative aspect-[16/11] overflow-hidden rounded-[2.5rem] shadow-[var(--shadow-float)]">
-                <div className="absolute inset-0 bg-linear-to-t from-white/50 to-transparent" />
-                <div data-parallax="6" className="absolute left-[7%] top-[9%] w-[72%]">
-                  <div className="glass glass-rim overflow-hidden rounded-[1.4rem] p-2">
-                    <div className="overflow-hidden rounded-[1rem]"><ProjectCover project={p} className="aspect-[16/10] w-full" /></div>
-                  </div>
+                <div className="scene-parallax mx-auto max-w-6xl">
+                  <ProjectStage project={p} locale={locale} priority={i === 0} />
                 </div>
-                {p.kind === 'crm' ? (
-                  <div data-parallax="14" className="absolute bottom-[7%] right-[6%] w-[38%]">
-                    <DashCard title={p.name} label="Pipeline" value="24" demo={tc('status.demo').split(' ')[0]} />
-                  </div>
-                ) : (
-                  <div data-parallax="16" className="absolute bottom-[-12%] right-[7%] w-[24%] min-w-28">
-                    <Phone>
-                      {p.kind === 'ai' ? (
-                        <ChatScreen name={p.name} messages={[{ me: false, text: locale === 'ca' ? 'Hola! En què et puc ajudar?' : '¡Hola! ¿En qué te puedo ayudar?' }]} demo="Demo" />
-                      ) : (
-                        <ProjectCover project={p} className="aspect-[9/17] w-full" />
-                      )}
-                    </Phone>
-                  </div>
-                )}
-              </div>
-            </div>
-          </article>
-        ))}
-      </Showcase>
-      <div className="h-24" />
+              </article>
+            ))}
+          </div>
+        ) : (
+          <div className="rounded-[2.5rem] bg-white p-10 text-center shadow-[0_0_0_1px_rgb(10_26_58/0.06)] md:p-16">
+            <p className="mx-auto max-w-[52ch] text-xl text-ink-soft">{t('empty')}</p>
+            <Link href="/configurador" className="mt-8 inline-flex rounded-full bg-action px-7 py-4 font-medium text-white hover:bg-action-hover">{t('cta')}</Link>
+          </div>
+        )}
+      </div>
     </>
   );
 }

@@ -140,7 +140,7 @@
   /* Daylight sky backdrop used behind glass compositions. */
   .sky-backdrop {
     background-color: var(--color-sky-100);
-    background-image: url('/aero/sky.webp');
+    background-image: url('/aero/sky-1280.webp');
     background-size: cover;
     background-position: center;
   }
@@ -212,6 +212,22 @@
   .aero-pop { opacity: 1; transform: none; }
   .aero-draw { stroke-dashoffset: 0; }
 }
+
+/* Hero entrance: transform only (never opacity), so the headline counts as painted immediately (LCP). */
+.hero-rise { animation: hero-rise 0.9s var(--ease-altitude) both; }
+.hero-stage { animation: hero-stage 1.2s 0.1s var(--ease-altitude) both; }
+@keyframes hero-rise { from { transform: translateY(18px); } }
+@keyframes hero-stage { from { transform: translateY(36px) scale(0.98); } }
+
+/* Scroll-driven reveal for showcase scenes (CSS only; static where unsupported or reduced motion). */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scene-rise { animation: scene-rise linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
+    .scene-parallax { animation: scene-parallax linear both; animation-timeline: view(); animation-range: cover; }
+  }
+}
+@keyframes scene-rise { from { transform: translateY(70px) scale(0.96); opacity: 0.4; } }
+@keyframes scene-parallax { from { transform: translateY(40px); } to { transform: translateY(-40px); } }
 
 /* Page transitions (React <ViewTransition>): the new page rises like gaining altitude. */
 ::view-transition-old(root) {

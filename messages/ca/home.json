@@ -1,96 +1,54 @@
 {
   "meta": {
-    "title": "SkyTopDigital · Webs premium, CRM i IA per subscripció des de 39 €/mes",
-    "description": "Dissenyem webs premium, CRM i software a mida, automatitzacions i agents d’IA. Per una quota mensual des de 39 €/mes sense IVA i sense quota d’alta als plans web."
+    "title": "SkyTopDigital · Disseny que impacta. Webs que venen.",
+    "description": "Estudi digital: webs premium a mida per subscripció des de 39 €/mes sense IVA. Software, automatitzacions i IA a mida."
   },
   "hero": {
-    "line1": "El teu negoci,",
-    "line2": "a una altra altitud.",
-    "lead": "Webs premium, CRM, automatitzacions i agents d’IA, dissenyats i mantinguts per un sol equip.",
-    "priceFrom": "Subscripció des de",
+    "titleA": "Disseny que impacta.",
+    "titleB": "Webs que venen.",
+    "claim": "La teva web per menys d’un cafè al dia.",
+    "from": "Des de",
     "price": "39 €",
     "perMonth": "/mes",
-    "priceNote": "Sense quota d’alta als plans web. Preus sense IVA.",
-    "labPill": "Nou: prova les nostres solucions al SkyTop Lab",
-    "labCta": "Explora el SkyTop Lab",
-    "scroll": "Desplaça’t",
-    "mock": {
-      "demo": "Demo",
-      "webTitle": "Web Signature",
-      "webHeadline": "Disseny que es nota",
-      "phoneName": "Assistent IA",
-      "chat1": "Hola! Voldria reservar taula per dissabte.",
-      "chat2": "Perfecte. Per a quantes persones i a quina hora?",
-      "chat3": "Som 4, a les 21 h.",
-      "typing": "escrivint…",
-      "dashTitle": "Pipeline",
-      "dashValue": "Oportunitats",
-      "toast": "Proposta acceptada",
-      "toastSub": "Contractació iniciada automàticament"
-    }
-  },
-  "model": {
-    "title": "Una quota mensual. Sense pagar milers d’euros d’entrada.",
-    "lead": "La quota inclou disseny, desenvolupament, allotjament, manteniment i hores de canvis cada mes. Cada pla té límits clars.",
-    "facts": [
-      {
-        "value": "0 €",
-        "label": "de quota d’alta als plans web"
-      },
-      {
-        "value": "39 €",
-        "label": "al mes, el pla web més petit, sense IVA"
-      },
-      {
-        "value": "24",
-        "label": "mesos de permanència als plans web estàndard"
-      },
-      {
-        "value": "1–6 h",
-        "label": "de canvis inclosos cada mes, segons el pla"
-      }
-    ],
-    "plansCta": "Compara els plans"
+    "note": "39 €/mes són uns 1,28 € al dia. Sense quota d’alta i sense IVA.",
+    "cta": "Parlem del teu projecte",
+    "secondary": "Veure projectes",
+    "promises": [
+      "Disseny a mida",
+      "Allotjament i manteniment inclosos",
+      "Canvis cada mes"
+    ]
   },
   "work": {
     "title": "Projectes",
-    "lead": "Webs, CRM i projectes d’IA que hem construït o estem construint. Quan les dades són internes, ho mostrem amb dades fictícies.",
-    "prev": "Projecte anterior",
-    "next": "Projecte següent",
-    "open": "Obre el projecte"
+    "lead": "Una selecció de webs, software i IA que hem fet. Mira-ho tal com funciona.",
+    "open": "Veure el projecte",
+    "all": "Tots els projectes"
   },
-  "builder": {
-    "title": "Digues què necessites. El preu el veus al moment.",
-    "lead": "Tria serveis i mira com canvia la quota. Al configurador complet, el nostre assessor amb IA t’ajuda a decidir i et prepara una proposta en PDF.",
-    "total": "Quota mensual estimada",
-    "hint": "Preu orientatiu sense IVA. Els preus “des de” es concreten a la proposta.",
-    "start": "Obre el configurador complet"
+  "services": {
+    "title": "Què fem",
+    "lead": "Les webs són el nostre ofici principal. Quan el negoci ho demana, hi afegim software, automatitzacions i intel·ligència artificial fets a mida.",
+    "main": "Servei principal",
+    "custom": "Pressupost a mida",
+    "from": "Des de 39 €/mes",
+    "more": "Descobreix-ho"
   },
-  "insights": {
-    "title": "Insights",
-    "lead": "Guies pràctiques sobre webs, IA, automatització i posicionament.",
+  "pricing": {
+    "title": "Tres plans. Tot inclòs.",
+    "lead": "Disseny, desenvolupament, allotjament, manteniment i hores de canvis cada mes. Sense quota d’alta.",
+    "customTitle": "Software, CRM, automatitzacions i IA",
+    "customText": "Cada projecte és diferent: te’l pressupostem a mida després d’una primera conversa.",
+    "customCta": "Demana pressupost",
+    "all": "Veure totes les tarifes"
+  },
+  "blog": {
+    "title": "Blog",
+    "lead": "Guies pràctiques sobre webs, IA i negoci digital.",
     "all": "Tots els articles"
   },
   "final": {
     "title": "Parlem.",
-    "lead": "Explica’ns on és el teu negoci avui i on el vols portar. Et respondrem amb una proposta concreta.",
-    "contact": "Escriu-nos"
-  },
-  "solutions": {
-    "title": "Catorze solucions. Un sol equip.",
-    "lead": "Les webs premium són el nostre ofici principal. Al seu voltant hi connectem el software, la IA i les automatitzacions que el teu negoci necessita.",
-    "configure": "Configura-ho",
-    "demo": "Prova la demo",
-    "previewLabel": "Vista prèvia"
-  },
-  "macbook": {
-    "title": "Webs que es noten des del primer segon.",
-    "lead": "Direcció d’art, moviment i rendiment. Dissenyem cada web a mida i la mantenim cada mes dins de la quota.",
-    "cta": "Descobreix les webs premium"
-  },
-  "lab": {
-    "title": "Prova-ho abans de demanar-ho.",
-    "lead": "Al SkyTop Lab pots fer servir demostracions reals de CRM, dashboards, agents d’IA, botigues, reserves i automatitzacions, amb dades fictícies.",
-    "cta": "Entra al SkyTop Lab"
+    "lead": "Explica’ns el teu projecte i et proposarem el pla que millor hi encaixa.",
+    "cta": "Comença ara"
   }
 }

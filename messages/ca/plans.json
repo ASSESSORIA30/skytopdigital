@@ -1,160 +1,22 @@
 {
   "meta": {
-    "title": "Plans i preus",
-    "description": "Plans mensuals per a webs, CRM, software a mida, automatitzacions i agents d’IA. Preus sense IVA, límits clars i sense quota d’alta als plans web."
+    "title": "Tarifes",
+    "description": "Tres plans de web per subscripció: Essential 39 €/mes, Premium 79 €/mes i Signature 149 €/mes, sense IVA i sense quota d’alta. Software, CRM, automatitzacions i IA a mida."
   },
-  "eyebrow": "Plans i preus",
-  "title1": "Plans clars,",
-  "title2": "quotes mensuals.",
-  "lead": "Tots els preus són mensuals i sense IVA. Cada pla té uns límits definits: no oferim desenvolupament, canvis ni consum d’IA il·limitats, perquè així podem mantenir la qualitat i el preu.",
-  "facts": {
-    "term": "{months} mesos de permanència als plans web",
-    "setup": "Sense quota d’alta",
-    "vat": "Preus mensuals sense IVA",
-    "hours": "Hores de canvis incloses cada mes"
-  },
-  "railLabel": "Escala de plans web",
-  "webTitle": "Webs",
-  "webLead": "Disseny, allotjament, manteniment i hores de canvis en una sola quota.",
-  "servicesTitle": "CRM, software, automatització i IA",
-  "servicesLead": "Es poden contractar sols o amb qualsevol pla web. Els preus «des de» depenen d’usuaris, fluxos o volum, i es confirmen a la proposta.",
-  "addonsTitle": "Complements",
+  "title": "Tarifes clares.",
+  "lead": "Tres plans mensuals per a la teva web, amb tot inclòs. La resta de serveis es pressuposten a mida.",
+  "recommended": "Recomanat",
+  "choose": "Vull el pla {name}",
+  "customTitle": "Software, CRM, automatitzacions i IA",
+  "customText": "Cada projecte és diferent. T’escoltem, definim l’abast i et preparem una proposta amb fases, terminis i quota de manteniment.",
+  "customItems": [
+    "CRM i software a mida",
+    "Automatitzacions",
+    "Agents d’IA i WhatsApp IA",
+    "Portals privats i eines internes"
+  ],
+  "customCta": "Demana pressupost",
   "termsTitle": "Condicions principals",
   "fullTerms": "Llegeix les condicions de subscripció",
-  "recommended": "Recomanat per captar clients",
-  "bundle": "Tot en un",
-  "choose": "Configura amb {name}",
-  "includes": "Inclou",
-  "compare": "Compara els plans web",
-  "compareLead": "Els límits de cada pla, fila per fila.",
-  "compareCaption": "Comparació dels plans web: quota, permanència i límits de cada pla",
-  "compareScroll": "Taula de comparació (desplaça horitzontalment per veure tots els plans)",
-  "feature": "Característica",
-  "yes": "Inclòs",
-  "no": "No inclòs",
-  "rows": {
-    "price": "Quota mensual",
-    "term": "Permanència",
-    "setup": "Quota d’alta",
-    "setupValue": "0 €",
-    "termValue": "{months} mesos"
-  },
-  "compareRows": [
-    {
-      "label": "Pàgines",
-      "values": [
-        "5",
-        "10",
-        "20",
-        "20"
-      ]
-    },
-    {
-      "label": "Idiomes",
-      "values": [
-        "1",
-        "2",
-        "2",
-        "2"
-      ]
-    },
-    {
-      "label": "Disseny",
-      "values": [
-        "Sistema visual adaptat",
-        "A mida",
-        "Direcció d’art, 3D i scroll",
-        "Direcció d’art, 3D i scroll"
-      ]
-    },
-    {
-      "label": "Hores de canvis al mes",
-      "values": [
-        "1 h",
-        "2 h",
-        "4 h",
-        "6 h"
-      ]
-    },
-    {
-      "label": "Rondes de revisió a la creació",
-      "values": [
-        "2",
-        "3",
-        "4",
-        "4"
-      ]
-    },
-    {
-      "label": "SEO",
-      "values": [
-        "Tècnic bàsic",
-        "On-page i analítica",
-        "Avançat i dades estructurades",
-        "Avançat i dades estructurades"
-      ]
-    },
-    {
-      "label": "Informe de resultats",
-      "values": [
-        "no",
-        "Trimestral",
-        "Mensual",
-        "Mensual i reunió de seguiment"
-      ]
-    },
-    {
-      "label": "Suport prioritari",
-      "values": [
-        "no",
-        "no",
-        "yes",
-        "yes"
-      ]
-    },
-    {
-      "label": "CRM",
-      "values": [
-        "no",
-        "no",
-        "no",
-        "3 usuaris"
-      ]
-    },
-    {
-      "label": "Automatitzacions",
-      "values": [
-        "no",
-        "no",
-        "no",
-        "2 fluxos"
-      ]
-    },
-    {
-      "label": "Agent IA web",
-      "values": [
-        "no",
-        "no",
-        "no",
-        "500 converses/mes"
-      ]
-    }
-  ],
-  "tray": {
-    "title": "Munta el teu pla i mira el total",
-    "lead": "Tria un pla web i afegeix complements. El total s’actualitza al moment amb el mateix motor de preus del configurador.",
-    "base": "Pla web",
-    "addons": "Complements",
-    "total": "Quota mensual estimada",
-    "detail": "Detall de la quota",
-    "requires": "Necessita {plans}",
-    "note": "Import orientatiu. Al configurador el preu es torna a calcular i es valida al servidor.",
-    "cta": "Continua al configurador",
-    "selected": "Afegit",
-    "add": "Afegeix"
-  },
-  "extraHour": "Hora puntual de desenvolupament",
-  "customTitle": "Projectes complexos",
-  "customText": "Software a mida, integracions amb sistemes existents o un Business 360 ampliat tenen condicions personalitzades. Explica’ns el projecte i et preparem una proposta.",
-  "faqTitle": "Preguntes freqüents"
+  "extraHour": "Hores addicionals: {price}/h sense IVA"
 }

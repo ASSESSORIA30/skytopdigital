@@ -1,203 +1,84 @@
 {
   "meta": {
-    "title": "Configurador de proyectos",
-    "description": "Cuéntanos tu negocio, elige servicios y obtén al momento una recomendación personalizada y la cuota mensual, con propuesta en PDF."
+    "title": "Hablemos de tu proyecto",
+    "description": "Cuéntanos qué necesitas en tres pasos y te recomendaremos el plan adecuado, desde 39 €/mes."
   },
-  "title": "Configura tu proyecto",
-  "lead": "Cinco pasos, unos tres minutos. Verás la cuota mensual en tiempo real y, al final, te preparamos una propuesta en PDF.",
-  "autosave": "Las respuestas se guardan en este navegador.",
-  "reset": "Volver a empezar",
+  "title": "Hablemos de tu proyecto",
+  "lead": "Tres pasos, un minuto. Te recomendamos el plan que mejor encaja y te respondemos con una propuesta.",
   "stepOf": "Paso {current} de {total}",
   "steps": {
+    "needs": "Qué necesitas",
     "business": "Tu negocio",
-    "processes": "Procesos",
-    "services": "Servicios",
-    "budget": "Presupuesto",
-    "send": "Propuesta"
+    "result": "Recomendación"
   },
   "next": "Continuar",
   "back": "Atrás",
+  "needs": {
+    "title": "¿Qué necesitas?",
+    "hint": "Puedes elegir más de una.",
+    "options": {
+      "web-new": "Una web nueva",
+      "web-redesign": "Renovar mi web",
+      "shop": "Una tienda online",
+      "software": "Un CRM o software a medida",
+      "automation": "Automatizar procesos",
+      "ai": "IA o WhatsApp IA"
+    },
+    "levelTitle": "¿Qué nivel de web buscas?",
+    "levels": {
+      "auto": "Recomiéndamelo",
+      "web-essential": "Essential",
+      "web-premium": "Premium",
+      "web-signature": "Signature"
+    },
+    "levelHints": {
+      "auto": "Elegiremos según lo que nos cuentes.",
+      "web-essential": "Una web profesional para empezar.",
+      "web-premium": "Diseño a medida para captar clientes.",
+      "web-signature": "Una experiencia que se recuerda."
+    },
+    "required": "Elige al menos una opción."
+  },
   "business": {
-    "title": "Empecemos por tu negocio",
-    "sector": "Sector",
-    "teamSize": "Personas en el equipo",
-    "goals": "¿Qué quieres conseguir?",
-    "goalsHint": "Puedes elegir más de una.",
-    "hasWebsite": "¿Ya tienes web?",
-    "yes": "Sí",
-    "no": "No",
-    "website": "Dirección de la web",
-    "analyze": "Analiza la web",
-    "analyzing": "Analizando…",
-    "analysisTitle": "Primera lectura de tu web",
-    "analysisError": "No hemos podido analizar esta dirección. Comprueba que sea pública y empiece por https://.",
-    "analysisNote": "Es una revisión automática y superficial. En la propuesta te lo detallamos.",
-    "analysisConsent": "Acepto que analicéis automáticamente la web pública indicada."
-  },
-  "sector": {
-    "professional_services": "Servicios profesionales",
-    "retail": "Comercio",
-    "hospitality": "Hostelería y turismo",
-    "construction": "Construcción y vivienda",
-    "health": "Salud y bienestar",
-    "industry": "Industria",
-    "education": "Formación",
-    "energy": "Energía",
-    "other": "Otros"
-  },
-  "goal": {
-    "leads": "Conseguir más clientes",
-    "sell_online": "Vender online",
-    "brand": "Diferenciar la marca",
-    "organise": "Organizar el equipo y los clientes",
-    "save_time": "Ahorrar tiempo en tareas repetitivas",
-    "support_24h": "Atender clientes a cualquier hora"
-  },
-  "processes": {
-    "title": "¿Qué quieres digitalizar?",
-    "lead": "Marca lo que hoy haces a mano o con hojas de cálculo. Detectaremos oportunidades de automatización.",
-    "other": "Otros procesos (opcional)",
-    "opportunities": "Oportunidades que detectamos",
-    "none": "Marca algún proceso para ver oportunidades."
-  },
-  "process": {
-    "contacts": "Gestión de contactos y clientes",
-    "quotes": "Presupuestos",
-    "invoicing": "Facturación y cobros",
-    "bookings": "Reservas y citas",
-    "support": "Atención al cliente",
-    "reports": "Informes y seguimiento",
-    "documents": "Documentación y expedientes",
-    "internal_comms": "Comunicación interna"
-  },
-  "opportunity": {
-    "auto_lead_capture": "Cada contacto de la web entra solo en el CRM, clasificado y con respuesta inmediata.",
-    "auto_quotes_pdf": "Presupuestos en PDF generados a partir de los datos del cliente.",
-    "auto_invoice_reminders": "Avisos automáticos de pagos pendientes.",
-    "auto_booking": "Reservas con confirmación y recordatorios automáticos.",
-    "auto_support_triage": "Un agente de IA responde las preguntas frecuentes y deriva el resto.",
-    "auto_weekly_report": "Un resumen semanal con los datos clave en tu correo.",
-    "auto_document_requests": "Solicitud y recogida de documentos con recordatorios.",
-    "auto_internal_notifications": "Avisos al equipo cuando pasa algo importante."
-  },
-  "services": {
-    "title": "Nuestra recomendación",
-    "lead": "La hemos preparado con tus respuestas. Puedes cambiar cualquier cosa: el precio se actualiza al momento.",
-    "recommended": "Recomendado",
-    "webPlan": "Plan web",
-    "noWeb": "Sin web",
-    "more": "Más servicios",
-    "addons": "Complementos",
-    "quantity": "{label}",
-    "decrease": "Menos {label}",
-    "increase": "Más {label}",
-    "askAdvisor": "Pregunta al asesor IA",
-    "bundle": "Con Business 360 te ahorras {amount} al mes.",
-    "applyBundle": "Cambia a Business 360"
-  },
-  "reason": {
-    "web_base": "Una base profesional para empezar.",
-    "web_premium_goals": "Para captar clientes necesitas diseño a medida y SEO.",
-    "web_signature_brand": "Para diferenciar la marca, una experiencia inmersiva.",
-    "crm_contacts": "Centraliza contactos y presupuestos.",
-    "crm_team": "Tu equipo necesita compartir la información de clientes.",
-    "automation_processes": "Hay procesos repetitivos que se pueden automatizar.",
-    "ai_web_support": "Para atender a cualquier hora desde la web.",
-    "ai_whatsapp_support": "Tus clientes probablemente escriben por WhatsApp.",
-    "software_custom": "Tus procesos internos pueden necesitar una herramienta a medida.",
-    "language_addon": "Para llegar a más clientes en otro idioma."
-  },
-  "budget": {
-    "title": "Presupuesto y plazos",
-    "monthly": "¿Cuánto quieres invertir cada mes?",
-    "timeline": "¿Cuándo lo necesitas?",
-    "notes": "¿Quieres añadir algo? (opcional)",
-    "over": "La selección actual supera el presupuesto que has indicado. Te proponemos empezar por la web y añadir el resto por fases.",
-    "fit": "La selección encaja con el presupuesto que has indicado."
-  },
-  "budgets": {
-    "lt50": "Menos de 50 €",
-    "50-100": "50–100 €",
-    "100-200": "100–200 €",
-    "200-400": "200–400 €",
-    "gt400": "Más de 400 €",
-    "unknown": "Todavía no lo sé"
-  },
-  "timelines": {
-    "asap": "Cuanto antes mejor",
-    "1-3m": "En 1–3 meses",
-    "3-6m": "En 3–6 meses",
-    "exploring": "Solo me informo"
-  },
-  "send": {
-    "title": "¿Dónde te enviamos la propuesta?",
+    "title": "Cuéntanos tu negocio",
     "name": "Nombre y apellidos",
     "email": "Correo electrónico",
     "phone": "Teléfono (opcional)",
-    "company": "Empresa (opcional)",
+    "company": "Nombre del negocio",
+    "sector": "Sector (opcional)",
+    "website": "Web actual (opcional)",
+    "message": "¿Algo más que quieras contar? (opcional)",
     "privacy": "He leído y acepto la <link>política de privacidad</link>.",
-    "commercialEmail": "Acepto recibir la propuesta y el seguimiento comercial por correo electrónico.",
+    "commercialEmail": "Acepto recibir la propuesta y el seguimiento por correo electrónico.",
     "whatsapp": "Acepto que me contactéis por WhatsApp sobre esta propuesta.",
-    "meeting": "¿Quieres reservar una reunión?",
-    "meetingBook": "Elige día y hora en el calendario",
-    "meetingSlots": "O propónnos hasta tres franjas",
-    "slot": "Franja {n}",
-    "channel": "Formato",
-    "channels": {
-      "video": "Videollamada",
-      "phone": "Teléfono",
-      "in_person": "Presencial"
-    },
-    "submit": "Envía y recibe la propuesta",
-    "sending": "Enviando…",
-    "required": "Campo obligatorio",
+    "requiredField": "Campo obligatorio",
     "invalidEmail": "Escribe un correo válido, por ejemplo nombre@empresa.com.",
-    "privacyRequired": "Hay que aceptar la política de privacidad para enviar la solicitud.",
-    "error": "No hemos podido enviar la solicitud. Vuelve a intentarlo o escríbenos desde la página de contacto."
+    "privacyRequired": "Hay que aceptar la política de privacidad para continuar."
   },
-  "summary": {
-    "title": "Cuota mensual",
-    "empty": "Elige al menos un servicio.",
-    "net": "Total sin IVA",
-    "vat": "IVA ({rate} %)",
-    "total": "Total con IVA",
-    "term": "Permanencia mínima: {months} meses",
-    "indicative": "Incluye precios “desde”: el importe final se confirma en la propuesta.",
-    "verified": "Precio validado en el servidor",
-    "verifying": "Validando el precio…",
-    "custom": "Algún servicio necesita una propuesta personalizada.",
-    "signal": "Señal en directo",
-    "detail": "Detalle de la cuota"
+  "result": {
+    "title": "Nuestra recomendación",
+    "planLead": "Para lo que nos has contado, te recomendamos:",
+    "perMonth": "/mes",
+    "noVat": "sin IVA",
+    "term": "Permanencia de {months} meses · sin cuota de alta",
+    "verified": "Precio validado",
+    "includes": "Incluye",
+    "customTitle": "Presupuesto a medida",
+    "customText": "Estos servicios se presupuestan a medida. Te los incluiremos en la propuesta tras hablarlo.",
+    "noWeb": "No has elegido ninguna web: te prepararemos un presupuesto a medida.",
+    "send": "Envía la solicitud",
+    "sending": "Enviando…",
+    "error": "No hemos podido enviar la solicitud. Vuelve a intentarlo o escríbenos directamente.",
+    "change": "Cambia las respuestas"
   },
   "done": {
-    "title": "Solicitud recibida",
-    "text": "Gracias, {name}. Revisaremos tu solicitud y te responderemos pronto con la propuesta definitiva.",
-    "demo": "Esta es una versión de previsualización: la solicitud no se ha guardado.",
-    "pdf": "Descarga la propuesta en PDF",
+    "title": "Gracias, {name}.",
+    "text": "Hemos recibido tu solicitud. Te responderemos en breve con una propuesta.",
+    "demo": "Versión de previsualización: la solicitud no se ha guardado.",
+    "pdf": "Descarga la propuesta orientativa (PDF)",
     "pdfLoading": "Preparando el PDF…",
     "pdfError": "No hemos podido generar el PDF ahora mismo.",
-    "view": "Ver la propuesta en línea",
-    "again": "Configura otro proyecto",
-    "selection": "Tu selección",
-    "monthly": "Cuota mensual"
-  },
-  "advisor": {
-    "open": "Pregunta al asesor IA",
-    "close": "Cierra el asesor",
-    "title": "Asesor comercial IA"
-  },
-  "title1": "Configura",
-  "title2": "tu proyecto",
-  "solutionNote": {
-    "label": "Has elegido: {name}",
-    "text": "Hemos añadido a la selección los servicios de esta solución. Puedes ajustarlo todo en el paso «Servicios».",
-    "dismiss": "Ocultar el aviso",
-    "review": "Revisa la selección"
-  },
-  "solutions": {
-    "title": "Soluciones",
-    "hint": "Elige lo que quieres resolver y añadimos los servicios necesarios. Si quitas una, quitamos sus servicios (excepto el plan web).",
-    "adds": "Añade {products}"
-  },
-  "requires": "Necesita {plans}"
+    "book": "Reserva una videollamada",
+    "again": "Vuelve a empezar"
+  }
 }

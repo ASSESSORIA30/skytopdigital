@@ -35,7 +35,7 @@ export async function TicketThread({ ticket, section, locale, readOnly }: { tick
   const t = await getTranslations('portal');
   return (
     <div className="space-y-6">
-      <Link href={portalHref(section, locale)} className="inline-flex min-h-6 items-center text-sm text-cyan">← {t('common.back')}</Link>
+      <Link href={portalHref(section, locale)} className="inline-flex min-h-6 items-center text-sm text-electric-ink">← {t('common.back')}</Link>
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
         <h1 className="wdth-semi text-2xl font-semibold tracking-tight">{ticket.title}</h1>
         <StatusBadge status={ticket.status} label={t(`status.ticket.${ticket.status}`)} />
@@ -64,7 +64,7 @@ export async function TicketThread({ ticket, section, locale, readOnly }: { tick
               );
             }
             return (
-              <li key={m.id} className={cx('max-w-2xl rounded-lg border p-3 text-sm', m.mine ? 'ml-auto border-electric/40 bg-electric/5' : 'border-line bg-night-800/60')}>
+              <li key={m.id} className={cx('max-w-2xl rounded-lg border p-3 text-sm', m.mine ? 'ml-auto border-electric/40 bg-sky-50' : 'border-line bg-white')}>
                 <p className="mb-1 text-xs text-mist">{m.mine ? t('common.you') : t('common.team')} · {formatDate(m.created_at, locale, true)}</p>
                 <p className="whitespace-pre-wrap">{m.body}</p>
               </li>

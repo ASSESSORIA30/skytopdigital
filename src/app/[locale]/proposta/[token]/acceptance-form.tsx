@@ -2,6 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import { useId, useState, type FormEvent } from 'react';
+import { buttonClass, inputClass } from '@/components/admin/ui';
 
 type State = { kind: 'idle' } | { kind: 'sending' } | { kind: 'done'; number: string } | { kind: 'error'; code: string; fields?: string[] };
 
@@ -39,7 +40,7 @@ export function AcceptanceForm({ token, locale, demo }: { token: string; locale:
 
   if (state.kind === 'done') {
     return (
-      <p role="status" className="mt-6 rounded-md border border-success/40 bg-success/5 px-4 py-3 text-success">
+      <p role="status" className="mt-6 rounded-xl border border-success/25 bg-[#e3f5ec] px-4 py-3 text-success">
         {t('success', { number: state.number })}
       </p>
     );
@@ -63,7 +64,7 @@ export function AcceptanceForm({ token, locale, demo }: { token: string; locale:
   return (
     <form onSubmit={onSubmit} className="mt-6 grid max-w-2xl gap-4 sm:grid-cols-2" noValidate={false}>
       <div>
-        <label htmlFor={`${id}-name`} className="mb-1 block text-sm font-medium">
+        <label htmlFor={`${id}-name`} className="mb-1.5 block text-sm font-medium text-ink">
           {t('name')}
         </label>
         <input
@@ -74,11 +75,11 @@ export function AcceptanceForm({ token, locale, demo }: { token: string; locale:
           maxLength={120}
           autoComplete="name"
           aria-invalid={invalid('name') || undefined}
-          className="w-full rounded-md border border-line-strong bg-night-900 px-3 py-2 text-sm focus:border-cyan focus:outline-none"
+          className={`${inputClass} min-h-11`}
         />
       </div>
       <div>
-        <label htmlFor={`${id}-tax`} className="mb-1 block text-sm font-medium">
+        <label htmlFor={`${id}-tax`} className="mb-1.5 block text-sm font-medium text-ink">
           {t('taxId')}
         </label>
         <input
@@ -90,21 +91,21 @@ export function AcceptanceForm({ token, locale, demo }: { token: string; locale:
           autoComplete="off"
           aria-describedby={`${id}-tax-hint`}
           aria-invalid={invalid('taxId') || undefined}
-          className="w-full rounded-md border border-line-strong bg-night-900 px-3 py-2 text-sm uppercase focus:border-cyan focus:outline-none"
+          className={`${inputClass} min-h-11 uppercase`}
         />
         <p id={`${id}-tax-hint`} className="mt-1 text-xs text-mist-600">
           {t('taxIdHint')}
         </p>
       </div>
       <div className="flex items-start gap-3 sm:col-span-2">
-        <input id={`${id}-cond`} name="conditions" type="checkbox" required className="mt-1 size-5 accent-electric" aria-invalid={invalid('acceptConditions') || undefined} />
-        <label htmlFor={`${id}-cond`} className="text-sm text-mist">
+        <input id={`${id}-cond`} name="conditions" type="checkbox" required className="mt-0.5 size-5 accent-action" aria-invalid={invalid('acceptConditions') || undefined} />
+        <label htmlFor={`${id}-cond`} className="text-sm text-ink-soft">
           {t('checkbox')}
         </label>
       </div>
       <p className="text-xs text-mist-600 sm:col-span-2">{t('evidence')}</p>
       {errorText ? (
-        <p role="alert" className="rounded-md border border-danger/40 bg-danger/5 px-3 py-2 text-sm text-danger sm:col-span-2">
+        <p role="alert" className="rounded-xl border border-danger/25 bg-[#fde8e8] px-3 py-2 text-sm text-danger sm:col-span-2">
           {errorText}
         </p>
       ) : null}
@@ -112,7 +113,7 @@ export function AcceptanceForm({ token, locale, demo }: { token: string; locale:
         <button
           type="submit"
           disabled={state.kind === 'sending'}
-          className="inline-flex min-h-11 items-center rounded-md bg-action px-5 text-sm font-semibold text-white hover:bg-action-hover disabled:opacity-60"
+          className={`${buttonClass('primary')} min-h-11 px-6 font-semibold disabled:opacity-60`}
         >
           {state.kind === 'sending' ? t('sending') : t('submit')}
         </button>

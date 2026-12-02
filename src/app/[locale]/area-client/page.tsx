@@ -35,7 +35,7 @@ export default async function PortalOverview({ params }: { params: Promise<{ loc
     <>
       <PageHeader title={t('overview.title')} description={t('overview.description')} />
       {pastDue || pending.length ? (
-        <p role="alert" className="mb-6 rounded-md border border-danger/50 bg-danger/5 px-4 py-3 text-sm text-danger">
+        <p role="alert" className="mb-6 rounded-xl border border-danger/25 bg-[#fde8e8] px-4 py-3 text-sm text-danger">
           {t('overview.pendingPayment', { count: pending.length })}{' '}
           <Link href={portalHref('factures', locale)} className="underline underline-offset-4">{t('overview.goToInvoices')}</Link>
         </p>
@@ -52,7 +52,7 @@ export default async function PortalOverview({ params }: { params: Promise<{ loc
       </div>
 
       <div className="mt-6 grid gap-6 xl:grid-cols-2">
-        <Panel title={t('overview.servicesTitle')} actions={<Link href={portalHref('serveis', locale)} className="text-sm text-cyan">{t('common.viewAll')}</Link>}>
+        <Panel title={t('overview.servicesTitle')} actions={<Link href={portalHref('serveis', locale)} className="text-sm text-electric-ink">{t('common.viewAll')}</Link>}>
           {items.length ? (
             <ul className="divide-y divide-line">
               {items.map((item, i) => (
@@ -69,7 +69,7 @@ export default async function PortalOverview({ params }: { params: Promise<{ loc
           )}
         </Panel>
 
-        <Panel title={t('overview.projectTitle')} actions={<Link href={portalHref('projecte', locale)} className="text-sm text-cyan">{t('common.viewAll')}</Link>}>
+        <Panel title={t('overview.projectTitle')} actions={<Link href={portalHref('projecte', locale)} className="text-sm text-electric-ink">{t('common.viewAll')}</Link>}>
           {projects.length ? (
             <ul className="space-y-5">
               {projects.slice(0, 3).map((p) => (

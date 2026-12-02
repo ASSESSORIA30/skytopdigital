@@ -161,7 +161,7 @@ export function UploadForm({ clientId, disabled }: { clientId: string; disabled?
           disabled={disabled || busy}
           aria-describedby="portal-upload-hint"
           aria-invalid={localError ? true : undefined}
-          className="block min-h-10 w-full text-sm text-mist file:mr-3 file:min-h-10 file:rounded-md file:border file:border-line-strong file:bg-night-900 file:px-3 file:text-ice"
+          className="block min-h-10 w-full text-sm text-mist file:mr-3 file:min-h-10 file:rounded-md file:border file:border-line-strong file:bg-canvas file:px-3 file:text-ice"
         />
         <p id="portal-upload-hint" className="mt-1 text-xs text-mist">{t('documents.rules', { max: maxMb })}</p>
       </div>

@@ -49,13 +49,13 @@ export default async function LeadsPage({ searchParams }: { searchParams: SP }) 
         title="Clients potencials"
         description="Pipeline comercial. Canvia l’etapa des de cada fitxa o des d’aquesta vista."
         actions={
-          <nav aria-label="Vista" className="flex gap-1 rounded-md border border-line p-1">
+          <nav aria-label="Vista" className="glass-soft flex gap-1 rounded-full p-1">
             {(['tauler', 'taula'] as const).map((v) => (
               <Link
                 key={v}
                 href={qs(v)}
                 aria-current={view === v ? 'page' : undefined}
-                className={cx('rounded px-3 py-1.5 text-sm', view === v ? 'bg-electric/20 text-ice' : 'text-mist hover:text-ice')}
+                className={cx('inline-flex min-h-9 items-center rounded-full px-4 text-sm transition-colors', view === v ? 'bg-white font-medium text-ink shadow-[0_4px_12px_-6px_rgb(0_60_140/0.45)]' : 'text-ink-soft hover:text-ink')}
               >
                 {v === 'tauler' ? 'Tauler' : 'Llista'}
               </Link>
@@ -67,7 +67,7 @@ export default async function LeadsPage({ searchParams }: { searchParams: SP }) 
       <FilterBar resetHref={`/admin/leads?vista=${view}`}>
         <input type="hidden" name="vista" value={view} />
         <label className="block min-w-56">
-          <span className="mb-1 block text-xs text-mist">Cerca</span>
+          <span className="mb-1.5 block text-xs font-medium text-ink-soft">Cerca</span>
           <input type="search" name="q" defaultValue={filters.q ?? ''} placeholder="Empresa, nom o correu" className={inputClass} />
         </label>
         <FilterSelect label="Etapa" name="etapa" value={filters.stage} allLabel="Totes" options={LEAD_STAGES.map((s) => ({ value: s, label: stageLabel[s] }))} />
@@ -80,7 +80,7 @@ export default async function LeadsPage({ searchParams }: { searchParams: SP }) 
           options={[{ value: 'none', label: 'Sense assignar' }, ...staff.map((s) => ({ value: s.id, label: s.full_name ?? 'Sense nom' }))]}
         />
         <label className="flex min-h-10 items-center gap-2 text-sm">
-          <input type="checkbox" name="atencio" value="1" defaultChecked={filters.needsHuman} className="size-4 accent-cyan" />
+          <input type="checkbox" name="atencio" value="1" defaultChecked={filters.needsHuman} className="size-4 accent-action" />
           Només els que demanen una persona
         </label>
       </FilterBar>
@@ -95,13 +95,13 @@ export default async function LeadsPage({ searchParams }: { searchParams: SP }) 
             {FUNNEL_STAGES.map((s) => {
               const items = leads.filter((l) => l.stage === s);
               return (
-                <section key={s} role="listitem" aria-labelledby={`col-${s}`} className="w-72 shrink-0 rounded-lg border border-line bg-night-800/40">
-                  <h2 id={`col-${s}`} className="flex items-center justify-between border-b border-line px-3 py-2 text-sm font-semibold">
+                <section key={s} role="listitem" aria-labelledby={`col-${s}`} className="w-72 shrink-0 rounded-2xl border border-[rgb(10_26_58/0.07)] bg-[linear-gradient(180deg,rgb(238_247_255/0.95),rgb(245_249_253/0.9))]">
+                  <h2 id={`col-${s}`} className="flex items-center justify-between px-4 pt-3 pb-1 text-sm font-semibold text-ink">
                     {stageLabel[s]}
-                    <span className="tabular text-xs font-normal text-mist">{items.length}</span>
+                    <span className="tabular grid h-6 min-w-6 place-items-center rounded-full bg-white px-1.5 text-xs font-semibold text-electric-ink shadow-[0_1px_2px_rgb(0_40_100/0.1)]">{items.length}</span>
                   </h2>
                   <ul className="space-y-3 p-3">
-                    {items.length === 0 ? <li className="text-xs text-mist-600">Cap contacte</li> : null}
+                    {items.length === 0 ? <li className="rounded-xl border border-dashed border-sky-300 px-3 py-4 text-center text-xs text-ink-faint">Cap contacte</li> : null}
                     {items.map((l) => (
                       <LeadCard key={l.id} lead={l} demo={ctx.demo} assignee={l.assigned_to ? staffName.get(l.assigned_to) : undefined} />
                     ))}
@@ -164,7 +164,7 @@ export default async function LeadsPage({ searchParams }: { searchParams: SP }) 
 
 function LeadCard({ lead, demo, assignee }: { lead: Lead; demo: boolean; assignee?: string }) {
   return (
-    <li className="rounded-md border border-line bg-night-900 p-3 text-sm">
+    <li className="rounded-xl border border-[rgb(10_26_58/0.08)] bg-white p-3.5 text-sm shadow-[0_1px_2px_rgb(0_40_100/0.05),0_8px_20px_-16px_rgb(0_60_140/0.4)] transition-shadow hover:shadow-[0_1px_2px_rgb(0_40_100/0.06),0_14px_28px_-16px_rgb(0_60_140/0.45)]">
       <TextLink href={`/admin/leads/${lead.id}`} className="font-medium">
         {lead.company ?? lead.contact_name}
       </TextLink>

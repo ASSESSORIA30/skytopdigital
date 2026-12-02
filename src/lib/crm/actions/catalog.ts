@@ -133,6 +133,7 @@ export async function saveProduct(_prev: ActionState, fd: FormData): Promise<Act
       minTermMonths: int(f.minTermMonths, 'Permanència mínima', 0, 120),
       sort: int(f.sort, 'Ordre', 0, 10_000),
       active: f.active === 'on',
+      provisional: f.provisional === 'on',
       includes: { ca: lines(f.includesCa), es: lines(f.includesEs) },
       limits,
       units,

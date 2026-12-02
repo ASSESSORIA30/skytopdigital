@@ -30,7 +30,7 @@ export async function DocumentsSection({ ctx, locale }: SectionProps) {
                   <td className="px-4 py-3">{formatDate(d.created_at, locale)}</td>
                   <td className="px-4 py-3">
                     {url ? (
-                      <a href={url} className="inline-flex min-h-6 items-center text-cyan underline underline-offset-4">
+                      <a href={url} className="inline-flex min-h-6 items-center text-electric-ink underline underline-offset-4">
                         {t('common.download')}<span className="sr-only"> {d.name}</span>
                       </a>
                     ) : (

@@ -57,7 +57,7 @@ export async function AddonsSection({ ctx, locale, searchParams }: SectionProps)
                       step={u.step}
                       defaultValue={u.included}
                       aria-describedby={`${p.id}-${u.key}-hint`}
-                      className="min-h-10 w-28 rounded-md border border-line-strong bg-night-900 px-3 text-sm"
+                      className="min-h-10 w-28 rounded-md border border-line-strong bg-canvas px-3 text-sm"
                     />
                     <p id={`${p.id}-${u.key}-hint`} className="mt-1 text-xs text-mist">
                       {t('addons.unitHint', { included: u.included, price: formatEuros(u.unitPriceCents, locale), max: u.max })}

@@ -61,7 +61,7 @@ export default async function InsightsList({ searchParams }: { searchParams: Pro
             key={s.key}
             href={s.key === 'all' ? '/admin/insights' : `/admin/insights?estat=${s.key}`}
             aria-current={filter === s.key ? 'page' : undefined}
-            className={cx('rounded-full border px-3 py-1 text-sm', filter === s.key ? 'border-cyan text-cyan' : 'border-line-strong text-mist hover:text-ice')}
+            className={cx('rounded-full border px-3 py-1 text-sm', filter === s.key ? 'border-electric/40 bg-sky-100 font-medium text-electric-ink' : 'border-line-strong text-mist hover:text-ice')}
           >
             {s.label} <span className="tabular text-xs">({s.key === 'all' ? posts.length : posts.filter((p) => p.status === s.key).length})</span>
           </Link>
@@ -77,7 +77,7 @@ export default async function InsightsList({ searchParams }: { searchParams: Pro
             return (
               <tr key={p.id}>
                 <td className="px-4 py-3">
-                  <Link href={`/admin/insights/${p.id}`} className="font-medium text-ice hover:text-cyan">
+                  <Link href={`/admin/insights/${p.id}`} className="font-medium text-ice hover:text-electric-ink">
                     {p.title}
                   </Link>
                   <span className="block text-xs text-mist-600">/{p.slug}</span>

@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
-import Image from 'next/image';
 import { hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { routing } from '@/i18n/routing';
+import { SkySymbol } from '@/components/brand/symbol';
 import { Button, DemoBanner } from '@/components/admin/ui';
 import { signOut } from '../acces/_lib/actions';
 import { PortalNav } from './_components/portal-nav';
@@ -28,11 +28,11 @@ export default async function PortalLayout({ children, params }: Props) {
 
   if (ctx.mode === 'unconfigured' || ctx.mode === 'unlinked') {
     return (
-      <main id="main" className="mx-auto max-w-xl px-4 py-20">
+      <div className="mx-auto max-w-xl px-4 pt-[calc(var(--header-h)+4rem)] pb-20">
         <h1 className="wdth-semi text-2xl font-semibold">{t('meta.title')}</h1>
-        <p role="status" className="mt-4 text-mist">{t(ctx.mode === 'unconfigured' ? 'states.unconfigured' : 'states.unlinked')}</p>
+        <p role="status" className="mt-4 text-ink-soft">{t(ctx.mode === 'unconfigured' ? 'states.unconfigured' : 'states.unlinked')}</p>
         {ctx.mode === 'unlinked' ? <SignOutForm locale={locale} label={t('nav.signOut')} /> : null}
-      </main>
+      </div>
     );
   }
 
@@ -40,28 +40,32 @@ export default async function PortalLayout({ children, params }: Props) {
   const navItems = [{ section: null, label: t('nav.overview') }, ...SECTIONS.map((s) => ({ section: s, label: t(`nav.${s}`) }))];
 
   return (
-    <div className="min-h-dvh">
-      <a href="#portal-main" className="sr-only-focusable fixed left-2 top-2 z-50 rounded bg-action px-3 py-2">{t('nav.skip')}</a>
-      <header className="border-b border-line bg-night-950/80">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 lg:px-8">
-          <div className="flex items-center gap-3">
-            <Image src="/brand/symbol.svg" alt="" width={28} height={28} unoptimized />
-            <div>
-              <p className="wdth-semi font-semibold leading-tight">{t('meta.title')}</p>
-              {client ? <p className="text-xs text-mist">{client.name}</p> : null}
+    <div className="relative isolate min-h-dvh pt-[calc(var(--header-h)+1.5rem)] md:pt-[calc(var(--header-h)+2rem)]">
+      <div
+        aria-hidden
+        className="sky-backdrop pointer-events-none absolute inset-x-0 top-0 -z-10 h-[30rem] opacity-50 [mask-image:linear-gradient(to_bottom,#000_0%,rgb(0_0_0/0.5)_50%,transparent_100%)]"
+      />
+      <a href="#portal-main" className="sr-only-focusable fixed top-2 left-2 z-[60] rounded-full bg-action px-4 py-2 text-sm font-medium text-white">{t('nav.skip')}</a>
+      <div className="mx-auto max-w-7xl px-4 lg:px-8">
+        <header className="glass glass-rim flex flex-wrap items-center justify-between gap-3 rounded-[1.5rem] px-4 py-3 sm:px-5">
+          <div className="flex min-w-0 items-center gap-3">
+            <SkySymbol className="h-9 w-9 shrink-0" />
+            <div className="min-w-0">
+              <p className="wdth-semi leading-tight font-semibold text-ink">{t('meta.title')}</p>
+              {client ? <p className="truncate text-sm text-ink-soft">{client.name}</p> : null}
             </div>
           </div>
           {ctx.mode === 'live' ? <SignOutForm locale={locale} label={t('nav.signOut')} /> : null}
-        </div>
-      </header>
-      <div className="mx-auto grid max-w-7xl gap-6 px-4 py-6 lg:grid-cols-[14rem_1fr] lg:gap-10 lg:px-8 lg:py-10">
+        </header>
+      </div>
+      <div className="mx-auto grid max-w-7xl gap-6 px-4 py-6 lg:grid-cols-[15rem_1fr] lg:gap-10 lg:px-8 lg:py-10">
         <aside>
           <PortalNav items={navItems} locale={locale} label={t('nav.label')} menuLabel={t('nav.menu')} />
         </aside>
-        <main id="portal-main" className="min-w-0">
+        <div id="portal-main" tabIndex={-1} className="min-w-0 pb-10 focus:outline-none">
           {ctx.mode === 'demo' ? <DemoBanner>{t('demo.banner')}</DemoBanner> : null}
           {children}
-        </main>
+        </div>
       </div>
     </div>
   );

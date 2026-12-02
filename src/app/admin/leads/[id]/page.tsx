@@ -96,7 +96,7 @@ export default async function LeadDetailPage({ params }: { params: Promise<{ id:
               items={[
                 { label: 'Nom', value: lead.contact_name },
                 { label: 'Empresa', value: lead.company },
-                { label: 'Correu', value: <a className="underline underline-offset-2 hover:text-cyan" href={`mailto:${lead.email}`}>{lead.email}</a> },
+                { label: 'Correu', value: <a className="underline underline-offset-2 hover:text-electric-ink" href={`mailto:${lead.email}`}>{lead.email}</a> },
                 { label: 'Telèfon', value: lead.phone },
                 { label: 'Web', value: lead.website },
                 { label: 'Idioma', value: lead.locale === 'es' ? 'Castellà' : 'Català' },
@@ -158,7 +158,7 @@ export default async function LeadDetailPage({ params }: { params: Promise<{ id:
                   </ul>
                 ) : null}
                 {quote.suggestions.map((s) => (
-                  <p key={s.productId} className="mt-2 text-sm text-cyan">
+                  <p key={s.productId} className="mt-2 text-sm text-electric-ink">
                     Suggeriment: {catalog.products.find((p) => p.id === s.productId)?.name.ca ?? s.productId} estalviaria {formatEuros(s.savingCents)}/mes (sense IVA).
                   </p>
                 ))}

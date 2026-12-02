@@ -94,7 +94,7 @@ export default async function BillingPage() {
               </td>
               <td className="px-4 py-3">
                 {i.hosted_url ? (
-                  <a href={i.hosted_url} target="_blank" rel="noopener noreferrer" className="text-cyan underline underline-offset-4">
+                  <a href={i.hosted_url} target="_blank" rel="noopener noreferrer" className="text-electric-ink underline underline-offset-4">
                     Stripe<span className="sr-only"> (factura {i.number}, s’obre en una pestanya nova)</span>
                   </a>
                 ) : '—'}

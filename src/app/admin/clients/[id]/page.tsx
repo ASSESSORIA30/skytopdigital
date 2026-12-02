@@ -139,7 +139,7 @@ export default async function ClientDetailPage({ params }: { params: Promise<{ i
               items={[
                 { label: 'Raó social', value: client.legal_name },
                 { label: 'NIF', value: client.tax_id },
-                { label: 'Correu', value: client.email ? <a className="underline underline-offset-2 hover:text-cyan" href={`mailto:${client.email}`}>{client.email}</a> : null },
+                { label: 'Correu', value: client.email ? <a className="underline underline-offset-2 hover:text-electric-ink" href={`mailto:${client.email}`}>{client.email}</a> : null },
                 { label: 'Telèfon', value: client.phone },
                 { label: 'Web', value: client.website },
                 { label: 'Client des de', value: formatDate(client.created_at) },
@@ -167,7 +167,7 @@ export default async function ClientDetailPage({ params }: { params: Promise<{ i
                 {documents.map((d) => (
                   <li key={d.id}>
                     {d.url ? (
-                      <a href={d.url} className="underline underline-offset-2 hover:text-cyan" target="_blank" rel="noopener noreferrer">
+                      <a href={d.url} className="underline underline-offset-2 hover:text-electric-ink" target="_blank" rel="noopener noreferrer">
                         {d.name}
                         <span className="sr-only"> (s’obre en una pestanya nova)</span>
                       </a>

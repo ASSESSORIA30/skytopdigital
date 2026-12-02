@@ -47,7 +47,7 @@ export default async function EditPostPage({ params }: { params: Promise<{ id: s
         actions={
           <div className="flex flex-wrap items-center gap-2">
             {siblings.map((s) => (
-              <Link key={s.id} href={`/admin/insights/${s.id}`} className="text-sm text-cyan hover:underline">
+              <Link key={s.id} href={`/admin/insights/${s.id}`} className="text-sm text-electric-ink hover:underline">
                 Versió {s.locale.toUpperCase()} ({s.status})
               </Link>
             ))}

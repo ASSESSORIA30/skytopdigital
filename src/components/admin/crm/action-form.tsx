@@ -74,7 +74,7 @@ export function ActionForm({
             {state.href ? (
               <>
                 {' '}
-                <Link href={state.href} className="underline underline-offset-2 hover:text-cyan">
+                <Link href={state.href} className="underline underline-offset-2 hover:text-electric-ink">
                   {state.hrefLabel ?? 'Obre'}
                 </Link>
               </>

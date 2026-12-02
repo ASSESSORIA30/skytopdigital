@@ -8,6 +8,7 @@ import { loadCatalog } from '@/lib/catalog/load';
 import { formatEuros } from '@/lib/pricing/engine';
 import { DEMO_PROPOSAL_TOKEN, demoProposal } from '@/lib/demo/sales';
 import { getProposalByToken, recordProposalView, type PublicProposal } from '@/lib/sales/proposals';
+import { buttonClass, surfaceClass } from '@/components/admin/ui';
 import { AcceptanceForm } from './acceptance-form';
 
 type Params = Promise<{ locale: string; token: string }>;
@@ -47,27 +48,31 @@ export default async function ProposalPage({ params }: { params: Params }) {
   const open = !p.expired && p.status !== 'accepted' && p.status !== 'rejected';
 
   return (
-    <div className="min-h-dvh bg-night-900 text-ice">
-      <div className="mx-auto max-w-5xl px-5 py-10 sm:py-14">
+    <div className="relative isolate min-h-dvh text-ink">
+      <div
+        aria-hidden
+        className="sky-backdrop pointer-events-none absolute inset-x-0 top-0 -z-10 h-[32rem] opacity-60 [mask-image:linear-gradient(to_bottom,#000_0%,rgb(0_0_0/0.5)_50%,transparent_100%)]"
+      />
+      <div className="mx-auto max-w-5xl px-5 pt-[calc(var(--header-h)+2.5rem)] pb-16 sm:pt-[calc(var(--header-h)+4rem)]">
         {demo ? (
-          <p role="status" className="mb-6 rounded-md border border-warning/40 bg-warning/5 px-4 py-2 text-sm text-warning">
+          <p role="status" className="mb-8 rounded-xl border border-warning/25 bg-[#fff6e6] px-4 py-2.5 text-sm text-warning">
             {t('proposal.demo')}
           </p>
         ) : null}
 
-        <p className="text-sm uppercase tracking-[0.18em] text-cyan">{t('proposal.eyebrow')} · <span className="tabular">{p.number}</span></p>
-        <h1 className="wdth-expanded mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">{p.title}</h1>
-        <p className="mt-3 text-mist">
+        <p className="inline-flex rounded-full bg-white/80 px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-electric-ink shadow-[0_1px_2px_rgb(0_40_100/0.08)]">{t('proposal.eyebrow')} · <span className="tabular">{p.number}</span></p>
+        <h1 className="wdth-expanded mt-4 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">{p.title}</h1>
+        <p className="mt-3 text-ink-soft">
           {t('proposal.for', { name: p.contact.name })}
           {p.contact.company ? ` · ${p.contact.company}` : ''} · {t('proposal.validUntil', { date: validUntil })}
         </p>
 
         {p.status === 'accepted' ? (
-          <p role="status" className="mt-6 rounded-md border border-success/40 bg-success/5 px-4 py-3 text-success">
+          <p role="status" className="mt-6 rounded-xl border border-success/25 bg-[#e3f5ec] px-4 py-3 text-success">
             {t('proposal.accepted', { name: p.acceptedName ?? '' })}
           </p>
         ) : p.expired ? (
-          <p role="status" className="mt-6 rounded-md border border-warning/40 bg-warning/5 px-4 py-3 text-warning">
+          <p role="status" className="mt-6 rounded-xl border border-warning/25 bg-[#fff6e6] px-4 py-3 text-warning">
             {t('proposal.expired')}
           </p>
         ) : null}
@@ -75,19 +80,19 @@ export default async function ProposalPage({ params }: { params: Params }) {
         {p.summary ? (
           <section aria-labelledby="needs" className="mt-10">
             <h2 id="needs" className="wdth-semi text-xl font-semibold">{t('proposal.needs')}</h2>
-            <p className="mt-3 max-w-3xl leading-relaxed text-mist">{p.summary}</p>
+            <p className="mt-3 max-w-3xl leading-relaxed text-ink-soft">{p.summary}</p>
           </section>
         ) : null}
 
         <section aria-labelledby="services" className="mt-10">
           <h2 id="services" className="wdth-semi text-xl font-semibold">{t('proposal.services')}</h2>
-          <div className="mt-4 overflow-x-auto rounded-lg border border-line" tabIndex={0} role="region" aria-label={locale === 'es' ? 'Servicios de la propuesta' : 'Serveis de la proposta'}>
+          <div className={`mt-4 overflow-x-auto ${surfaceClass}`} tabIndex={0} role="region" aria-label={locale === 'es' ? 'Servicios de la propuesta' : 'Serveis de la proposta'}>
             <table className="w-full min-w-[560px] text-left text-sm">
               <caption className="sr-only">{t('proposal.tableCaption')}</caption>
-              <thead className="bg-night-800 text-xs text-mist">
+              <thead className="border-b border-line bg-[#f4f8fc] text-[0.72rem] tracking-[0.04em] text-ink-soft uppercase">
                 <tr>
-                  <th scope="col" className="px-4 py-3 font-medium">{t('proposal.service')}</th>
-                  <th scope="col" className="px-4 py-3 text-right font-medium">{t('proposal.monthly')}</th>
+                  <th scope="col" className="px-5 py-3 font-semibold">{t('proposal.service')}</th>
+                  <th scope="col" className="px-5 py-3 text-right font-semibold">{t('proposal.monthly')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-line">
@@ -95,8 +100,8 @@ export default async function ProposalPage({ params }: { params: Params }) {
                   const product = byId.get(l.productId);
                   return (
                     <tr key={l.productId} className="align-top">
-                      <th scope="row" className="px-4 py-4 font-normal">
-                        <span className="font-semibold text-ice">{l.name[locale]}</span>
+                      <th scope="row" className="px-5 py-5 font-normal">
+                        <span className="font-semibold text-ink">{l.name[locale]}</span>
                         {product ? <span className="mt-1 block text-mist">{product.summary[locale]}</span> : null}
                         {product?.includes[locale].length ? (
                           <ul className="mt-2 grid gap-x-6 gap-y-1 text-xs text-mist sm:grid-cols-2">
@@ -119,7 +124,7 @@ export default async function ProposalPage({ params }: { params: Params }) {
                           <p className="mt-1 text-xs text-mist-600">{t('proposal.minTerm', { months: l.minTermMonths })}</p>
                         ) : null}
                       </th>
-                      <td className="tabular px-4 py-4 text-right">
+                      <td className="tabular px-5 py-5 text-right font-semibold whitespace-nowrap text-ink">
                         {l.requiresCustomQuote ? t('proposal.custom') : `${l.priceIsFrom ? `${t('proposal.from')} ` : ''}${eur(l.monthlyCents)}`}
                       </td>
                     </tr>
@@ -129,7 +134,7 @@ export default async function ProposalPage({ params }: { params: Params }) {
             </table>
           </div>
 
-          <dl className="ml-auto mt-4 max-w-sm space-y-1 text-sm">
+          <dl className={`ml-auto mt-4 max-w-sm space-y-1.5 p-5 text-sm ${surfaceClass}`}>
             {q.discount ? (
               <div className="flex justify-between">
                 <dt className="text-mist">{t('proposal.discount', { percent: q.discount.percent })}</dt>
@@ -144,9 +149,9 @@ export default async function ProposalPage({ params }: { params: Params }) {
               <dt className="text-mist">{t('proposal.vat', { rate: Math.round(q.vatRate * 100) })}</dt>
               <dd className="tabular">{eur(q.vatCents)}</dd>
             </div>
-            <div className="flex justify-between border-t border-line-strong pt-2 text-base">
+            <div className="flex justify-between border-t border-line pt-2.5 text-base text-ink">
               <dt>{t('proposal.total')}</dt>
-              <dd className="tabular wdth-semi font-semibold">{eur(q.totalCents)}</dd>
+              <dd className="tabular wdth-semi text-lg font-semibold text-electric-ink">{eur(q.totalCents)}</dd>
             </div>
             <div className="flex justify-between text-xs text-mist">
               <dt>{t('proposal.minTermLabel')}</dt>
@@ -167,16 +172,16 @@ export default async function ProposalPage({ params }: { params: Params }) {
           </ul>
           <a
             href={pdfHref}
-            className="mt-6 inline-flex min-h-11 items-center rounded-md border border-line-strong px-4 text-sm font-medium hover:border-cyan hover:text-cyan"
+            className={`mt-6 ${buttonClass('secondary')} min-h-11`}
           >
             {t('proposal.downloadPdf')}
           </a>
         </section>
 
         {open ? (
-          <section aria-labelledby="accept" className="mt-12 rounded-lg border border-line bg-night-800/60 p-6 sm:p-8">
+          <section aria-labelledby="accept" className="mt-12 rounded-[1.75rem] border border-sky-200 bg-[linear-gradient(160deg,#eef7ff,#ffffff_60%)] p-6 shadow-[0_24px_60px_-30px_rgb(0_60_140/0.35)] sm:p-9">
             <h2 id="accept" className="wdth-semi text-xl font-semibold">{t('proposal.accept.title')}</h2>
-            <p className="mt-2 max-w-2xl text-sm text-mist">{t('proposal.accept.intro')}</p>
+            <p className="mt-2 max-w-2xl text-sm text-ink-soft">{t('proposal.accept.intro')}</p>
             <AcceptanceForm token={p.token} locale={locale} demo={demo} />
           </section>
         ) : null}

@@ -16,7 +16,7 @@ export async function ContractsSection({ ctx, locale }: SectionProps) {
   const download = (path: string | null, label: string) => {
     const url = path ? urls.get(path) : undefined;
     return url ? (
-      <a href={url} className="inline-flex min-h-6 items-center text-cyan underline underline-offset-4">
+      <a href={url} className="inline-flex min-h-6 items-center text-electric-ink underline underline-offset-4">
         {t('common.download')}<span className="sr-only"> {label}</span>
       </a>
     ) : (

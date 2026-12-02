@@ -8,7 +8,8 @@ import { routing } from '@/i18n/routing';
 import { getSessionUser } from '@/lib/auth';
 import { isDemoMode } from '@/lib/demo';
 import { features } from '@/lib/env';
-import { buttonClass } from '@/components/admin/ui';
+import { buttonClass, noticeClass } from '@/components/admin/ui';
+import { SkySymbol } from '@/components/brand/symbol';
 import { LoginPanel, NewPasswordForm } from './_components/login-panel';
 import { destinationFor, safeNext } from './_lib/next-path';
 
@@ -36,9 +37,9 @@ export default async function AccessPage({ params, searchParams }: Props) {
   if (!features.supabase) {
     body = (
       <div className="space-y-4">
-        <p role="status" className="rounded-md border border-warning/40 bg-warning/5 px-4 py-3 text-sm text-warning">{t('notConfigured')}</p>
+        <p role="status" className={`${noticeClass.warning} px-4 py-3 text-sm`}>{t('notConfigured')}</p>
         {isDemoMode ? (
-          <Link href="/area-client" className={buttonClass('primary')}>{t('viewDemo')}</Link>
+          <Link href="/area-client" className={`${buttonClass('primary')} w-full`}>{t('viewDemo')}</Link>
         ) : null}
       </div>
     );
@@ -53,13 +54,17 @@ export default async function AccessPage({ params, searchParams }: Props) {
   }
 
   return (
-    <main id="main" className="blueprint-fine flex min-h-dvh items-center justify-center px-4 py-16">
-      <div className="w-full max-w-md rounded-lg border border-line bg-night-800/80 p-6 sm:p-8">
-        <p className="text-sm text-mist">SkyTopDigital</p>
-        <h1 className="wdth-semi mt-1 text-2xl font-semibold tracking-tight">{t('title')}</h1>
-        <p className="mt-2 mb-6 text-sm text-mist">{t('intro')}</p>
+    <div className="sky-backdrop relative isolate flex min-h-dvh items-center justify-center overflow-hidden px-4 pt-[calc(var(--header-h)+2.5rem)] pb-16">
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-[linear-gradient(to_bottom,transparent,rgb(245_249_253/0.85))]" />
+      <div className="glass glass-rim w-full max-w-md rounded-[2rem] p-6 shadow-[var(--shadow-float)] sm:p-9">
+        <div className="flex items-center gap-3">
+          <SkySymbol className="h-11 w-11 shrink-0" />
+          <p className="text-sm font-medium text-ink-soft">SkyTopDigital</p>
+        </div>
+        <h1 className="wdth-semi mt-5 text-[1.75rem] leading-tight font-semibold tracking-tight text-ink">{t('title')}</h1>
+        <p className="mt-2 mb-7 text-[0.95rem] text-ink-soft">{t('intro')}</p>
         {body}
       </div>
-    </main>
+    </div>
   );
 }

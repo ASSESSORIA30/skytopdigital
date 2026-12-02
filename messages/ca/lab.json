@@ -1,1 +1,45 @@
-{ "meta": { "title": "SkyTop Lab", "description": "" } }
+{
+  "meta": {
+    "title": "SkyTop Lab: demos interactives",
+    "description": "Prova abans de contractar: webs, CRM, dashboards, agents d’IA, WhatsApp, automatitzacions i botigues en demos interactives amb dades fictícies.",
+    "demoTitle": "{name}: demo interactiva",
+    "demoDescription": "{pitch} Demo amb dades fictícies que funciona al teu navegador."
+  },
+  "catalog": {
+    "line1": "Toca-ho abans",
+    "line2": "de contractar-ho.",
+    "lead": "Dotze demos interactives del que construïm: obre-les, prem botons, arrossega, escriu. Tot passa al teu navegador i cap dada surt d’aquí.",
+    "fictitious": "Dades fictícies",
+    "fictitiousNote": "Negocis, noms, xifres i preus d’aquestes demos són inventats.",
+    "filtersLabel": "Filtra les demos per categoria",
+    "all": "Totes",
+    "results": "{count, plural, =0 {Cap demo} one {# demo} other {# demos}}",
+    "open": "Obre la demo",
+    "openAria": "Obre la demo: {name}",
+    "emptyTitle": "Aquí encara no hi ha cap demo.",
+    "emptyText": "Treballem el SEO i la captació amb cada client, a partir de les seves dades reals. Explica’ns on vols arribar i et proposem com.",
+    "emptyCta": "Configura un projecte de creixement",
+    "bandTitle": "Ja saps què vols?",
+    "bandText": "Configura el teu projecte i rebràs una proposta amb quota mensual clara.",
+    "bandCta": "Configura el teu projecte"
+  },
+  "demo": {
+    "back": "Tornar al Lab",
+    "fictitious": "Dades fictícies",
+    "fullscreen": "Pantalla completa",
+    "exitFullscreen": "Surt de la pantalla completa",
+    "loading": "Carregant la demo…",
+    "whatItDoes": "La solució real",
+    "privacy": "Aquesta demo funciona només al teu navegador: no envia ni desa cap dada.",
+    "cta": "Vull una solució com aquesta",
+    "ctaNote": "Obre el configurador amb aquesta solució ja triada.",
+    "more": "Més demos",
+    "frameLabel": "Demo interactiva: {name}"
+  },
+  "palette": {
+    "label": "Busca una demo",
+    "placeholder": "CRM, WhatsApp, reserves…",
+    "none": "Cap demo coincideix amb la cerca.",
+    "hint": "Prem / per buscar"
+  }
+}

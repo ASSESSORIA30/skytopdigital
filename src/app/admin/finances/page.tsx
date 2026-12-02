@@ -81,7 +81,7 @@ export default async function FinancesPage({ searchParams }: { searchParams: Pro
                   <td className="tabular px-4 py-3">{formatEuros(e.vat_cents)}</td>
                   <td className="px-4 py-3">
                     <span className="flex flex-wrap items-center gap-2">
-                      <Link href={`/admin/finances?edit=${e.id}`} className="inline-flex min-h-6 items-center text-cyan underline underline-offset-4">
+                      <Link href={`/admin/finances?edit=${e.id}`} className="inline-flex min-h-6 items-center text-electric-ink underline underline-offset-4">
                         Editar<span className="sr-only"> la despesa del {fmtDate(e.date)}</span>
                       </Link>
                       {!ctx.demo ? (

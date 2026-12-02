@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { cx, inputClass } from '@/components/admin/ui';
+import { buttonClass, cx, inputClass } from '@/components/admin/ui';
 import { formatEuros } from '@/lib/pricing/engine';
 import type { QuoteSnapshot } from '@/lib/crm/quote';
 
@@ -29,7 +29,7 @@ export function DescriptionList({ items }: { items: { label: string; value: Reac
     <dl className="grid gap-x-6 gap-y-3 text-sm sm:grid-cols-[minmax(8rem,auto)_1fr]">
       {items.map((i) => (
         <div key={i.label} className="contents">
-          <dt className="text-mist">{i.label}</dt>
+          <dt className="text-ink-faint">{i.label}</dt>
           <dd className="min-w-0 break-words text-ice">{i.value ?? '—'}</dd>
         </div>
       ))}
@@ -47,7 +47,7 @@ function renderValue(v: unknown): ReactNode {
   if (typeof v === 'boolean') return v ? 'Sí' : 'No';
   if (typeof v === 'string' || typeof v === 'number') return String(v);
   if (Array.isArray(v) && v.every((x) => typeof x !== 'object' || x === null)) return v.map(String).join(', ');
-  return <pre className="overflow-x-auto whitespace-pre-wrap rounded bg-night-900 p-2 text-xs text-mist">{JSON.stringify(v, null, 2)}</pre>;
+  return <pre className="overflow-x-auto whitespace-pre-wrap rounded-lg bg-canvas p-2 text-xs text-ink-soft ring-1 ring-line ring-inset">{JSON.stringify(v, null, 2)}</pre>;
 }
 
 /** Renders a free-form JSON object (needs, configurator answers, AI qualification) as a readable list. */
@@ -65,11 +65,11 @@ export function QuoteTable({ quote, caption }: { quote: QuoteSnapshot; caption: 
     <div className="overflow-x-auto">
       <table className="w-full min-w-[480px] text-left text-sm">
         <caption className="sr-only">{caption}</caption>
-        <thead className="text-xs text-mist">
+        <thead className="text-[0.72rem] tracking-[0.04em] text-ink-soft uppercase">
           <tr>
-            <th scope="col" className="py-2 pr-4 font-medium">Concepte</th>
-            <th scope="col" className="py-2 pr-4 text-right font-medium">Base</th>
-            <th scope="col" className="py-2 text-right font-medium">Mensual</th>
+            <th scope="col" className="py-2 pr-4 font-semibold">Concepte</th>
+            <th scope="col" className="py-2 pr-4 text-right font-semibold">Base</th>
+            <th scope="col" className="py-2 text-right font-semibold">Mensual</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-line">
@@ -134,12 +134,12 @@ export function QuoteTable({ quote, caption }: { quote: QuoteSnapshot; caption: 
 /** GET filter bar. Pure HTML form: works without JavaScript and keeps filters in the URL. */
 export function FilterBar({ children, resetHref }: { children: ReactNode; resetHref: string }) {
   return (
-    <form method="get" className="mb-6 flex flex-wrap items-end gap-3 rounded-lg border border-line bg-night-800/40 p-4" aria-label="Filtres">
+    <form method="get" className="mb-6 flex flex-wrap items-end gap-3 rounded-2xl border border-[rgb(10_26_58/0.08)] bg-white/80 p-4 shadow-[0_1px_2px_rgb(0_40_100/0.05)] backdrop-blur-sm" aria-label="Filtres">
       {children}
-      <button type="submit" className="inline-flex min-h-10 items-center rounded-md border border-line-strong px-4 text-sm text-ice hover:border-cyan hover:text-cyan">
+      <button type="submit" className={buttonClass('primary')}>
         Filtra
       </button>
-      <Link href={resetHref} className="inline-flex min-h-10 items-center px-2 text-sm text-mist hover:text-ice">
+      <Link href={resetHref} className="inline-flex min-h-10 items-center rounded-full px-3 text-sm text-ink-soft hover:bg-sky-50 hover:text-ink">
         Treu els filtres
       </Link>
     </form>
@@ -161,7 +161,7 @@ export function FilterSelect({
 }) {
   return (
     <label className="block min-w-40">
-      <span className="mb-1 block text-xs text-mist">{label}</span>
+      <span className="mb-1.5 block text-xs font-medium text-ink-soft">{label}</span>
       <select name={name} defaultValue={value ?? ''} className={inputClass}>
         <option value="">{allLabel}</option>
         {options.map((o) => (
@@ -178,8 +178,8 @@ export function Progress({ value, label }: { value: number; label: string }) {
   const v = Math.max(0, Math.min(100, value));
   return (
     <div className="flex items-center gap-2">
-      <div role="progressbar" aria-label={label} aria-valuenow={v} aria-valuemin={0} aria-valuemax={100} className="h-2 w-24 overflow-hidden rounded-full bg-night-700">
-        <div className="h-full bg-cyan" style={{ width: `${v}%` }} />
+      <div role="progressbar" aria-label={label} aria-valuenow={v} aria-valuemin={0} aria-valuemax={100} className="h-2 w-24 overflow-hidden rounded-full bg-sky-100 ring-1 ring-[rgb(10_26_58/0.06)] ring-inset">
+        <div className="h-full rounded-full bg-[linear-gradient(90deg,#31c8ff,#0070e0)]" style={{ width: `${v}%` }} />
       </div>
       <span className="tabular text-xs text-mist">{v} %</span>
     </div>
@@ -188,7 +188,7 @@ export function Progress({ value, label }: { value: number; label: string }) {
 
 export function TextLink({ href, children, className }: { href: string; children: ReactNode; className?: string }) {
   return (
-    <Link href={href} className={cx('text-ice underline decoration-line-strong underline-offset-2 hover:text-cyan hover:decoration-cyan', className)}>
+    <Link href={href} className={cx('font-medium text-ink underline decoration-sky-300 decoration-2 underline-offset-[3px] transition-colors hover:text-electric-ink hover:decoration-electric', className)}>
       {children}
     </Link>
   );

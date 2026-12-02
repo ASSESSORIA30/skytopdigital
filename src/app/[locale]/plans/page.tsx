@@ -6,8 +6,11 @@ import { absoluteUrl } from '@/i18n/urls';
 import { loadPublicCatalog } from '@/lib/catalog/load';
 import { formatEuros } from '@/lib/pricing/engine';
 import { pageMetadata, JsonLd } from '@/lib/seo';
-import { PageIntro } from '@/components/site/page-intro';
-import { PlanSpec } from '@/components/plans/plan-card';
+import { DisplayTitle, Eyebrow, SkyStage, ArrowIcon } from '@/components/commerce/sky-stage';
+import { PlanRail, PlanShowcase } from '@/components/plans/plan-showcase';
+import { CompareTable } from '@/components/plans/compare-table';
+import { ServiceRows } from '@/components/plans/service-rows';
+import { AddonTray } from '@/components/plans/addon-tray';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -23,65 +26,102 @@ export default async function PlansPage({ params }: { params: Promise<{ locale: 
   const catalog = await loadPublicCatalog();
   const web = catalog.products.filter((p) => p.category === 'web' || p.category === 'bundle');
   const svc = catalog.products.filter((p) => ['crm', 'software', 'automation', 'ai'].includes(p.category));
-  const addons = catalog.products.filter((p) => p.category === 'addon');
+  const termMonths = catalog.terms.standardWebMinTermMonths;
+  const facts = [t('facts.setup'), t('facts.term', { months: termMonths }), t('facts.hours'), t('facts.vat')];
 
   return (
     <>
-      <PageIntro title={t('title')} lead={t('lead')} />
-
-      <section aria-labelledby="web-plans" className="container-site py-20 md:py-28">
-        <h2 id="web-plans" className="wdth-semi text-3xl font-semibold">{t('webTitle')}</h2>
-        <div className="mt-14 grid gap-x-8 gap-y-14 md:grid-cols-2 xl:grid-cols-4">
-          {web.map((p) => <PlanSpec key={p.id} product={p} locale={locale} featured={p.highlight} />)}
-        </div>
-      </section>
-
-      <section aria-labelledby="svc-plans" className="border-t border-line py-20 md:py-28">
+      <SkyStage as="header" className="pb-20 pt-[calc(var(--header-h)+3.5rem)] md:pb-28 md:pt-[calc(var(--header-h)+5.5rem)]">
         <div className="container-site">
-          <h2 id="svc-plans" className="wdth-semi text-3xl font-semibold">{t('servicesTitle')}</h2>
-          <div className="mt-14 grid gap-x-8 gap-y-14 md:grid-cols-2 xl:grid-cols-3">
-            {svc.map((p) => <PlanSpec key={p.id} product={p} locale={locale} />)}
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-end">
+            <div>
+              <Eyebrow>{t('eyebrow')}</Eyebrow>
+              <div className="mt-6">
+                <DisplayTitle line1={t('title1')} line2={t('title2')} />
+              </div>
+              <p className="mt-7 max-w-[56ch] text-lg leading-relaxed text-ink-soft md:text-xl">{t('lead')}</p>
+            </div>
+            <ul className="grid grid-cols-2 gap-3">
+              {facts.map((f, i) => (
+                <li key={f} className="glass-soft flex items-start gap-3 rounded-2xl p-3.5 text-sm sm:p-4 sm:text-[0.95rem] font-medium text-ink">
+                  <span aria-hidden className="tabular hidden h-7 w-7 shrink-0 sm:grid place-items-center rounded-full bg-white text-xs text-electric-ink shadow-sm">{String(i + 1).padStart(2, '0')}</span>
+                  {f}
+                </li>
+              ))}
+            </ul>
           </div>
+
+          <section aria-labelledby="web-plans" className="mt-16 md:mt-24">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <h2 id="web-plans" className="text-3xl font-semibold tracking-[-0.03em] text-ink md:text-4xl">{t('webTitle')}</h2>
+              <p className="max-w-[48ch] text-ink-soft">{t('webLead')}</p>
+            </div>
+            <div className="mt-8">
+              <PlanRail plans={web} locale={locale} />
+            </div>
+            <div className="mt-10">
+              <PlanShowcase plans={web} locale={locale} termMonths={termMonths} />
+            </div>
+          </section>
+        </div>
+      </SkyStage>
+
+      <section id="compare" aria-labelledby="compare-title" className="container-site scroll-mt-24 py-20 md:py-28">
+        <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+          <h2 id="compare-title" className="text-3xl font-semibold tracking-[-0.03em] text-ink md:text-4xl">{t('compare')}</h2>
+          <p className="text-ink-soft">{t('compareLead')}</p>
+        </div>
+        <div className="relative">
+          <div aria-hidden className="absolute inset-x-10 -inset-y-6 -z-10 rounded-[3rem] bg-[radial-gradient(50%_60%_at_50%_50%,rgb(191_227_255/0.7),transparent_75%)]" />
+          <CompareTable plans={web} locale={locale} />
         </div>
       </section>
 
-      <section aria-labelledby="addons" className="blueprint border-y border-line bg-night-950/60 py-20">
-        <div className="container-site grid gap-10 md:grid-cols-[1fr_2fr]">
-          <h2 id="addons" className="wdth-semi text-3xl font-semibold">{t('addonsTitle')}</h2>
-          <ul className="divide-y divide-line border-y border-line">
-            {addons.map((a) => (
-              <li key={a.id} className="flex flex-wrap items-baseline justify-between gap-4 py-5">
-                <div>
-                  <p className="text-lg font-semibold">{a.name[locale]}</p>
-                  <p className="text-mist">{a.summary[locale]}</p>
-                </div>
-                <p className="tabular whitespace-nowrap">
-                  <span className="text-xl font-semibold">{formatEuros(a.monthlyPriceCents, locale)}</span>
-                  <span className="text-mist">{tc('price.perMonth')}</span>
-                </p>
-              </li>
-            ))}
-            <li className="flex flex-wrap items-baseline justify-between gap-4 py-5">
-              <p className="text-lg font-semibold">{locale === 'ca' ? 'Hora puntual de desenvolupament' : 'Hora puntual de desarrollo'}</p>
-              <p className="tabular text-xl font-semibold">{formatEuros(catalog.terms.extraHourCents, locale)}<span className="text-base font-normal text-mist">/h</span></p>
-            </li>
-          </ul>
+      <section aria-labelledby="svc-plans" className="container-site pb-20 md:pb-28">
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,2fr)] lg:gap-14">
+          <div>
+            <h2 id="svc-plans" className="text-3xl font-semibold tracking-[-0.03em] text-ink md:text-4xl">{t('servicesTitle')}</h2>
+            <p className="mt-4 max-w-[40ch] text-ink-soft">{t('servicesLead')}</p>
+          </div>
+          <ServiceRows products={svc} locale={locale} />
         </div>
       </section>
 
-      <section aria-labelledby="terms" className="container-site grid gap-10 py-20 md:grid-cols-[1fr_2fr] md:py-28">
-        <h2 id="terms" className="wdth-semi text-3xl font-semibold">{t('termsTitle')}</h2>
-        <div>
-          <ul className="space-y-3 text-lg text-mist">
-            {catalog.terms.notes[locale].map((n) => (
-              <li key={n} className="border-l-2 border-cyan pl-4">{n}</li>
-            ))}
-          </ul>
-          <Link href="/condicions" className="mt-8 inline-block text-cyan underline underline-offset-4">{t('fullTerms')}</Link>
-          <div className="mt-14 rounded-xl border border-line p-7">
-            <h3 className="text-xl font-semibold">{t('customTitle')}</h3>
-            <p className="mt-2 text-mist">{t('customText')}</p>
-            <Link href="/configurador" className="mt-5 inline-flex rounded-full bg-action px-6 py-3 font-medium text-white hover:bg-action-hover">{tc('cta.configure')}</Link>
+      <SkyStage as="section" fadeTop aria-labelledby="addons" className="py-24 md:py-32">
+        <div className="container-site">
+          <div className="mb-10 max-w-3xl">
+            <h2 id="addons" className="text-3xl font-semibold tracking-[-0.03em] text-ink md:text-4xl">{t('tray.title')}</h2>
+            <p className="mt-4 text-lg text-ink-soft">{t('tray.lead')}</p>
+          </div>
+          <AddonTray catalog={catalog} />
+          <p className="glass-soft mt-8 inline-flex flex-wrap items-baseline gap-x-3 gap-y-1 rounded-full px-5 py-2.5 text-ink">
+            <span className="font-medium">{t('extraHour')}</span>
+            <span className="tabular font-semibold">{formatEuros(catalog.terms.extraHourCents, locale)}<span className="font-normal text-ink-soft">/h · {tc('price.noVat')}</span></span>
+          </p>
+        </div>
+      </SkyStage>
+
+      <section aria-labelledby="terms" className="container-site grid gap-10 py-20 md:grid-cols-[minmax(0,0.8fr)_minmax(0,2fr)] md:py-28 lg:gap-14">
+        <h2 id="terms" className="text-3xl font-semibold tracking-[-0.03em] text-ink md:text-4xl">{t('termsTitle')}</h2>
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+          <div>
+            <ul className="space-y-3 text-lg text-ink-soft">
+              {catalog.terms.notes[locale].map((n) => (
+                <li key={n} className="flex gap-3">
+                  <span aria-hidden className="mt-[0.7em] h-1.5 w-1.5 shrink-0 rounded-full bg-electric" />
+                  {n}
+                </li>
+              ))}
+            </ul>
+            <Link href="/condicions" className="mt-8 inline-block font-medium text-electric-ink underline underline-offset-4 hover:text-navy">{t('fullTerms')}</Link>
+          </div>
+          <div className="glass-tint glass-rim rounded-[1.75rem] p-7">
+            <h3 className="text-xl font-semibold text-ink">{t('customTitle')}</h3>
+            <p className="mt-2 text-ink-soft">{t('customText')}</p>
+            <Link href="/configurador" className="mt-6 inline-flex min-h-12 items-center gap-2 rounded-full bg-action px-6 font-medium text-white hover:bg-action-hover">
+              {tc('cta.configure')}
+              <ArrowIcon />
+            </Link>
           </div>
         </div>
       </section>

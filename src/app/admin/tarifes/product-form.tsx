@@ -37,6 +37,10 @@ export function ProductForm({ product, disabled }: { product: Product; disabled:
             <input type="checkbox" name="active" defaultChecked={p.active} className="size-4 accent-cyan" />
             Actiu (visible i pressupostable)
           </label>
+          <label className="flex items-center gap-2">
+            <input type="checkbox" name="provisional" defaultChecked={p.provisional} className="size-4 accent-cyan" />
+            Preu provisional (pendent de validar)
+          </label>
         </div>
       </div>
 

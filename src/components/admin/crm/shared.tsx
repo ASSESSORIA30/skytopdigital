@@ -109,17 +109,17 @@ export function TaskList({ tasks, demo, names, showLinks = true }: { tasks: Task
               {isOverdue(t, now) ? <Badge tone="danger">Endarrerida</Badge> : null}
               {names && t.assigned_to ? <span>· {names.staff.get(t.assigned_to) ?? 'Responsable'}</span> : null}
               {showLinks && names && t.lead_id ? (
-                <Link className="underline underline-offset-2 hover:text-cyan" href={`/admin/leads/${t.lead_id}`}>
+                <Link className="underline underline-offset-2 hover:text-electric-ink" href={`/admin/leads/${t.lead_id}`}>
                   {names.leads.get(t.lead_id) ?? 'Contacte'}
                 </Link>
               ) : null}
               {showLinks && names && t.client_id ? (
-                <Link className="underline underline-offset-2 hover:text-cyan" href={`/admin/clients/${t.client_id}`}>
+                <Link className="underline underline-offset-2 hover:text-electric-ink" href={`/admin/clients/${t.client_id}`}>
                   {names.clients.get(t.client_id) ?? 'Client'}
                 </Link>
               ) : null}
               {showLinks && names && t.project_id ? (
-                <Link className="underline underline-offset-2 hover:text-cyan" href={`/admin/projectes/${t.project_id}`}>
+                <Link className="underline underline-offset-2 hover:text-electric-ink" href={`/admin/projectes/${t.project_id}`}>
                   {names.projects.get(t.project_id) ?? 'Projecte'}
                 </Link>
               ) : null}
@@ -139,7 +139,7 @@ export function CommTimeline({ items, names, showLinks = false }: { items: Commu
   return (
     <ol className="space-y-4">
       {items.map((c) => (
-        <li key={c.id} className="border-l-2 border-line-strong pl-4">
+        <li key={c.id} className="border-l-2 border-sky-200 pl-4">
           <p className="flex flex-wrap items-center gap-2 text-xs text-mist">
             <time dateTime={c.created_at}>{formatDateTime(c.created_at)}</time>
             <Badge tone={c.channel === 'note' ? 'warning' : 'neutral'}>{channelLabel[c.channel]}</Badge>
@@ -148,12 +148,12 @@ export function CommTimeline({ items, names, showLinks = false }: { items: Commu
             {c.automation_key ? <span>· automatització {c.automation_key}</span> : null}
             {names && c.created_by ? <span>· {names.staff.get(c.created_by) ?? 'Equip'}</span> : null}
             {showLinks && names && c.lead_id ? (
-              <Link className="underline underline-offset-2 hover:text-cyan" href={`/admin/leads/${c.lead_id}`}>
+              <Link className="underline underline-offset-2 hover:text-electric-ink" href={`/admin/leads/${c.lead_id}`}>
                 {names.leads.get(c.lead_id) ?? 'Contacte'}
               </Link>
             ) : null}
             {showLinks && names && c.client_id ? (
-              <Link className="underline underline-offset-2 hover:text-cyan" href={`/admin/clients/${c.client_id}`}>
+              <Link className="underline underline-offset-2 hover:text-electric-ink" href={`/admin/clients/${c.client_id}`}>
                 {names.clients.get(c.client_id) ?? 'Client'}
               </Link>
             ) : null}

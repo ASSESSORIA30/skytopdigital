@@ -40,7 +40,7 @@ export default async function AdminDashboardPage() {
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
         <Panel title="Pipeline per etapa" actions={<TextLink href="/admin/leads">Obre el pipeline</TextLink>}>
           {d.totalLeads === 0 ? (
-            <p className="text-sm text-mist">Encara no hi ha cap client potencial.</p>
+            <p className="text-sm text-ink-soft">Encara no hi ha cap client potencial.</p>
           ) : (
             <table className="w-full text-sm">
               <caption className="sr-only">Nombre de clients potencials per etapa</caption>
@@ -53,17 +53,20 @@ export default async function AdminDashboardPage() {
               <tbody>
                 {LEAD_STAGES.map((s) => (
                   <tr key={s}>
-                    <th scope="row" className="w-44 py-1 pr-3 text-left font-normal">
-                      <Link href={`/admin/leads?vista=taula&etapa=${s}`} className="hover:text-cyan">
+                    <th scope="row" className="w-44 py-1.5 pr-3 text-left font-normal text-ink-soft">
+                      <Link href={`/admin/leads?vista=taula&etapa=${s}`} className="rounded-sm hover:text-electric-ink hover:underline hover:underline-offset-2">
                         {stageLabel[s]}
                       </Link>
                     </th>
-                    <td className="py-1">
-                      <div className="flex items-center gap-2">
-                        <div className="h-2 flex-1 overflow-hidden rounded-full bg-night-700" aria-hidden="true">
-                          <div className={s === 'lost' ? 'h-full bg-danger/70' : 'h-full bg-electric'} style={{ width: `${(d.stageCounts[s] / maxStage) * 100}%` }} />
+                    <td className="py-1.5">
+                      <div className="flex items-center gap-3">
+                        <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-sky-50 ring-1 ring-[rgb(10_26_58/0.06)] ring-inset" aria-hidden="true">
+                          <div
+                            className={s === 'lost' ? 'h-full rounded-full bg-[linear-gradient(90deg,#f3a3a6,#c0262d)]' : 'h-full rounded-full bg-[linear-gradient(90deg,#31c8ff,#0070e0)]'}
+                            style={{ width: `${(d.stageCounts[s] / maxStage) * 100}%` }}
+                          />
                         </div>
-                        <span className="tabular w-8 text-right">{d.stageCounts[s]}</span>
+                        <span className="tabular w-8 text-right font-semibold text-ink">{d.stageCounts[s]}</span>
                       </div>
                     </td>
                   </tr>
@@ -75,14 +78,14 @@ export default async function AdminDashboardPage() {
 
         <Panel title="Necessiten atenció humana">
           {d.needsHuman.length === 0 ? (
-            <p className="text-sm text-mist">Cap contacte espera una resposta personal.</p>
+            <p className="text-sm text-ink-soft">Cap contacte espera una resposta personal.</p>
           ) : (
             <ul className="divide-y divide-line">
               {d.needsHuman.map((l) => (
-                <li key={l.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
-                  <div>
+                <li key={l.id} className="flex flex-wrap items-center justify-between gap-2 py-3 first:pt-0 last:pb-0">
+                  <div className="min-w-0">
                     <TextLink href={`/admin/leads/${l.id}`}>{leadDisplayName(l)}</TextLink>
-                    <p className="text-xs text-mist">
+                    <p className="mt-0.5 text-xs text-ink-faint">
                       {stageLabel[l.stage]} · interès {interestLabel[l.interest ?? 'unknown'].toLowerCase()} · actualitzat {formatDateTime(l.updated_at)}
                     </p>
                   </div>
@@ -101,10 +104,11 @@ export default async function AdminDashboardPage() {
           {d.activity.length === 0 ? (
             <EmptyState title="Sense activitat">Quan entrin contactes o s’enviïn propostes, apareixeran aquí.</EmptyState>
           ) : (
-            <ol className="space-y-3 text-sm">
+            <ol className="relative space-y-4 text-sm before:absolute before:top-1 before:bottom-1 before:left-[5px] before:w-px before:bg-sky-200">
               {d.activity.map((a) => (
-                <li key={`${a.kind}-${a.item.id}`} className="border-l-2 border-line-strong pl-3">
-                  <p className="text-xs text-mist">
+                <li key={`${a.kind}-${a.item.id}`} className="relative pl-6 text-ink">
+                  <span aria-hidden className={`absolute top-1 left-0 h-[11px] w-[11px] rounded-full border-2 border-white shadow-[0_0_0_1px_rgb(0_112_224/0.35)] ${a.kind === 'communication' ? 'bg-brand-cyan' : 'bg-action'}`} />
+                  <p className="text-xs text-ink-faint">
                     <time dateTime={a.at}>{formatDateTime(a.at)}</time>
                   </p>
                   {a.kind === 'communication' ? (
@@ -122,7 +126,7 @@ export default async function AdminDashboardPage() {
                           <TextLink href={`/admin/clients/${a.item.client_id}`}>{names.clients.get(a.item.client_id) ?? 'Client'}</TextLink>
                         </>
                       ) : null}
-                      {a.item.subject ? <span className="block text-mist">{a.item.subject}</span> : null}
+                      {a.item.subject ? <span className="block text-ink-soft">{a.item.subject}</span> : null}
                     </p>
                   ) : (
                     <p>

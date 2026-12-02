@@ -27,7 +27,7 @@ export default async function TicketDetail({ params }: { params: Promise<{ id: s
 
   return (
     <>
-      <Link href="/admin/incidencies" className="mb-4 inline-flex min-h-6 items-center text-sm text-cyan">← Tornar a la safata</Link>
+      <Link href="/admin/incidencies" className="mb-4 inline-flex min-h-6 items-center text-sm text-electric-ink">← Tornar a la safata</Link>
       <PageHeader
         title={ticket.title}
         description={`${ticket.client_name} · ${TICKET_TYPE_LABEL[ticket.type]} · creada el ${fmtDate(ticket.created_at, true)}`}
@@ -61,7 +61,7 @@ export default async function TicketDetail({ params }: { params: Promise<{ id: s
                       key={m.id}
                       className={cx(
                         'rounded-lg border p-3 text-sm',
-                        m.internal ? 'border-warning/50 bg-warning/5' : m.author_is_staff ? 'border-electric/40 bg-electric/5' : 'border-line bg-night-800/60',
+                        m.internal ? 'border-warning/50 bg-[#fff6e6]' : m.author_is_staff ? 'border-electric/40 bg-sky-50' : 'border-line bg-white',
                       )}
                     >
                       <p className="mb-1 flex flex-wrap items-center gap-2 text-xs text-mist">

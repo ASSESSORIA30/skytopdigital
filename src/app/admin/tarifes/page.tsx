@@ -34,7 +34,7 @@ export default async function TariffsPage() {
       />
 
       {c.invalid.length ? (
-        <div role="alert" className="mb-6 rounded-md border border-danger/50 bg-danger/5 p-4 text-sm text-danger">
+        <div role="alert" className="mb-6 rounded-md border border-danger/50 bg-[#fde8e8] p-4 text-sm text-danger">
           <p className="font-medium">Hi ha registres no vàlids que no es fan servir per pressupostar:</p>
           <ul className="mt-2 list-disc pl-5">
             {c.invalid.map((i) => (
@@ -64,7 +64,10 @@ export default async function TariffsPage() {
                     {p.priceIsFrom ? 'des de ' : ''}
                     {formatEuros(p.monthlyPriceCents)}
                   </td>
-                  <td className="tabular px-4 py-2">{p.minTermMonths} mesos</td>
+                  <td className="tabular px-4 py-2">
+                    {p.minTermMonths} mesos
+                    {p.provisional ? <span className="ml-2"><Badge tone="warning">Preu provisional</Badge></span> : null}
+                  </td>
                 </tr>
               ))}
             </Table>
@@ -137,7 +140,7 @@ export default async function TariffsPage() {
               </div>
             )}
 
-            <details className="rounded-md border border-line p-4">
+            <details className="rounded-xl border border-dashed border-sky-300 bg-sky-50/40 p-4">
               <summary className="cursor-pointer text-sm font-medium">Nova regla de descompte</summary>
               <div className="mt-4">
                 <ActionForm action={createDiscountRule} submitLabel="Crea la regla" variant="secondary" disabled={disabled} resetOnSuccess>
@@ -162,7 +165,7 @@ export default async function TariffsPage() {
                       Activa-la ara
                     </label>
                   </div>
-                  <fieldset className="rounded-md border border-line p-3">
+                  <fieldset className="rounded-xl border border-line p-3">
                     <legend className="px-1 text-sm font-medium">S’aplica a</legend>
                     <div className="grid gap-1 sm:grid-cols-2 lg:grid-cols-3">
                       {c.products.map((p) => (
@@ -181,8 +184,8 @@ export default async function TariffsPage() {
           <Panel title="Productes">
             <div className="space-y-3">
               {c.products.map((p) => (
-                <details key={p.id} className="rounded-md border border-line">
-                  <summary className="flex cursor-pointer flex-wrap items-center gap-x-3 gap-y-1 px-4 py-3">
+                <details key={p.id} className="rounded-xl border border-line bg-white transition-colors open:border-sky-300 open:bg-sky-50/40 hover:border-sky-300">
+                  <summary className="flex min-h-12 cursor-pointer flex-wrap items-center gap-x-3 gap-y-1 rounded-xl px-4 py-3">
                     <span className="font-medium">{p.name.ca}</span>
                     <span className="text-xs text-mist">{categoryLabel[p.category] ?? p.category}</span>
                     <span className="tabular text-sm">
@@ -192,6 +195,7 @@ export default async function TariffsPage() {
                     </span>
                     {p.active ? <Badge tone="success">Actiu</Badge> : <Badge>Inactiu</Badge>}
                     {p.requiresCustomQuote ? <Badge tone="warning">Pressupost a mida</Badge> : null}
+                    {p.provisional ? <Badge tone="warning">Preu provisional</Badge> : null}
                   </summary>
                   <div className="border-t border-line p-4">
                     <ProductForm product={p} disabled={disabled} />

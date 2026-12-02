@@ -14,14 +14,14 @@ export function LoginPanel({ next, locale, initialError }: { next: string | null
   return (
     <div>
       {initialError ? <div className="mb-4"><FormMessage tone="error">{t(`errors.${initialError}`)}</FormMessage></div> : null}
-      <div role="group" aria-label={t('methodLabel')} className="mb-6 grid grid-cols-2 gap-2">
+      <div role="group" aria-label={t('methodLabel')} className="mb-6 grid grid-cols-2 gap-1 rounded-full bg-[rgb(10_26_58/0.06)] p-1">
         {(['password', 'magic'] as const).map((m) => (
           <button
             key={m}
             type="button"
             aria-pressed={mode === m}
             onClick={() => setMode(m)}
-            className={cx('min-h-10 rounded-md border px-3 text-sm', mode === m ? 'border-cyan text-ice' : 'border-line-strong text-mist hover:text-ice')}
+            className={cx('min-h-10 rounded-full px-3 text-sm transition-colors', mode === m ? 'bg-white font-medium text-ink shadow-[0_4px_12px_-6px_rgb(0_60_140/0.45)]' : 'text-ink-soft hover:text-ink')}
           >
             {t(`modes.${m}`)}
           </button>
@@ -51,7 +51,7 @@ function PasswordForm({ next, locale, onForgot }: { next: string | null; locale:
       <TextField label={t('email')} name="email" type="email" autoComplete="email" required defaultValue={state.email} key={state.email} error={fieldError('email')} />
       <TextField label={t('password')} name="password" type="password" autoComplete="current-password" required error={fieldError('password')} />
       <SubmitButton pendingLabel={t('signingIn')} className="w-full">{t('signIn')}</SubmitButton>
-      <button type="button" onClick={onForgot} className="min-h-6 text-sm text-cyan underline underline-offset-4">
+      <button type="button" onClick={onForgot} className="min-h-6 text-sm text-electric-ink underline underline-offset-4">
         {t('forgot')}
       </button>
     </form>
@@ -93,7 +93,7 @@ function ResetForm({ locale, onBack }: { locale: string; onBack: () => void }) {
           <SubmitButton pendingLabel={t('sending')} className="w-full">{t('sendReset')}</SubmitButton>
         </form>
       )}
-      <button type="button" onClick={onBack} className="min-h-6 text-sm text-cyan underline underline-offset-4">{t('backToLogin')}</button>
+      <button type="button" onClick={onBack} className="min-h-6 text-sm text-electric-ink underline underline-offset-4">{t('backToLogin')}</button>
     </div>
   );
 }

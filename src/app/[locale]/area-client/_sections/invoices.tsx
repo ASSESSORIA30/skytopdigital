@@ -15,7 +15,7 @@ export async function InvoicesSection({ ctx, locale, searchParams }: SectionProp
   const invoices = await loadInvoices(ctx);
   const error = param(searchParams, 'error');
   const pending = invoices.filter((i) => i.status === 'open' || i.status === 'uncollectible');
-  const linkClass = 'inline-flex min-h-6 items-center text-cyan underline underline-offset-4';
+  const linkClass = 'inline-flex min-h-6 items-center text-electric-ink underline underline-offset-4';
   return (
     <>
       <PageHeader
@@ -25,7 +25,7 @@ export async function InvoicesSection({ ctx, locale, searchParams }: SectionProp
       />
       {error && ROUTE_ERRORS.has(error) ? <div className="mb-6"><FormMessage tone="error">{t(`errors.${error}`)}</FormMessage></div> : null}
       {pending.length ? (
-        <p role="status" className="mb-6 rounded-md border border-warning/40 bg-warning/5 px-4 py-3 text-sm text-warning">
+        <p role="status" className="mb-6 rounded-md border border-warning/25 bg-[#fff6e6] px-4 py-3 text-sm text-warning">
           {t('invoices.pendingNotice', { count: pending.length, amount: formatEuros(pending.reduce((s, i) => s + i.total_cents, 0), locale) })}
         </p>
       ) : null}

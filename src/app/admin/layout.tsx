@@ -14,7 +14,7 @@ export default async function AdminLayout({ children }: { children: ReactNode })
   const ctx = await requireStaff();
   return (
     <html lang="ca" className={archivo.variable}>
-      <body className="bg-night-900 text-ice">
+      <body className="bg-canvas text-ink">
         <AdminShell role={ctx.demo ? 'admin' : ctx.user.role} userName={ctx.demo ? 'Demo' : (ctx.user.fullName ?? ctx.user.email ?? '')} demo={ctx.demo}>
           {children}
         </AdminShell>

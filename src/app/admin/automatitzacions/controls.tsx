@@ -36,10 +36,10 @@ export function SwitchForm({
           aria-label={label}
           disabled={disabled || pending}
           className={`relative h-6 w-11 shrink-0 rounded-full border transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
-            value ? 'border-success/60 bg-success/30' : 'border-line-strong bg-night-900'
+            value ? 'border-transparent bg-success' : 'border-transparent bg-[#8494ab]'
           }`}
         >
-          <span aria-hidden="true" className={`absolute top-0.5 size-4.5 rounded-full bg-ice transition-all ${value ? 'left-5.5' : 'left-0.5'}`} />
+          <span aria-hidden="true" className={`absolute top-0.5 size-4.5 rounded-full bg-white shadow-[0_1px_3px_rgb(0_20_60/0.35)] transition-all ${value ? 'left-5.5' : 'left-0.5'}`} />
         </button>
         <span className="text-xs text-mist">{value ? 'Activat' : 'Desactivat'}</span>
       </div>

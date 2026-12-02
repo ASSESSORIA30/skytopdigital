@@ -21,7 +21,7 @@ export function PortalNav({ items, locale, label, menuLabel }: { items: { sectio
         {menuLabel}
         <svg viewBox="0 0 20 20" aria-hidden className={cx('h-4 w-4 text-ink-soft transition-transform', open && 'rotate-180')} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="m5 8 5 5 5-5" /></svg>
       </button>
-      <ul id="portal-nav-list" className={cx('glass glass-rim space-y-0.5 rounded-[1.5rem] p-2 lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:block', open ? 'block' : 'hidden')}>
+      <ul id="portal-nav-list" className={cx('glass glass-rim space-y-0.5 rounded-[1.5rem] p-2 lg:block', open ? 'block' : 'hidden')}>
         {items.map((item) => {
           const active = item.section === current;
           return (

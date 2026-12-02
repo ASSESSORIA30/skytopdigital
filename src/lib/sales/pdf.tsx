@@ -83,7 +83,8 @@ const L = {
   },
 } as const;
 
-const C = { night: '#040b24', navy: '#001852', electric: '#0085f4', cyan: '#31c8ff', mist: '#5b6b8f', line: '#d9e2f1', soft: '#f3f7fd' };
+// SKYTOP AERO palette (ink, navy, electric-ink, sky-50…), aligned with the web tokens.
+const C = { night: '#0a1a3a', navy: '#001852', electric: '#0a5fb0', cyan: '#31c8ff', mist: '#56657f', line: '#dbe6f3', soft: '#eef7ff' };
 
 const s = StyleSheet.create({
   page: { paddingTop: 40, paddingBottom: 56, paddingHorizontal: 44, fontSize: 9.5, fontFamily: 'Helvetica', color: C.night, lineHeight: 1.45 },

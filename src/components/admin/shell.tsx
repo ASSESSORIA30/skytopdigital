@@ -24,7 +24,13 @@ export function AdminShell({ children, role, userName, demo }: { children: React
 
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    // Mobile drawer: move focus into it, and return it to the toggle on Escape.
+    document.querySelector<HTMLAnchorElement>('#admin-sidebar a')?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      setOpen(false);
+      document.querySelector<HTMLButtonElement>('[aria-controls="admin-sidebar"]')?.focus();
+    };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
   }, [open]);

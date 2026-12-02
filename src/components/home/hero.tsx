@@ -87,10 +87,13 @@ export function Hero() {
       const mm = gsap.matchMedia();
       mm.add('(prefers-reduced-motion: no-preference)', () => {
         const intro = gsap.timeline({ defaults: { ease: 'expo.out' } });
-        intro
-          .from('[data-hero-line]', { yPercent: 110, opacity: 0, duration: 1.4, stagger: 0.12 }, 0.1)
-          .from('[data-hero-fade]', { y: 24, opacity: 0, duration: 1.1, stagger: 0.08 }, 0.5)
-          .from('[data-depth]', { y: 80, opacity: 0, scale: 0.92, duration: 1.6, stagger: 0.12 }, 0.35);
+        // The text intro only runs on large screens: on phones the copy paints immediately (fast LCP).
+        if (window.matchMedia('(min-width: 1024px)').matches) {
+          intro
+            .from('[data-hero-line]', { yPercent: 110, opacity: 0, duration: 1.4, stagger: 0.12 }, 0.1)
+            .from('[data-hero-fade]', { y: 24, opacity: 0, duration: 1.1, stagger: 0.08 }, 0.5);
+        }
+        intro.from('[data-depth]', { y: 80, opacity: 0, scale: 0.92, duration: 1.6, stagger: 0.12 }, 0.35);
         ScrollTrigger.create({
           trigger: root.current,
           start: 'top top',

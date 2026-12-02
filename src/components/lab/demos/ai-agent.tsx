@@ -110,7 +110,7 @@ export default function AiAgentDemo() {
   const [flow, setFlow] = useState<'idle' | 'day' | 'time' | 'handoff'>('idle');
   const [intent, setIntent] = useState<{ name: Intent; conf: number } | null>(null);
   const [lead, setLead] = useState<{ service?: string; day?: string; time?: string; status: keyof typeof ca.statuses }>({ status: 'browsing' });
-  const list = useRef<HTMLOListElement>(null);
+  const list = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const el = list.current;
@@ -208,7 +208,7 @@ export default function AiAgentDemo() {
   };
 
   return (
-    <div className="grid min-h-full gap-4 bg-[radial-gradient(80%_70%_at_100%_0%,#93d1ff_0%,transparent_60%),radial-gradient(60%_60%_at_0%_100%,#dcefff_0%,transparent_70%)] p-3 sm:p-5 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+    <div className="grid min-h-full grid-cols-1 gap-4 bg-[radial-gradient(80%_70%_at_100%_0%,#93d1ff_0%,transparent_60%),radial-gradient(60%_60%_at_0%_100%,#dcefff_0%,transparent_70%)] p-3 sm:p-5 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
       <section className="glass glass-rim flex min-h-[34rem] flex-col overflow-hidden rounded-[1.6rem]" aria-label={`${c.brand} · ${c.role}`}>
         <header className="flex items-center gap-3 border-b border-white/70 px-4 py-3">
           <span className="grid h-10 w-10 place-items-center rounded-full bg-white shadow-sm"><SkySymbol className="h-6 w-6" /></span>
@@ -221,7 +221,8 @@ export default function AiAgentDemo() {
             <svg viewBox="0 0 20 20" className="h-4 w-4" aria-hidden><path d="M4 10a6 6 0 106-6H7m0 0l2.5-2.5M7 4l2.5 2.5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </button>
         </header>
-        <ol ref={list} role="log" aria-live="polite" aria-relevant="additions" className="flex-1 space-y-2.5 overflow-y-auto p-4" data-lenis-prevent>
+        <div ref={list} role="log" aria-live="polite" aria-relevant="additions" className="flex-1 overflow-y-auto p-4" data-lenis-prevent>
+        <ol className="space-y-2.5">
           {msgs.map((m, i) => (
             <li
               key={i}
@@ -244,6 +245,7 @@ export default function AiAgentDemo() {
             </li>
           ) : null}
         </ol>
+        </div>
         {chips.length ? (
           <div className="flex gap-2 overflow-x-auto px-4 pb-2 [scrollbar-width:thin]">
             {chips.map((ch) => (

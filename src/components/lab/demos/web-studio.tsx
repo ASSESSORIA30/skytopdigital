@@ -89,7 +89,7 @@ export default function WebStudioDemo() {
   const t = 'transition-[background,color,border-color,box-shadow] duration-700 ease-[var(--ease-altitude)]';
 
   return (
-    <div className="grid min-h-full gap-4 bg-[radial-gradient(80%_70%_at_100%_0%,#ffffff_0%,transparent_60%),radial-gradient(60%_60%_at_0%_100%,#93d1ff_0%,transparent_70%)] p-3 sm:p-5 lg:grid-cols-[18.5rem_minmax(0,1fr)]">
+    <div className="grid min-h-full grid-cols-1 gap-4 bg-[radial-gradient(80%_70%_at_100%_0%,#ffffff_0%,transparent_60%),radial-gradient(60%_60%_at_0%_100%,#93d1ff_0%,transparent_70%)] p-3 sm:p-5 lg:grid-cols-[18.5rem_minmax(0,1fr)]">
       <section className="glass glass-rim flex flex-col gap-4 rounded-[1.6rem] p-4 lg:order-none" aria-labelledby="ws-controls">
         <div>
           <h2 id="ws-controls" className="text-xl font-light tracking-[-0.02em] text-ink">{c.title}</h2>
@@ -131,23 +131,23 @@ export default function WebStudioDemo() {
               </>
             )}
           </div>
-          <div className={cx('relative overflow-hidden', t, mobile ? 'min-h-[34rem]' : 'aspect-[16/10] min-h-[22rem]')} style={{ background: p.bg, color: p.fg }} aria-hidden>
+          <div className={cx('@container relative overflow-hidden', t, mobile ? 'min-h-[34rem]' : 'aspect-[16/10] min-h-[22rem]')} style={{ background: p.bg, color: p.fg }} aria-hidden>
             {/* Nav */}
             <div className="relative z-10 flex items-center justify-between px-[5%] pt-[3.5%]">
               <span className="flex items-center gap-2 text-sm font-semibold"><SkySymbol className="h-6 w-6" />{c.brand}</span>
               {mobile ? (
                 <span className="flex flex-col gap-1"><span className="h-[2px] w-5 rounded bg-current" /><span className="h-[2px] w-5 rounded bg-current" /></span>
               ) : (
-                <span className="flex gap-5 text-xs" style={{ color: p.soft }}>{c.nav.map((n) => <span key={n}>{n}</span>)}</span>
+                <span className="hidden gap-5 text-xs @lg:flex" style={{ color: p.soft }}>{c.nav.map((n) => <span key={n}>{n}</span>)}</span>
               )}
             </div>
 
             <div key={`${layout}-${mobile}`} className={cx('relative z-10 px-[5%]', motion === 'lively' && 'aero-pop', layout === 'centered' && 'text-center', layout === 'split' && !mobile && 'grid grid-cols-2 items-center gap-8')}>
               <div className={cx(layout === 'centered' ? 'mx-auto mt-[6%] max-w-[80%]' : layout === 'split' && !mobile ? 'mt-[4%]' : 'mt-[7%] max-w-[64%]', mobile && 'mt-10 max-w-full')}>
-                <p className={cx('leading-[0.98]', mobile ? 'text-[2.4rem]' : layout === 'editorial' ? 'text-[clamp(2rem,4.6vw,4.4rem)]' : 'text-[clamp(1.8rem,3.8vw,3.6rem)]')} style={TYPE[type]}>
+                <p className={cx('leading-[0.98]', mobile ? 'text-[2.4rem]' : layout === 'editorial' ? 'text-[clamp(1.5rem,7.4cqw,4.4rem)]' : layout === 'split' ? 'text-[clamp(1.4rem,5.4cqw,3.6rem)]' : 'text-[clamp(1.5rem,6.4cqw,3.6rem)]')} style={TYPE[type]}>
                   {c.headline}
                 </p>
-                <p className={cx('mt-4 max-w-[38ch] text-sm leading-relaxed', layout === 'centered' && 'mx-auto')} style={{ color: p.soft }}>{c.lead}</p>
+                <p className={cx('mt-4 hidden text-sm leading-relaxed @xs:block max-w-[min(38ch,100%)]', layout === 'centered' && 'mx-auto')} style={{ color: p.soft }}>{c.lead}</p>
                 <div className={cx('mt-5 flex gap-2', layout === 'centered' && 'justify-center')}>
                   <span className={cx('rounded-full px-4 py-2 text-xs font-semibold', t)} style={{ background: p.accent, color: p.onAccent }}>{c.cta}</span>
                   <span className={cx('rounded-full border px-4 py-2 text-xs font-medium', t)} style={{ borderColor: p.soft }}>{c.cta2}</span>
@@ -166,7 +166,7 @@ export default function WebStudioDemo() {
             ) : null}
 
             {!mobile ? (
-              <div className={cx('absolute bottom-[6%] z-10 flex gap-3', layout === 'centered' ? 'hidden' : 'left-[5%]')}>
+              <div className={cx('absolute bottom-[6%] z-10 hidden gap-3 @2xl:flex', layout === 'centered' ? '@2xl:hidden' : 'right-[4%]')}>
                 {c.projects.map((n, i) => (
                   <span key={n} className={cx('rounded-xl px-3 pb-2 pt-10 text-[11px] font-medium backdrop-blur-md', t, motion === 'lively' && s.float)} style={{ background: p.card, animationDelay: `${i * 0.6}s` }}>
                     {n}

@@ -79,13 +79,14 @@ function resample(arr: number[], n: number) {
 }
 
 function Kpi({ label, value, format, delta, accent }: { label: string; value: number; format: (v: number) => string; delta: number; accent?: boolean }) {
+  const locale = useLabLocale();
   const v = useCountUp(value, 900);
   const up = delta >= 0;
   return (
     <div className={cx('rounded-[1.2rem] p-3.5 sm:p-4', accent ? 'bg-navy text-white' : 'glass-soft')}>
       <p className={cx('text-xs', accent ? 'text-sky-200' : 'text-ink-faint')}>{label}</p>
       <p className="tabular mt-1 text-2xl font-semibold tracking-tight md:text-[1.7rem]">{format(v)}</p>
-      <p className={cx('tabular mt-0.5 text-xs font-medium', accent ? 'text-sky-200' : up ? 'text-success' : 'text-danger')}>{up ? '▲' : '▼'} {Math.abs(delta).toFixed(1)} %</p>
+      <p className={cx('tabular mt-0.5 text-xs font-medium', accent ? 'text-sky-200' : up ? 'text-success' : 'text-danger')}>{up ? '▲' : '▼'} {num(locale, Math.abs(delta), 1)} %</p>
     </div>
   );
 }

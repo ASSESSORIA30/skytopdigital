@@ -51,8 +51,14 @@ function useLayerGeometry(d: string, depth: number, bevel = 9) {
 
 /** The daylight sky as a backdrop plane, so the glass has something real to refract. */
 function SkyBackdrop() {
-  const tex = useLoader(THREE.TextureLoader, '/aero/sky.webp');
-  tex.colorSpace = THREE.SRGBColorSpace;
+  const loaded = useLoader(THREE.TextureLoader, '/aero/sky.webp');
+  // Work on a copy: the loader's cached texture must not be mutated.
+  const tex = useMemo(() => {
+    const t = loaded.clone();
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.needsUpdate = true;
+    return t;
+  }, [loaded]);
   const { viewport } = useThree();
   const v = viewport.getCurrentViewport(undefined, [0, 0, -6]);
   const aspect = 2560 / 1600;

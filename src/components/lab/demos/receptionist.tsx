@@ -155,7 +155,7 @@ export default function ReceptionistDemo() {
   const mmss = `${String(Math.floor(secs / 60)).padStart(2, '0')}:${String(secs % 60).padStart(2, '0')}`;
 
   return (
-    <div className="grid min-h-full gap-4 bg-[radial-gradient(70%_60%_at_100%_0%,#bfe3ff_0%,transparent_60%)] p-3 sm:p-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]">
+    <div className="grid min-h-full grid-cols-1 gap-4 bg-[radial-gradient(70%_60%_at_100%_0%,#bfe3ff_0%,transparent_60%)] p-3 sm:p-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]">
       <div className="flex flex-col gap-4">
         <section className="relative overflow-hidden rounded-[1.6rem] bg-[radial-gradient(120%_100%_at_70%_0%,#0a4fa3_0%,#022a6e_45%,#001852_100%)] p-5 text-white shadow-[var(--shadow-float)]" aria-label={c.title}>
           <div className="flex items-start justify-between gap-3">

@@ -106,7 +106,7 @@ export default function QuoteBuilderDemo() {
   };
 
   return (
-    <div className="grid min-h-full gap-4 bg-[radial-gradient(80%_70%_at_100%_0%,#ffffff_0%,transparent_60%),radial-gradient(70%_70%_at_0%_100%,#bfe3ff_0%,transparent_70%)] p-3 sm:p-5 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+    <div className="grid min-h-full grid-cols-1 gap-4 bg-[radial-gradient(80%_70%_at_100%_0%,#ffffff_0%,transparent_60%),radial-gradient(70%_70%_at_0%_100%,#bfe3ff_0%,transparent_70%)] p-3 sm:p-5 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
       <div className="flex flex-col gap-5">
         <div>
           <p className="flex items-center gap-2 text-sm text-ink-soft">{c.business}<FakeTag>{c.fake}</FakeTag></p>

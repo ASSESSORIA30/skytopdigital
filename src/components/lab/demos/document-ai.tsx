@@ -197,7 +197,7 @@ export default function DocumentAiDemo() {
   const scanTop = phase === 'idle' ? 0 : phase === 'done' ? 100 : Math.min(96, (found.length / doc.fields.length) * 100 + 4);
 
   return (
-    <div className="grid min-h-full gap-4 bg-[radial-gradient(80%_70%_at_0%_0%,#ffffff_0%,transparent_60%),radial-gradient(70%_70%_at_100%_100%,#93d1ff_0%,transparent_70%)] p-3 sm:p-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+    <div className="grid min-h-full grid-cols-1 gap-4 bg-[radial-gradient(80%_70%_at_0%_0%,#ffffff_0%,transparent_60%),radial-gradient(70%_70%_at_100%_100%,#93d1ff_0%,transparent_70%)] p-3 sm:p-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
       <div className="flex flex-col gap-4">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>

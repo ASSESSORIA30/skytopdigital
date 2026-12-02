@@ -15,7 +15,7 @@ const d = (ms: number): CSSProperties => ({ animationDelay: `${ms}ms` });
 
 function Glass({ children, className, style }: { children: ReactNode; className?: string; style?: CSSProperties }) {
   return (
-    <div className={cx('glass glass-rim', className)} style={style}>
+    <div className={cx('glass ring-1 ring-white/80', !/\b(absolute|fixed)\b/.test(className ?? '') && 'relative', className)} style={style}>
       {children}
     </div>
   );
@@ -60,7 +60,7 @@ export function CrmPreview({ l }: PreviewProps) {
   const deals = l === 'ca' ? ['Taller Fictici', 'Hotel Imaginari', 'Clínica Prova'] : ['Taller Ficticio', 'Hotel Imaginario', 'Clínica Prueba'];
   return (
     <div className="absolute inset-0 bg-[linear-gradient(150deg,#eef7ff_0%,#bfe3ff_55%,#93d1ff_100%)] p-5">
-      <div className="mx-auto grid h-full max-w-xl grid-cols-3 gap-2 pt-1">
+      <div className="mx-auto grid h-full max-w-xl grid-cols-3 gap-2 pt-12">
         {cols.map((c, i) => (
           <div key={c} className="glass-soft relative rounded-2xl p-2">
             <p className="flex items-center justify-between px-1 text-[10px] font-semibold text-ink">{c}<span className="tabular text-ink-faint">{[3, 2, 1][i]}</span></p>
@@ -76,7 +76,7 @@ export function CrmPreview({ l }: PreviewProps) {
         ))}
       </div>
       {/* The travelling deal. */}
-      <div className="pointer-events-none absolute inset-x-5 top-[5.6rem] mx-auto max-w-xl">
+      <div className="pointer-events-none absolute inset-x-5 top-[8.35rem] mx-auto max-w-xl">
         <div className="grid grid-cols-3 gap-2 px-2">
           <div className={cx(s.hop, 'rounded-xl bg-white p-2 shadow-[0_14px_30px_-12px_rgb(0_60_140/0.5)] ring-1 ring-electric/30')}>
             <p className="truncate text-[10px] font-semibold text-ink">{deals[0]}</p>
@@ -84,7 +84,7 @@ export function CrmPreview({ l }: PreviewProps) {
           </div>
         </div>
       </div>
-      <Glass className="absolute bottom-4 right-5 rounded-2xl px-3 py-2">
+      <Glass className="absolute right-5 top-4 rounded-2xl px-3 py-2">
         <p className="text-[9px] text-ink-faint">Pipeline</p>
         <p className="tabular text-base font-semibold tracking-tight text-ink">18.450 €</p>
       </Glass>
@@ -312,8 +312,8 @@ export function QuotePreview({ l }: PreviewProps) {
         <div>
           <p className="text-[10px] text-ink-faint">{l === 'ca' ? 'Reforma de bany · m²' : 'Reforma de baño · m²'}</p>
           <div className="relative mt-3 h-1.5 rounded-full bg-ink/10">
-            <span className={cx(s.fill, 'absolute inset-y-0 left-0 rounded-full bg-action')} />
-            <span className={cx(s.slide, 'absolute top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white shadow ring-2 ring-action')} />
+            <span className={cx(s.fill, 'absolute inset-y-0 left-0 rounded-full bg-action')} style={{ width: '62%' }} />
+            <span className={cx(s.slide, 'absolute top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white shadow ring-2 ring-action')} style={{ left: '62%' }} />
           </div>
           <div className="mt-3 flex gap-1.5">
             {(l === 'ca' ? ['Bàsic', 'Mitjà', 'Premium'] : ['Básico', 'Medio', 'Premium']).map((x, i) => (

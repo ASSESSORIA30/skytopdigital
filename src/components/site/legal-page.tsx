@@ -7,7 +7,7 @@ import { PageIntro } from './page-intro';
 /** Highlights [placeholders] so pending legal data is impossible to miss before launch. */
 function withPlaceholders(text: string) {
   return text.split(/(\[[^\]]+\])/g).map((part, i) =>
-    part.startsWith('[') ? <mark key={i} className="rounded bg-warning/15 px-1 text-warning">{part}</mark> : <Fragment key={i}>{part}</Fragment>,
+    part.startsWith('[') ? <mark key={i} className="rounded bg-[#fff1dc] px-1 text-[#7a4600]">{part}</mark> : <Fragment key={i}>{part}</Fragment>,
   );
 }
 

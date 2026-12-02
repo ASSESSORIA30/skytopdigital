@@ -183,10 +183,10 @@ export default function ShopDemo() {
 
       <Segmented legend={c.filter} hideLegend name="shop-cat" value={cat} onChange={setCat} options={(['all', 'vase', 'cup', 'plate'] as Cat[]).map((x) => ({ value: x, label: c.cats[x] }))} className="mt-4 max-w-md" />
 
-      <ul className="mt-4 grid flex-1 grid-cols-2 content-start gap-3 md:grid-cols-3">
+      <ul className="mt-4 grid flex-1 grid-cols-2 content-start gap-3 md:grid-cols-3 2xl:grid-cols-3">
         {items.map((p) => (
           <li key={`${cat}-${p.id}`} className="aero-pop glass-soft flex flex-col overflow-hidden rounded-[1.4rem]">
-            <Piece p={p} className="aspect-[4/3.4]" />
+            <Piece p={p} className="aspect-[4/3] xl:aspect-[16/10]" />
             <div className="flex flex-wrap items-center justify-between gap-2 p-3">
               <div>
                 <h3 className="text-sm font-semibold text-ink">{p.name}</h3>
@@ -208,7 +208,7 @@ export default function ShopDemo() {
             role="dialog"
             aria-modal="true"
             aria-labelledby={`${id}-title`}
-            className="glass glass-rim absolute inset-y-2 right-2 z-50 flex w-[calc(100%-1rem)] max-w-md flex-col overflow-hidden rounded-[1.6rem] sm:inset-y-3 sm:right-3"
+            className="glass ring-1 ring-white/80 absolute inset-y-2 right-2 z-50 flex w-[calc(100%-1rem)] max-w-md flex-col overflow-hidden rounded-[1.6rem] sm:inset-y-3 sm:right-3"
             onKeyDown={(e) => {
               if (e.key !== 'Tab') return;
               const f = drawer.current?.querySelectorAll<HTMLElement>('button:not([disabled]), input');

@@ -30,15 +30,15 @@ export default async function LabPage({ params }: { params: Params }) {
         <div aria-hidden className="sky-backdrop absolute inset-0 -z-20" />
         <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-r from-white/80 via-white/40 to-white/5" />
         <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-linear-to-b from-transparent to-canvas" />
-        <div className="container-site grid items-end gap-10 pb-16 pt-[calc(var(--header-h)+4rem)] md:pb-24 md:pt-[calc(var(--header-h)+6rem)] lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+        <div className="container-site grid items-end gap-10 pb-16 pt-[calc(var(--header-h)+4rem)] md:pb-24 md:pt-[calc(var(--header-h)+6rem)] lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
           <div>
             <p className="glass-soft inline-flex items-center gap-2 rounded-full py-1.5 pl-1.5 pr-4 text-sm text-ink-soft">
               <span className="rounded-full bg-action px-2.5 py-0.5 text-xs font-medium text-white">Lab</span>
               {t('fictitious')}
             </p>
             <h1 id="lab-title" className="mt-7 text-ink">
-              <span className="block font-light tracking-[-0.035em] [font-size:clamp(2.75rem,1.2rem+5.6vw,7rem)] [line-height:0.95]">{t('line1')}</span>
-              <span className="block font-semibold tracking-[-0.04em] text-navy [font-size:clamp(2.75rem,1.2rem+5.6vw,7rem)] [line-height:0.95]">{t('line2')}</span>
+              <span className="block font-light tracking-[-0.035em] [font-size:clamp(2.6rem,1rem+5vw,6.25rem)] [line-height:0.95]">{t('line1')}</span>
+              <span className="block font-semibold tracking-[-0.04em] text-navy [font-size:clamp(2.6rem,1rem+5vw,6.25rem)] [line-height:0.95]">{t('line2')}</span>
             </h1>
             <p className="mt-7 max-w-[46ch] text-lg leading-relaxed text-ink-soft md:text-xl">{t('lead')}</p>
             <p className="mt-4 max-w-[52ch] text-sm text-ink-faint">{t('fictitiousNote')}</p>

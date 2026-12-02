@@ -171,7 +171,7 @@ export default function WhatsappDemo() {
   const tags = [order.occasion, b?.[0], order.delivery === undefined ? undefined : order.delivery ? c.delivery : c.pickup].filter(Boolean) as string[];
 
   return (
-    <div className="grid min-h-full items-start gap-5 bg-[radial-gradient(70%_70%_at_50%_100%,#93d1ff_0%,transparent_70%),radial-gradient(60%_50%_at_0%_0%,#ffffff_0%,transparent_60%)] p-3 sm:p-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-center">
+    <div className="grid min-h-full grid-cols-1 items-start gap-5 bg-[radial-gradient(70%_70%_at_50%_100%,#93d1ff_0%,transparent_70%),radial-gradient(60%_50%_at_0%_0%,#ffffff_0%,transparent_60%)] p-3 sm:p-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-center">
       <div className="flex justify-center lg:py-2">
         <Phone className="w-full max-w-[21rem]">
           <div className="flex h-[36rem] flex-col bg-[#efeae2]">

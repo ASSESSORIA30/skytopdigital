@@ -266,7 +266,7 @@ export default function CrmDemo() {
                               type="button"
                               disabled={si === 0}
                               onClick={() => move(d.id, STAGES[si - 1]!)}
-                              aria-label={si > 0 ? c.moveLeft(d.company, c.stages[STAGES[si - 1]!]) : undefined}
+                              aria-label={c.moveLeft(d.company, c.stages[STAGES[Math.max(si - 1, 0)]!])}
                               className="grid h-7 w-7 place-items-center rounded-full bg-sky-50 text-ink-soft transition-colors hover:bg-sky-100 hover:text-ink disabled:opacity-30"
                             >
                               <svg viewBox="0 0 20 20" className="h-3.5 w-3.5" aria-hidden><path d="M12 5l-5 5 5 5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
@@ -275,7 +275,7 @@ export default function CrmDemo() {
                               type="button"
                               disabled={si === STAGES.length - 1}
                               onClick={() => move(d.id, STAGES[si + 1]!)}
-                              aria-label={si < STAGES.length - 1 ? c.moveRight(d.company, c.stages[STAGES[si + 1]!]) : undefined}
+                              aria-label={c.moveRight(d.company, c.stages[STAGES[Math.min(si + 1, STAGES.length - 1)]!])}
                               className="grid h-7 w-7 place-items-center rounded-full bg-sky-50 text-ink-soft transition-colors hover:bg-sky-100 hover:text-ink disabled:opacity-30"
                             >
                               <svg viewBox="0 0 20 20" className="h-3.5 w-3.5" aria-hidden><path d="M8 5l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
@@ -301,7 +301,7 @@ export default function CrmDemo() {
             aria-modal="true"
             aria-labelledby="crm-drawer-title"
             tabIndex={-1}
-            className="glass glass-rim absolute inset-y-2 right-2 z-50 flex w-[calc(100%-1rem)] max-w-sm flex-col gap-4 overflow-y-auto rounded-[1.6rem] p-5 outline-none sm:inset-y-3 sm:right-3"
+            className="glass ring-1 ring-white/80 absolute inset-y-2 right-2 z-50 flex w-[calc(100%-1rem)] max-w-sm flex-col gap-4 overflow-y-auto rounded-[1.6rem] p-5 outline-none sm:inset-y-3 sm:right-3"
             onKeyDown={(e) => {
               if (e.key !== 'Tab') return;
               const f = drawer.current?.querySelectorAll<HTMLElement>('button, select, input');

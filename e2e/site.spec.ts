@@ -5,6 +5,7 @@ const PAGES = [
   '/', '/serveis', '/serveis/webs-premium', '/plans', '/configurador', '/projectes', '/projectes/crm-modulardom',
   '/insights', '/nosaltres', '/contacte', '/avis-legal', '/privadesa', '/cookies', '/condicions-subscripcio',
   '/es', '/es/servicios/agentes-ia', '/es/planes', '/es/proyectos', '/es/contacto',
+  '/lab', '/lab/crm', '/lab/ai-agent', '/lab/shop', '/lab/document-ai', '/es/lab', '/es/lab/bookings',
 ];
 
 test.describe('public pages', () => {
@@ -66,6 +67,13 @@ test('configurator: live quote, server validation, lead and PDF', async ({ page 
   const download = page.waitForEvent('download');
   await page.getByRole('button', { name: /PDF/ }).click();
   expect((await download).suggestedFilename()).toMatch(/\.pdf$/);
+});
+
+test('Lab demo CTA opens the configurator with the solution preselected', async ({ page }) => {
+  await page.goto('/lab/crm');
+  await page.getByRole('link', { name: /Vull una solució com aquesta/ }).first().click();
+  await expect(page).toHaveURL(/\/configurador\?s=crm/);
+  await expect(page.getByText(/CRM/).first()).toBeVisible();
 });
 
 test('the quote API ignores prices sent by the browser', async ({ request }) => {

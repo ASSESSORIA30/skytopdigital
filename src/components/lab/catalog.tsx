@@ -89,7 +89,7 @@ function Tile({ demo, span, index }: { demo: LabDemo; span: number; index: numbe
         <div className="min-w-0">
           <p className="text-xs font-medium text-electric-ink">{solutionGroups[demo.group][locale]}</p>
           <h3 className={cx('mt-1 font-semibold tracking-[-0.02em] text-ink', feature ? 'text-2xl lg:text-[2.1rem] lg:font-light lg:leading-[1.05]' : 'text-lg md:text-xl')}>{demo.name[locale]}</h3>
-          <p className={cx('mt-1.5 text-sm leading-snug text-ink-soft', feature ? 'lg:mt-4 lg:text-base' : 'line-clamp-2')}>{demo.pitch[locale]}</p>
+          <p className={cx('mt-1.5 text-sm leading-snug text-ink-soft', feature ? 'line-clamp-2 lg:mt-4 lg:line-clamp-none lg:text-base' : 'line-clamp-2')}>{demo.pitch[locale]}</p>
         </div>
         <Link
           href={href}

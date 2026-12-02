@@ -44,6 +44,8 @@ const ca = {
   sample: 'esborrany-carta-exemple.pdf',
   files: [['logo-final.svg', '18 kB'], ['fotos-local.zip', '24 MB'], ['textos-web.docx', '86 kB']] as [string, string][],
   today: 'avui',
+  activity: 'Activitat recent',
+  feed: [['L’equip ha pujat la versió 2 de la pàgina de reserves', 'fa 2 h'], ['Factura F-2026-0007 emesa', 'ahir'], ['Tiquet #14 en curs', 'fa 2 dies'], ['Reunió de seguiment completada', 'fa 5 dies']] as [string, string][],
 };
 const es: typeof ca = {
   portal: 'Portal de clientes',
@@ -83,6 +85,8 @@ const es: typeof ca = {
   sample: 'borrador-carta-ejemplo.pdf',
   files: [['logo-final.svg', '18 kB'], ['fotos-local.zip', '24 MB'], ['textos-web.docx', '86 kB']],
   today: 'hoy',
+  activity: 'Actividad reciente',
+  feed: [['El equipo ha subido la versión 2 de la página de reservas', 'hace 2 h'], ['Factura F-2026-0007 emitida', 'ayer'], ['Ticket #14 en curso', 'hace 2 días'], ['Reunión de seguimiento completada', 'hace 5 días']],
 };
 
 const INVOICES: [string, string, number, boolean][] = [
@@ -133,7 +137,7 @@ export default function PortalDemo() {
   );
 
   return (
-    <div className="relative grid min-h-full gap-4 bg-[radial-gradient(70%_60%_at_100%_0%,#bfe3ff_0%,transparent_60%),radial-gradient(60%_60%_at_0%_100%,#ffffff_0%,transparent_70%)] p-3 sm:p-5 lg:grid-cols-[14rem_minmax(0,1fr)]">
+    <div className="relative grid min-h-full grid-cols-1 gap-4 bg-[radial-gradient(70%_60%_at_100%_0%,#bfe3ff_0%,transparent_60%),radial-gradient(60%_60%_at_0%_100%,#ffffff_0%,transparent_70%)] p-3 sm:p-5 lg:grid-cols-[14rem_minmax(0,1fr)]">
       <nav className="glass glass-rim flex flex-col gap-3 rounded-[1.6rem] p-3 lg:p-4" aria-label={c.portal}>
         <div className="px-1">
           <p className="text-xs text-ink-faint">{c.portal}</p>
@@ -201,6 +205,18 @@ export default function PortalDemo() {
                 <p className="mt-1 font-semibold text-ink">{c.meetingWhen}</p>
               </section>
             </div>
+            <section className="glass glass-rim rounded-[1.6rem] p-5 xl:col-span-2">
+              <h3 className="text-sm font-semibold text-ink">{c.activity}</h3>
+              <ol className="mt-3 space-y-1">
+                {c.feed.map(([e, when], i) => (
+                  <li key={e} className="flex items-center gap-3 rounded-xl px-2 py-2 text-sm hover:bg-white/50">
+                    <span className={cx('h-2 w-2 shrink-0 rounded-full', i === 0 ? 'bg-action' : 'bg-sky-300')} aria-hidden />
+                    <span className="flex-1 text-ink">{e}</span>
+                    <span className="shrink-0 text-xs text-ink-faint">{when}</span>
+                  </li>
+                ))}
+              </ol>
+            </section>
           </div>
         ) : null}
 
@@ -302,7 +318,7 @@ export default function PortalDemo() {
         ) : null}
       </div>
 
-      {toast ? <p role="status" className="aero-pop glass glass-rim absolute bottom-4 left-1/2 z-20 w-max max-w-[90%] -translate-x-1/2 rounded-full px-4 py-2 text-sm text-ink">{toast}</p> : null}
+      {toast ? <p role="status" className="aero-pop glass ring-1 ring-white/80 absolute bottom-4 left-1/2 z-20 w-max max-w-[90%] -translate-x-1/2 rounded-full px-4 py-2 text-sm text-ink">{toast}</p> : null}
       <Announcer message={msg} />
     </div>
   );

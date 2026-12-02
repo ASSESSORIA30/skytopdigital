@@ -117,7 +117,7 @@ export function DemoShell({ id, name, solutionId, aside }: { id: DemoId; name: s
         </Link>
       </div>
 
-      <div className={cx('grid min-h-0 gap-3', full ? 'flex-1' : 'lg:grid-cols-[minmax(0,1fr)_22rem]')}>
+      <div className={cx('grid min-h-0 grid-cols-1 gap-3', full ? 'flex-1' : 'lg:grid-cols-[minmax(0,1fr)_22rem]')}>
         <section
           aria-label={t('frameLabel', { name })}
           className={cx('glass glass-rim min-h-0 rounded-[2rem] p-1.5 sm:p-2', full ? 'h-full' : 'lg:h-[calc(100svh-var(--header-h)-6.25rem)] lg:min-h-[38rem]')}

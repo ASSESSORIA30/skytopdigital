@@ -91,7 +91,7 @@ export default function BookingsDemo() {
   });
   const weekday = new Intl.DateTimeFormat(loc, { weekday: 'short' });
   const long = new Intl.DateTimeFormat(loc, { weekday: 'long', day: 'numeric', month: 'long' });
-  const monthLabel = new Intl.DateTimeFormat(loc, { month: 'long', year: 'numeric' }).format(today);
+  const monthLabel = new Intl.DateTimeFormat(loc, { month: 'long', year: 'numeric' }).format(today).replace(/^./, (x) => x.toUpperCase());
   const selected = day !== null ? days[day]! : null;
   const slots = selected ? slotsFor(selected, service) : null;
   const [sName, sMin, sPrice] = c.services[service];
@@ -103,7 +103,7 @@ export default function BookingsDemo() {
   };
 
   return (
-    <div className="grid min-h-full gap-4 bg-[radial-gradient(70%_60%_at_0%_0%,#ffffff_0%,transparent_60%),radial-gradient(70%_70%_at_100%_100%,#bfe3ff_0%,transparent_70%)] p-3 sm:p-5 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+    <div className="grid min-h-full grid-cols-1 gap-4 bg-[radial-gradient(70%_60%_at_0%_0%,#ffffff_0%,transparent_60%),radial-gradient(70%_70%_at_100%_100%,#bfe3ff_0%,transparent_70%)] p-3 sm:p-5 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
       <div className="flex flex-col gap-4">
         <div>
           <p className="flex items-center gap-2 text-sm text-ink-soft">{c.business}<FakeTag>{c.fake}</FakeTag></p>
@@ -128,7 +128,7 @@ export default function BookingsDemo() {
         </fieldset>
 
         <section className="glass glass-rim rounded-[1.5rem] p-4" aria-labelledby={`${id}-cal`}>
-          <h3 id={`${id}-cal`} className="text-sm font-medium capitalize text-ink">{c.day} · {monthLabel}</h3>
+          <h3 id={`${id}-cal`} className="text-sm font-medium text-ink">{c.day} · {monthLabel}</h3>
           <div className="mt-3 grid grid-cols-7 gap-1.5 text-center text-xs text-ink-faint" aria-hidden>
             {days.slice(0, 7).map((d) => <span key={d.toISOString()}>{weekday.format(d).replace('.', '')}</span>)}
           </div>

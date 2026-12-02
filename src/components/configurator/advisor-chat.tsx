@@ -112,9 +112,9 @@ export function AdvisorChat({ locale, context, onSuggestItems }: AdvisorChatProp
   const starters = [t('starters.0'), t('starters.1'), t('starters.2')];
 
   return (
-    <section aria-labelledby={`${inputId}-title`} className="flex flex-col rounded-lg border border-line bg-night-800/60">
-      <header className="border-b border-line px-5 py-4">
-        <h2 id={`${inputId}-title`} className="wdth-semi text-lg font-semibold text-ice">
+    <section aria-labelledby={`${inputId}-title`} className="glass glass-rim flex flex-col overflow-hidden rounded-[1.6rem]">
+      <header className="border-b border-white/70 bg-white/40 px-5 py-4">
+        <h2 id={`${inputId}-title`} className="flex items-center gap-2 text-lg font-semibold text-ink">
           {t('title')}
         </h2>
         <p className="mt-1 text-sm text-mist">{t('intro')}</p>
@@ -140,7 +140,7 @@ export function AdvisorChat({ locale, context, onSuggestItems }: AdvisorChatProp
                     type="button"
                     onClick={() => send(s)}
                     disabled={busy || unavailable}
-                    className="rounded-full border border-line-strong px-3 py-1.5 text-left text-sm text-ice hover:border-cyan hover:text-cyan focus-visible:outline-2 focus-visible:outline-cyan disabled:opacity-50"
+                    className="rounded-full bg-white/70 px-3 py-1.5 text-left text-sm text-ink ring-1 ring-ink/10 hover:bg-white hover:ring-action focus-visible:outline-2 focus-visible:outline-action disabled:opacity-50"
                   >
                     {s}
                   </button>
@@ -156,8 +156,8 @@ export function AdvisorChat({ locale, context, onSuggestItems }: AdvisorChatProp
             <div
               className={
                 m.role === 'user'
-                  ? 'rounded-lg bg-electric/15 px-4 py-3 text-sm text-ice'
-                  : 'rounded-lg border border-line bg-night-900/60 px-4 py-3 text-sm text-ice'
+                  ? 'rounded-2xl rounded-br-md bg-action px-4 py-3 text-sm text-white [&_a]:text-white'
+                  : 'rounded-2xl rounded-bl-md bg-white/85 px-4 py-3 text-sm text-ink shadow-sm ring-1 ring-ink/5'
               }
             >
               {m.parts.map((part, i) => {
@@ -167,7 +167,7 @@ export function AdvisorChat({ locale, context, onSuggestItems }: AdvisorChatProp
                   const out = part.output as QuoteToolOutput;
                   const key = `${m.id}-${i}`;
                   return (
-                    <div key={i} className="my-3 overflow-x-auto rounded-md border border-line">
+                    <div key={i} className="my-3 overflow-x-auto rounded-xl bg-white/80 ring-1 ring-ink/10">
                       <table className="w-full text-left text-xs">
                         <caption className="px-3 pt-2 text-left text-xs font-medium text-mist">{t('quote.caption')}</caption>
                         <thead>
@@ -213,7 +213,7 @@ export function AdvisorChat({ locale, context, onSuggestItems }: AdvisorChatProp
                               onSuggestItems(out.items);
                               setApplied(key);
                             }}
-                            className="rounded-md bg-action px-3 py-1.5 text-xs font-medium text-white hover:bg-action-hover focus-visible:outline-2 focus-visible:outline-cyan"
+                            className="rounded-full bg-action px-3 py-1.5 text-xs font-medium text-white hover:bg-action-hover focus-visible:outline-2 focus-visible:outline-action"
                           >
                             {applied === key ? t('quote.applied') : t('quote.apply')}
                           </button>
@@ -227,7 +227,7 @@ export function AdvisorChat({ locale, context, onSuggestItems }: AdvisorChatProp
                   const out = part.output as WebsiteToolOutput;
                   if (!out.ok) return <p key={i} className="my-2 text-xs text-warning">{t('tools.analyzeFailed')}</p>;
                   return (
-                    <details key={i} className="my-2 rounded-md border border-line px-3 py-2 text-xs">
+                    <details key={i} className="my-2 rounded-xl bg-white/70 px-3 py-2 text-xs ring-1 ring-ink/10">
                       <summary className="cursor-pointer text-mist">{t('tools.analyzed', { url: out.url ?? '' })}</summary>
                       <ul className="mt-2 space-y-1">
                         {out.findings?.map((f, j) => (
@@ -254,15 +254,15 @@ export function AdvisorChat({ locale, context, onSuggestItems }: AdvisorChatProp
 
         {status === 'submitted' ? <p className="text-sm text-mist">{t('thinking')}</p> : null}
         {errorCode ? (
-          <p role="alert" className="rounded-md border border-warning/40 bg-warning/5 px-3 py-2 text-sm text-warning">
+          <p role="alert" className="rounded-xl bg-white/80 px-3 py-2 text-sm text-warning ring-1 ring-warning/40">
             {unavailable ? t('errors.unavailable') : errorCode === 'rate_limited' ? t('errors.rateLimited') : errorCode === 'too_long' ? t('errors.tooLong') : t('errors.generic')}
           </p>
         ) : null}
         {limitReached ? <p className="text-sm text-mist">{t('limit')}</p> : null}
       </div>
 
-      <form onSubmit={onSubmit} className="border-t border-line px-5 py-4">
-        <label htmlFor={inputId} className="mb-1 block text-sm font-medium text-ice">
+      <form onSubmit={onSubmit} className="border-t border-white/70 bg-white/30 px-5 py-4">
+        <label htmlFor={inputId} className="mb-1 block text-sm font-medium text-ink">
           {t('inputLabel')}
         </label>
         <textarea
@@ -275,21 +275,21 @@ export function AdvisorChat({ locale, context, onSuggestItems }: AdvisorChatProp
           aria-describedby={hintId}
           disabled={limitReached || unavailable}
           placeholder={t('placeholder')}
-          className="w-full resize-y rounded-md border border-line-strong bg-night-900 px-3 py-2 text-sm text-ice placeholder:text-mist-600 focus:border-cyan focus:outline-none disabled:opacity-60"
+          className="w-full resize-y rounded-xl border-0 bg-white/85 px-3 py-2 text-sm text-ink ring-1 ring-ink/12 placeholder:text-ink-faint focus:ring-2 focus:ring-action focus:outline-none disabled:opacity-60"
         />
         <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
           <p id={hintId} className="text-xs text-mist-600">
             {t('hint')}
           </p>
           {busy ? (
-            <button type="button" onClick={() => void stop()} className="min-h-10 rounded-md border border-line-strong px-4 text-sm text-ice hover:border-cyan">
+            <button type="button" onClick={() => void stop()} className="min-h-10 rounded-full bg-white/70 px-4 text-sm text-ink ring-1 ring-ink/10 hover:bg-white">
               {t('stop')}
             </button>
           ) : (
             <button
               type="submit"
               disabled={!input.trim() || limitReached || unavailable}
-              className="min-h-10 rounded-md bg-action px-4 text-sm font-medium text-white hover:bg-action-hover disabled:cursor-not-allowed disabled:opacity-50"
+              className="min-h-10 rounded-full bg-action px-4 text-sm font-medium text-white hover:bg-action-hover disabled:cursor-not-allowed disabled:opacity-50"
             >
               {t('send')}
             </button>

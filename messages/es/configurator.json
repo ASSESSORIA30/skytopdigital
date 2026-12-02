@@ -165,7 +165,9 @@
     "indicative": "Incluye precios “desde”: el importe final se confirma en la propuesta.",
     "verified": "Precio validado en el servidor",
     "verifying": "Validando el precio…",
-    "custom": "Algún servicio necesita una propuesta personalizada."
+    "custom": "Algún servicio necesita una propuesta personalizada.",
+    "signal": "Señal en directo",
+    "detail": "Detalle de la cuota"
   },
   "done": {
     "title": "Solicitud recibida",
@@ -175,11 +177,27 @@
     "pdfLoading": "Preparando el PDF…",
     "pdfError": "No hemos podido generar el PDF ahora mismo.",
     "view": "Ver la propuesta en línea",
-    "again": "Configura otro proyecto"
+    "again": "Configura otro proyecto",
+    "selection": "Tu selección",
+    "monthly": "Cuota mensual"
   },
   "advisor": {
     "open": "Pregunta al asesor IA",
     "close": "Cierra el asesor",
     "title": "Asesor comercial IA"
-  }
+  },
+  "title1": "Configura",
+  "title2": "tu proyecto",
+  "solutionNote": {
+    "label": "Has elegido: {name}",
+    "text": "Hemos añadido a la selección los servicios de esta solución. Puedes ajustarlo todo en el paso «Servicios».",
+    "dismiss": "Ocultar el aviso",
+    "review": "Revisa la selección"
+  },
+  "solutions": {
+    "title": "Soluciones",
+    "hint": "Elige lo que quieres resolver y añadimos los servicios necesarios. Si quitas una, quitamos sus servicios (excepto el plan web).",
+    "adds": "Añade {products}"
+  },
+  "requires": "Necesita {plans}"
 }

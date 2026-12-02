@@ -8,6 +8,11 @@ import type { Catalog, Product } from '@/lib/catalog/types';
 import { computeQuote, formatEuros, type Quote, type QuoteInput } from '@/lib/pricing/engine';
 import { recommend } from '@/lib/configurator/recommend';
 import { budgetCeilingCents, budgets, goals, processes, sectors, teamSizes, timelines, type Answers } from '@/lib/configurator/model';
+import { addSolution, removeSolution, WEB_PLAN_IDS } from '@/lib/configurator/solutions';
+import { solutionById, solutionGroups, solutions, type SolutionGroup } from '@/content/solutions';
+import { cx } from '@/components/aero/mockups';
+import { CheckIcon } from '@/components/commerce/sky-stage';
+import { SignalMeter, segmentColor, useRollingNumber } from '@/components/commerce/signal';
 import { AdvisorChat } from './advisor-chat';
 
 type Items = QuoteInput['items'];
@@ -15,15 +20,18 @@ type Analysis = { title?: string | null; findings: { key: string; severity: stri
 
 const STORAGE_KEY = 'std-configurator-v1';
 const STEPS = ['business', 'processes', 'services', 'budget', 'send'] as const;
-const WEB_IDS = ['web-essential', 'web-premium', 'web-signature', 'business-360'];
+const WEB_IDS: string[] = [...WEB_PLAN_IDS];
+const GROUPS = Object.keys(solutionGroups) as SolutionGroup[];
 
 interface State {
   step: number;
   answers: Answers;
   items: Items;
   touchedItems: boolean;
+  /** Solutions chosen in step 3 or from /configurador?s=<id>. Only steer `items`; never priced themselves. */
+  solutions?: string[];
 }
-const initial: State = { step: 0, answers: { goals: [], processes: [] }, items: [], touchedItems: false };
+const initial: State = { step: 0, answers: { goals: [], processes: [] }, items: [], touchedItems: false, solutions: [] };
 
 /* ------------------------------------------------------------------ small UI atoms */
 
@@ -31,7 +39,7 @@ function Chip({ checked, onChange, children, type = 'checkbox', name }: { checke
   return (
     <label className="cursor-pointer">
       <input type={type} name={name} checked={checked} onChange={onChange} className="peer sr-only" />
-      <span className="inline-flex min-h-11 items-center rounded-full border border-line-strong px-4 text-[0.95rem] text-mist transition-colors peer-checked:border-cyan peer-checked:bg-cyan/10 peer-checked:text-ice peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-cyan hover:text-ice">
+      <span className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white/60 px-4 text-[0.95rem] text-ink-soft ring-1 ring-ink/10 transition-[background-color,color,box-shadow,transform] duration-300 ease-[var(--ease-altitude)] hover:bg-white hover:text-ink peer-checked:-translate-y-px peer-checked:bg-action peer-checked:text-white peer-checked:shadow-[0_10px_24px_-12px_rgb(0_112_224/0.9)] peer-checked:ring-action peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-action">
         {children}
       </span>
     </label>
@@ -41,18 +49,28 @@ function Chip({ checked, onChange, children, type = 'checkbox', name }: { checke
 function Group({ legend, hint, children }: { legend: string; hint?: string; children: ReactNode }) {
   return (
     <fieldset className="mt-10 first:mt-0">
-      <legend className="text-lg font-semibold text-ice">{legend}</legend>
-      {hint ? <p className="mt-1 text-sm text-mist-600">{hint}</p> : null}
+      <legend className="text-lg font-semibold text-ink">{legend}</legend>
+      {hint ? <p className="mt-1 text-sm text-ink-faint">{hint}</p> : null}
       <div className="mt-4 flex flex-wrap gap-2">{children}</div>
     </fieldset>
   );
 }
 
-const inputCls = 'w-full rounded-lg border border-line-strong bg-night-950 px-4 py-3 text-ice placeholder:text-mist-600 focus:border-cyan focus:outline-none aria-[invalid=true]:border-danger';
+const inputCls = 'w-full rounded-xl border-0 bg-white/85 px-4 py-3 text-ink ring-1 ring-ink/15 placeholder:text-ink-faint focus:ring-2 focus:ring-action focus:outline-none aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-danger';
+const secondaryBtn = 'inline-flex min-h-11 items-center justify-center rounded-full bg-white/70 px-5 text-sm font-medium text-ink ring-1 ring-ink/10 transition-colors hover:bg-white hover:ring-action disabled:opacity-50';
+
+/** Custom check indicator for sr-only checkboxes (the input stays the accessible control). */
+function Tick({ on }: { on: boolean }) {
+  return (
+    <span aria-hidden className={cx('grid h-6 w-6 shrink-0 place-items-center rounded-full ring-1 transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-action', on ? 'bg-action text-white ring-action' : 'bg-white/90 text-transparent ring-ink/20')}>
+      <CheckIcon className="h-3.5 w-3.5" />
+    </span>
+  );
+}
 
 /* ------------------------------------------------------------------ main */
 
-export function Configurator({ catalog, bookingUrl, preselect }: { catalog: Catalog; bookingUrl?: string; preselect?: string }) {
+export function Configurator({ catalog, bookingUrl, preselect, solution }: { catalog: Catalog; bookingUrl?: string; preselect?: string | string[]; solution?: string }) {
   const t = useTranslations('configurator');
   const tp = useTranslations('common.price');
   const locale = useLocale() as Locale;
@@ -60,29 +78,40 @@ export function Configurator({ catalog, bookingUrl, preselect }: { catalog: Cata
   const [state, setState] = useState<State>(initial);
   const [hydrated, setHydrated] = useState(false);
   const [advisorOpen, setAdvisorOpen] = useState(false);
+  const [note, setNote] = useState<string | null>(null);
   const byId = useMemo(() => new Map(catalog.products.map((p) => [p.id, p])), [catalog]);
+  const preselectKey = Array.isArray(preselect) ? preselect.join(',') : (preselect ?? '');
 
-  // Restore autosaved answers (and an optional ?p= product preselection from the plans page).
+  // Restore autosaved answers, then merge optional preselections: ?p=<productId> (plans page, repeatable)
+  // and ?s=<solutionId> (solutions index). Merging is idempotent, so reloading does not duplicate items.
   useEffect(() => {
     let next = initial;
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) next = { ...initial, ...(JSON.parse(raw) as State) };
     } catch {}
-    if (preselect && byId.has(preselect) && !next.items.some((i) => i.productId === preselect)) {
-      const items = WEB_IDS.includes(preselect) ? [...next.items.filter((i) => !WEB_IDS.includes(i.productId)), { productId: preselect }] : [...next.items, { productId: preselect }];
+    for (const id of preselectKey ? preselectKey.split(',') : []) {
+      const p = byId.get(id);
+      if (!p?.active || next.items.some((i) => i.productId === id)) continue;
+      const items = WEB_IDS.includes(id) ? [...next.items.filter((i) => !WEB_IDS.includes(i.productId)), { productId: id }] : [...next.items, { productId: id }];
       next = { ...next, items, touchedItems: true };
+    }
+    const sol = solution ? solutionById(solution) : undefined;
+    if (sol && sol.preselect.every((x) => byId.get(x.productId)?.active)) {
+      next = { ...next, items: addSolution(next.items, sol), touchedItems: true, solutions: [...new Set([...(next.solutions ?? []), sol.id])] };
     }
     // Syncing from an external store (localStorage) after hydration is the intended use of an effect.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setState(next);
+    setNote(sol ? sol.id : null);
     setHydrated(true);
-  }, [preselect, byId]);
+  }, [preselectKey, solution, byId]);
   useEffect(() => {
     if (hydrated) localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   }, [state, hydrated]);
 
   const { answers, items, step } = state;
+  const chosen = state.solutions ?? [];
   const rec = useMemo(() => recommend(answers), [answers]);
   const setAnswers = (patch: Partial<Answers>) => setState((s) => ({ ...s, answers: { ...s.answers, ...patch } }));
   const setItems = (fn: (items: Items) => Items) => setState((s) => ({ ...s, items: fn(s.items), touchedItems: true }));
@@ -105,33 +134,76 @@ export function Configurator({ catalog, bookingUrl, preselect }: { catalog: Cata
   const toggleItem = (id: string) => setItems((xs) => (has(id) ? xs.filter((i) => i.productId !== id) : [...xs, { productId: id }]));
   const setUnit = (id: string, key: string, value: number) => setItems((xs) => xs.map((i) => (i.productId === id ? { ...i, units: { ...i.units, [key]: value } } : i)));
   const reasonFor = (id: string) => rec.reasons.find((r) => r.productId === id)?.reason;
+  const toggleSolution = (id: string) => {
+    const sol = solutionById(id);
+    if (!sol) return;
+    setState((s) => {
+      const current = s.solutions ?? [];
+      if (current.includes(id)) {
+        const rest = current.filter((x) => x !== id);
+        return { ...s, solutions: rest, touchedItems: true, items: removeSolution(s.items, sol, rest.map((x) => solutionById(x)).filter((x) => x !== undefined)) };
+      }
+      return { ...s, solutions: [...current, id], touchedItems: true, items: addSolution(s.items, sol) };
+    });
+  };
+  const list = new Intl.ListFormat(locale === 'ca' ? 'ca' : 'es', { type: 'disjunction' });
+  const missingFor = (id: string) => {
+    const issue = quote.issues.find((i) => i.type === 'missing_requirement' && i.productId === id);
+    return issue && issue.type === 'missing_requirement' ? t('requires', { plans: list.format(issue.requires.split('|').map((x) => byId.get(x)?.name[locale] ?? x)) }) : undefined;
+  };
 
   const stepTitle = t(`steps.${STEPS[step]}`);
+  const noteSolution = note ? solutionById(note) : undefined;
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-14">
-      <div>
-        {/* Progress */}
+    <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_25rem] lg:gap-10">
+      <div className="glass glass-rim min-w-0 rounded-[2rem] p-5 sm:p-8 md:p-10">
+        {noteSolution ? (
+          <div role="status" className="glass-tint mb-8 flex flex-wrap items-start gap-x-4 gap-y-2 rounded-2xl p-4 pr-3 ring-1 ring-white/70">
+            <span aria-hidden className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-action text-white"><CheckIcon className="h-4 w-4" /></span>
+            <div className="min-w-0 flex-1">
+              <p className="font-semibold text-ink">{t('solutionNote.label', { name: noteSolution.name[locale] })}</p>
+              <p className="mt-0.5 text-sm text-ink-soft">{t('solutionNote.text')}</p>
+              {step !== 2 ? (
+                <button type="button" onClick={() => go(2)} className="mt-2 text-sm font-medium text-electric-ink underline underline-offset-4 hover:text-navy">{t('solutionNote.review')}</button>
+              ) : null}
+            </div>
+            <button type="button" onClick={() => setNote(null)} className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-ink-soft hover:bg-white/70 hover:text-ink" aria-label={t('solutionNote.dismiss')}>
+              <svg viewBox="0 0 20 20" aria-hidden className="h-4 w-4"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
+            </button>
+          </div>
+        ) : null}
+
+        {/* Step rail */}
         <nav aria-label={t('stepOf', { current: step + 1, total: STEPS.length })} className="mb-10">
-          <ol className="grid grid-cols-5 gap-2">
+          <ol className="relative grid grid-cols-5 gap-1 rounded-full bg-white/45 p-1.5 ring-1 ring-white/80">
+            <span aria-hidden className="absolute inset-y-1.5 left-1.5 rounded-full bg-linear-to-r from-sky-100 to-sky-200/80 transition-[width] duration-700 ease-[var(--ease-altitude)]" style={{ width: `calc(${((step + 1) / STEPS.length) * 100}% - 0.75rem)` }} />
             {STEPS.map((s, i) => (
-              <li key={s}>
+              <li key={s} className="relative">
                 <button
                   type="button"
                   onClick={() => i < step && go(i)}
                   disabled={i > step}
                   aria-current={i === step ? 'step' : undefined}
-                  className="group w-full text-left disabled:cursor-default"
+                  className={cx(
+                    'flex min-h-11 w-full items-center justify-center gap-2 rounded-full px-1 text-sm transition-[background-color,box-shadow,transform] duration-500 ease-[var(--ease-altitude)] disabled:cursor-default',
+                    i === step ? 'bg-white text-ink shadow-[var(--shadow-float)]' : i < step ? 'text-electric-ink hover:bg-white/70' : 'text-ink-faint',
+                  )}
                 >
-                  <span className={`block h-1 rounded-full transition-colors duration-500 ${i <= step ? 'bg-cyan' : 'bg-line-strong'}`} />
-                  <span className={`mt-2 block text-xs max-sm:sr-only ${i === step ? 'text-ice' : 'text-mist-600'}`}>{t(`steps.${s}`)}</span>
+                  <span aria-hidden className={cx('tabular grid h-6 w-6 shrink-0 place-items-center rounded-full text-xs font-semibold', i === step ? 'bg-action text-white' : i < step ? 'bg-white text-electric-ink' : 'bg-white/60')}>
+                    {i < step ? <CheckIcon className="h-3 w-3" /> : i + 1}
+                  </span>
+                  <span className="truncate max-md:sr-only">{t(`steps.${s}`)}</span>
                 </button>
               </li>
             ))}
           </ol>
         </nav>
 
-        <h2 ref={headingRef} tabIndex={-1} className="wdth-semi text-3xl font-semibold tracking-tight focus:outline-none md:text-4xl">
+        <p className="text-sm font-medium text-electric-ink" aria-hidden>
+          {String(step + 1).padStart(2, '0')} / {String(STEPS.length).padStart(2, '0')} · {stepTitle}
+        </p>
+        <h2 ref={headingRef} tabIndex={-1} className="mt-2 text-3xl font-semibold tracking-[-0.03em] text-ink focus:outline-none md:text-4xl">
           <span className="sr-only">{t('stepOf', { current: step + 1, total: STEPS.length })}: </span>
           {step === 0 ? t('business.title') : step === 1 ? t('processes.title') : step === 2 ? t('services.title') : step === 3 ? t('budget.title') : t('send.title')}
         </h2>
@@ -141,24 +213,29 @@ export function Configurator({ catalog, bookingUrl, preselect }: { catalog: Cata
 
           {step === 1 ? (
             <div>
-              <p className="max-w-[60ch] text-mist">{t('processes.lead')}</p>
+              <p className="max-w-[60ch] text-ink-soft">{t('processes.lead')}</p>
               <div className="mt-6 flex flex-wrap gap-2">
                 {processes.map((p) => (
                   <Chip key={p} checked={answers.processes.includes(p)} onChange={() => toggleIn('processes', p)}>{t(`process.${p}`)}</Chip>
                 ))}
               </div>
               <label className="mt-8 block">
-                <span className="text-sm text-mist">{t('processes.other')}</span>
+                <span className="text-sm text-ink-soft">{t('processes.other')}</span>
                 <textarea rows={3} maxLength={1000} value={answers.otherProcesses ?? ''} onChange={(e) => setAnswers({ otherProcesses: e.target.value })} className={`${inputCls} mt-2`} />
               </label>
-              <section aria-live="polite" className="mt-10 rounded-xl border border-line bg-night-800/50 p-6">
-                <h3 className="text-sm font-semibold text-cyan">{t('processes.opportunities')}</h3>
+              <section aria-live="polite" className="glass-tint mt-10 rounded-[1.4rem] p-6">
+                <h3 className="text-sm font-semibold text-electric-ink">{t('processes.opportunities')}</h3>
                 {rec.opportunities.length ? (
                   <ul className="mt-3 space-y-2">
-                    {rec.opportunities.map((o) => <li key={o} className="border-l-2 border-cyan pl-3 text-mist">{t(`opportunity.${o}`)}</li>)}
+                    {rec.opportunities.map((o) => (
+                      <li key={o} className="flex gap-3 text-ink">
+                        <span aria-hidden className="mt-[0.55em] h-1.5 w-1.5 shrink-0 rounded-full bg-electric" />
+                        {t(`opportunity.${o}`)}
+                      </li>
+                    ))}
                   </ul>
                 ) : (
-                  <p className="mt-3 text-mist-600">{t('processes.none')}</p>
+                  <p className="mt-3 text-ink-soft">{t('processes.none')}</p>
                 )}
               </section>
             </div>
@@ -166,44 +243,90 @@ export function Configurator({ catalog, bookingUrl, preselect }: { catalog: Cata
 
           {step === 2 ? (
             <div>
-              <p className="max-w-[60ch] text-mist">{t('services.lead')}</p>
-              <Group legend={t('services.webPlan')}>
-                {[...WEB_IDS, ''].map((id) => {
-                  const p = id ? byId.get(id) : null;
-                  if (id && !p?.active) return null;
-                  return (
-                    <Chip key={id || 'none'} type="radio" name="web-plan" checked={webSelected === id} onChange={() => setWeb(id)}>
-                      {p ? <>{p.name[locale]}<span className="tabular ml-2 text-mist">{p.priceIsFrom ? `${tp('from')} ` : ''}{formatEuros(p.monthlyPriceCents, locale)}</span>{reasonFor(id) ? <span className="ml-2 text-xs text-cyan">· {t('services.recommended')}</span> : null}</> : t('services.noWeb')}
-                    </Chip>
-                  );
-                })}
-              </Group>
-              {webSelected && reasonFor(webSelected) ? <p className="mt-3 text-sm text-mist">{t(`reason.${reasonFor(webSelected)!}`)}</p> : null}
+              <p className="max-w-[60ch] text-ink-soft">{t('services.lead')}</p>
+              <fieldset className="mt-8">
+                <legend className="text-lg font-semibold text-ink">{t('services.webPlan')}</legend>
+                <div className="mt-4 grid grid-cols-2 gap-2 xl:grid-cols-5">
+                  {[...WEB_IDS, ''].map((id) => {
+                    const p = id ? byId.get(id) : null;
+                    if (id && !p?.active) return null;
+                    const checked = webSelected === id;
+                    return (
+                      <label key={id || 'none'} className="cursor-pointer">
+                        <input type="radio" name="web-plan" checked={checked} onChange={() => setWeb(id)} className="peer sr-only" />
+                        <span className="flex h-full min-h-16 flex-col justify-center rounded-2xl bg-white/55 px-4 py-3 ring-1 ring-ink/10 transition-[transform,background-color,box-shadow] duration-500 ease-[var(--ease-altitude)] hover:bg-white peer-checked:-translate-y-1 peer-checked:bg-white peer-checked:shadow-[var(--shadow-float)] peer-checked:ring-2 peer-checked:ring-action peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-action">
+                          {p ? (
+                            <>
+                              <span className="text-sm font-semibold text-ink">{p.name[locale]}</span>
+                              <span className="tabular text-sm text-ink-soft">{p.priceIsFrom ? `${tp('from')} ` : ''}{formatEuros(p.monthlyPriceCents, locale)}{tp('perMonth')}</span>
+                              {reasonFor(id) ? <span className="mt-1 text-xs font-medium text-electric-ink">{t('services.recommended')}</span> : null}
+                            </>
+                          ) : (
+                            <span className="text-sm text-ink-soft">{t('services.noWeb')}</span>
+                          )}
+                        </span>
+                      </label>
+                    );
+                  })}
+                </div>
+              </fieldset>
+              {webSelected && reasonFor(webSelected) ? <p className="mt-3 text-sm text-ink-soft">{t(`reason.${reasonFor(webSelected)!}`)}</p> : null}
 
-              <fieldset className="mt-10">
-                <legend className="text-lg font-semibold">{t('services.more')}</legend>
-                <ul className="mt-4 divide-y divide-line border-y border-line">
+              <fieldset className="mt-12">
+                <legend className="text-lg font-semibold text-ink">{t('solutions.title')}</legend>
+                <p className="mt-1 max-w-[62ch] text-sm text-ink-faint">{t('solutions.hint')}</p>
+                <div className="mt-5 space-y-6">
+                  {GROUPS.map((g) => (
+                    <div key={g}>
+                      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-electric-ink" aria-hidden>{solutionGroups[g][locale]}</p>
+                      <ul className="mt-2 grid gap-2 sm:grid-cols-2" aria-label={solutionGroups[g][locale]}>
+                        {solutions.filter((s) => s.group === g).map((s) => {
+                          const on = chosen.includes(s.id);
+                          const adds = s.preselect.map((x) => byId.get(x.productId)?.name[locale]).filter(Boolean) as string[];
+                          return (
+                            <li key={s.id}>
+                              <label className={cx('flex h-full cursor-pointer items-start gap-3 rounded-2xl p-4 transition-[background-color,box-shadow,transform] duration-300', on ? 'bg-white shadow-[var(--shadow-float)] ring-2 ring-action' : 'bg-white/50 ring-1 ring-ink/10 hover:bg-white/80')}>
+                                <input type="checkbox" checked={on} onChange={() => toggleSolution(s.id)} className="peer sr-only" />
+                                <Tick on={on} />
+                                <span className="min-w-0">
+                                  <span className="block font-semibold leading-snug text-ink">{s.name[locale]}</span>
+                                  <span className="mt-0.5 block text-sm text-ink-soft">{s.pitch[locale]}</span>
+                                  <span className="mt-1.5 block text-xs text-ink-faint">{t('solutions.adds', { products: new Intl.ListFormat(locale === 'ca' ? 'ca' : 'es').format(adds) })}</span>
+                                </span>
+                              </label>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </fieldset>
+
+              <fieldset className="mt-12">
+                <legend className="text-lg font-semibold text-ink">{t('services.more')}</legend>
+                <ul className="mt-4 space-y-2">
                   {catalog.products.filter((p) => ['crm', 'software', 'automation', 'ai'].includes(p.category) && p.active).map((p) => (
-                    <ServiceRow key={p.id} product={p} locale={locale} selected={has(p.id)} onToggle={() => toggleItem(p.id)} reason={reasonFor(p.id) ? t(`reason.${reasonFor(p.id)!}`) : undefined} units={items.find((i) => i.productId === p.id)?.units} onUnit={(k, v) => setUnit(p.id, k, v)} />
+                    <ServiceRow key={p.id} product={p} locale={locale} selected={has(p.id)} onToggle={() => toggleItem(p.id)} reason={reasonFor(p.id) ? t(`reason.${reasonFor(p.id)!}`) : undefined} units={items.find((i) => i.productId === p.id)?.units} onUnit={(k, v) => setUnit(p.id, k, v)} warning={missingFor(p.id)} />
                   ))}
                 </ul>
               </fieldset>
 
-              <fieldset className="mt-10">
-                <legend className="text-lg font-semibold">{t('services.addons')}</legend>
-                <ul className="mt-4 divide-y divide-line border-y border-line">
+              <fieldset className="mt-12">
+                <legend className="text-lg font-semibold text-ink">{t('services.addons')}</legend>
+                <ul className="mt-4 space-y-2">
                   {catalog.products.filter((p) => p.category === 'addon' && p.active).map((p) => (
-                    <ServiceRow key={p.id} product={p} locale={locale} selected={has(p.id)} onToggle={() => toggleItem(p.id)} units={items.find((i) => i.productId === p.id)?.units} onUnit={(k, v) => setUnit(p.id, k, v)} />
+                    <ServiceRow key={p.id} product={p} locale={locale} selected={has(p.id)} onToggle={() => toggleItem(p.id)} units={items.find((i) => i.productId === p.id)?.units} onUnit={(k, v) => setUnit(p.id, k, v)} warning={missingFor(p.id)} />
                   ))}
                 </ul>
               </fieldset>
 
               {quote.suggestions[0] ? (
-                <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-cyan/40 bg-cyan/5 p-5">
-                  <p>{t('services.bundle', { amount: formatEuros(quote.suggestions[0].savingCents, locale) })}</p>
+                <div className="glass-tint mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl p-5 ring-1 ring-white/70">
+                  <p className="text-ink">{t('services.bundle', { amount: formatEuros(quote.suggestions[0].savingCents, locale) })}</p>
                   <button
                     type="button"
-                    className="rounded-full border border-cyan px-4 py-2 text-sm text-cyan hover:bg-cyan/10"
+                    className="inline-flex min-h-11 items-center rounded-full bg-action px-5 text-sm font-medium text-white hover:bg-action-hover"
                     onClick={() => {
                       const replaces = new Set(quote.suggestions[0]!.replaces);
                       setItems((xs) => [...xs.filter((i) => !replaces.has(i.productId) && !WEB_IDS.includes(i.productId)), { productId: 'business-360' }]);
@@ -218,23 +341,24 @@ export function Configurator({ catalog, bookingUrl, preselect }: { catalog: Cata
 
           {step === 3 ? <StepBudget answers={answers} setAnswers={setAnswers} quote={quote} /> : null}
 
-          {step === 4 ? <StepSend answers={answers} items={items} bookingUrl={bookingUrl} onReset={() => { localStorage.removeItem(STORAGE_KEY); setState(initial); }} /> : null}
+          {step === 4 ? <StepSend answers={answers} items={items} quote={quote} bookingUrl={bookingUrl} onReset={() => { localStorage.removeItem(STORAGE_KEY); setState(initial); }} /> : null}
         </div>
 
         {step < 4 ? (
-          <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
-            <button type="button" onClick={() => go(step - 1)} disabled={step === 0} className="min-h-11 rounded-full px-5 text-mist hover:text-ice disabled:invisible">
+          <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-ink/10 pt-6">
+            <button type="button" onClick={() => go(step - 1)} disabled={step === 0} className="min-h-11 rounded-full px-5 text-ink-soft hover:bg-white/70 hover:text-ink disabled:invisible">
               {t('back')}
             </button>
-            <button type="button" onClick={() => go(step + 1)} className="min-h-12 rounded-full bg-action px-7 font-medium text-white hover:bg-action-hover">
+            <button type="button" onClick={() => go(step + 1)} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-action px-7 font-medium text-white shadow-[0_14px_30px_-12px_rgb(0_112_224/0.8)] hover:bg-action-hover">
               {t('next')}
               <span className="sr-only">: {t(`steps.${STEPS[step + 1]}`)}</span>
+              <svg viewBox="0 0 20 20" aria-hidden className="h-4 w-4"><path d="M4 10h11m-4-4.5L15.5 10 11 14.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
             </button>
           </div>
         ) : null}
-        <p className="mt-6 text-xs text-mist-600">
+        <p className="mt-6 text-xs text-ink-faint">
           {t('autosave')}{' '}
-          <button type="button" className="underline underline-offset-2 hover:text-ice" onClick={() => { localStorage.removeItem(STORAGE_KEY); setState(initial); go(0); }}>
+          <button type="button" className="underline underline-offset-2 hover:text-ink" onClick={() => { localStorage.removeItem(STORAGE_KEY); setState(initial); setNote(null); go(0); }}>
             {t('reset')}
           </button>
         </p>
@@ -243,7 +367,8 @@ export function Configurator({ catalog, bookingUrl, preselect }: { catalog: Cata
       {/* SENYAL: the live signal panel */}
       <aside aria-label={t('summary.title')} className="lg:sticky lg:top-[calc(var(--header-h)+1.5rem)] lg:self-start">
         <QuotePanel quote={quote} verifying={server.loading} verified={Boolean(server.quote)} hasItems={items.length > 0} stepLabel={stepTitle} />
-        <button type="button" onClick={() => setAdvisorOpen((v) => !v)} aria-expanded={advisorOpen} aria-controls="advisor-panel" className="mt-4 w-full rounded-full border border-line-strong px-5 py-3 text-sm hover:border-cyan hover:text-cyan">
+        <button type="button" onClick={() => setAdvisorOpen((v) => !v)} aria-expanded={advisorOpen} aria-controls="advisor-panel" className="glass-soft mt-4 flex min-h-12 w-full items-center justify-center gap-2 rounded-full px-5 text-sm font-medium text-ink hover:bg-white">
+          <span aria-hidden className="h-2 w-2 rounded-full bg-electric shadow-[0_0_0_4px_rgb(0_133_244/0.15)]" />
           {advisorOpen ? t('advisor.close') : t('advisor.open')}
         </button>
         <div id="advisor-panel" hidden={!advisorOpen} className="mt-4">
@@ -333,32 +458,32 @@ function StepBusiness({ answers, setAnswers, toggleGoal, locale }: { answers: An
       </Group>
       {answers.hasWebsite ? (
         <div className="mt-6 max-w-xl">
-          <label htmlFor={urlId} className="text-sm text-mist">{t('business.website')}</label>
+          <label htmlFor={urlId} className="text-sm text-ink-soft">{t('business.website')}</label>
           <div className="mt-2 flex gap-2">
             <input id={urlId} type="url" inputMode="url" placeholder="https://" value={answers.website ?? ''} onChange={(e) => setAnswers({ website: e.target.value })} className={inputCls} autoComplete="url" />
-            <button type="button" onClick={analyze} disabled={!answers.website || !consent || status === 'loading'} className="shrink-0 rounded-lg border border-line-strong px-4 text-sm hover:border-cyan hover:text-cyan disabled:opacity-50">
+            <button type="button" onClick={analyze} disabled={!answers.website || !consent || status === 'loading'} className={`${secondaryBtn} shrink-0 rounded-xl`}>
               {status === 'loading' ? t('business.analyzing') : t('business.analyze')}
             </button>
           </div>
-          <label className="mt-3 flex items-start gap-2 text-sm text-mist">
-            <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1 h-4 w-4 accent-cyan" />
+          <label className="mt-3 flex items-start gap-2 text-sm text-ink-soft">
+            <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1 h-4 w-4 accent-action" />
             {t('business.analysisConsent')}
           </label>
           <div aria-live="polite">
             {status === 'error' ? <p className="mt-3 text-sm text-danger">{t('business.analysisError')}</p> : null}
             {analysis ? (
-              <section className="mt-5 rounded-xl border border-line bg-night-800/50 p-5">
-                <h3 className="text-sm font-semibold text-cyan">{t('business.analysisTitle')}</h3>
-                {analysis.aiSummary ? <p className="mt-2 text-mist">{analysis.aiSummary}</p> : null}
+              <section className="glass-tint mt-5 rounded-[1.4rem] p-5">
+                <h3 className="text-sm font-semibold text-electric-ink">{t('business.analysisTitle')}</h3>
+                {analysis.aiSummary ? <p className="mt-2 text-ink-soft">{analysis.aiSummary}</p> : null}
                 <ul className="mt-3 space-y-1.5 text-sm">
                   {analysis.findings.slice(0, 8).map((f) => (
                     <li key={f.key} className="flex gap-2">
                       <span aria-hidden className={f.severity === 'good' ? 'text-success' : f.severity === 'issue' ? 'text-danger' : 'text-warning'}>●</span>
-                      <span className="text-mist">{f.message[locale]}</span>
+                      <span className="text-ink-soft">{f.message[locale]}</span>
                     </li>
                   ))}
                 </ul>
-                <p className="mt-3 text-xs text-mist-600">{t('business.analysisNote')}</p>
+                <p className="mt-3 text-xs text-ink-faint">{t('business.analysisNote')}</p>
               </section>
             ) : null}
           </div>
@@ -368,42 +493,44 @@ function StepBusiness({ answers, setAnswers, toggleGoal, locale }: { answers: An
   );
 }
 
-function ServiceRow({ product, locale, selected, onToggle, reason, units, onUnit }: { product: Product; locale: Locale; selected: boolean; onToggle: () => void; reason?: string; units?: Record<string, number>; onUnit: (key: string, v: number) => void }) {
+function ServiceRow({ product, locale, selected, onToggle, reason, units, onUnit, warning }: { product: Product; locale: Locale; selected: boolean; onToggle: () => void; reason?: string; units?: Record<string, number>; onUnit: (key: string, v: number) => void; warning?: string }) {
   const t = useTranslations('configurator');
   const tp = useTranslations('common.price');
   const id = useId();
   return (
-    <li className="py-5">
-      <div className="flex flex-wrap items-start justify-between gap-4">
+    <li className={cx('rounded-2xl p-4 transition-[background-color,box-shadow] duration-300 sm:p-5', selected ? 'bg-white shadow-[var(--shadow-float)] ring-2 ring-action' : 'bg-white/50 ring-1 ring-ink/10 hover:bg-white/80')}>
+      <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
         <label htmlFor={id} className="flex flex-1 cursor-pointer items-start gap-3">
-          <input id={id} type="checkbox" checked={selected} onChange={onToggle} className="mt-1.5 h-5 w-5 shrink-0 accent-cyan" />
-          <span>
-            <span className="block text-lg font-semibold">
+          <input id={id} type="checkbox" checked={selected} onChange={onToggle} aria-describedby={warning ? `${id}-warn` : undefined} className="peer sr-only" />
+          <Tick on={selected} />
+          <span className="min-w-0">
+            <span className="block text-lg font-semibold leading-snug text-ink">
               {product.name[locale]}
-              {reason ? <span className="ml-2 align-middle text-xs font-normal text-cyan">{t('services.recommended')}</span> : null}
+              {reason ? <span className="ml-2 inline-block rounded-full bg-sky-100 px-2 py-0.5 align-middle text-xs font-medium text-electric-ink">{t('services.recommended')}</span> : null}
             </span>
-            <span className="block text-mist">{reason ?? product.summary[locale]}</span>
+            <span className="block text-ink-soft">{reason ?? product.summary[locale]}</span>
           </span>
         </label>
-        <span className="tabular whitespace-nowrap text-mist">
+        <span className="tabular whitespace-nowrap pl-9 text-ink-soft sm:pl-0">
           {product.priceIsFrom ? `${tp('from')} ` : ''}
-          <span className="font-semibold text-ice">{formatEuros(product.monthlyPriceCents, locale)}</span>
+          <span className="font-semibold text-ink">{formatEuros(product.monthlyPriceCents, locale)}</span>
           {tp('perMonth')}
         </span>
       </div>
+      {selected && warning ? <p id={`${id}-warn`} className="mt-3 pl-9 text-sm font-medium text-warning">{warning}</p> : null}
       {selected && product.units.length ? (
-        <div className="mt-4 flex flex-wrap gap-6 pl-8">
+        <div className="mt-4 flex flex-wrap gap-6 pl-9">
           {product.units.map((u) => {
             const value = Math.max(units?.[u.key] ?? u.included, u.included);
             return (
-              <div key={u.key} className="flex items-center gap-3">
-                <span className="text-sm text-mist" id={`${id}-${u.key}`}>{u.label[locale]}</span>
-                <div role="group" aria-labelledby={`${id}-${u.key}`} className="flex items-center rounded-full border border-line-strong">
-                  <button type="button" className="h-9 w-9 rounded-full text-lg hover:text-cyan disabled:opacity-40" disabled={value <= u.included} onClick={() => onUnit(u.key, value - u.step)} aria-label={t('services.decrease', { label: u.label[locale] })}>−</button>
-                  <output className="tabular w-8 text-center" aria-live="polite">{value}</output>
-                  <button type="button" className="h-9 w-9 rounded-full text-lg hover:text-cyan disabled:opacity-40" disabled={value >= u.max} onClick={() => onUnit(u.key, value + u.step)} aria-label={t('services.increase', { label: u.label[locale] })}>+</button>
+              <div key={u.key} className="flex flex-wrap items-center gap-3">
+                <span className="text-sm text-ink-soft" id={`${id}-${u.key}`}>{u.label[locale]}</span>
+                <div role="group" aria-labelledby={`${id}-${u.key}`} className="flex items-center rounded-full bg-sky-50 ring-1 ring-sky-200">
+                  <button type="button" className="h-10 w-10 rounded-full text-lg text-ink hover:bg-white disabled:opacity-40" disabled={value <= u.included} onClick={() => onUnit(u.key, value - u.step)} aria-label={t('services.decrease', { label: u.label[locale] })}>−</button>
+                  <output className="tabular w-8 text-center font-semibold text-ink" aria-live="polite">{value}</output>
+                  <button type="button" className="h-10 w-10 rounded-full text-lg text-ink hover:bg-white disabled:opacity-40" disabled={value >= u.max} onClick={() => onUnit(u.key, value + u.step)} aria-label={t('services.increase', { label: u.label[locale] })}>+</button>
                 </div>
-                <span className="text-xs text-mist-600">+{formatEuros(u.unitPriceCents, locale)}{tp('perMonth')}</span>
+                <span className="text-xs text-ink-faint">+{formatEuros(u.unitPriceCents, locale)}{tp('perMonth')}</span>
               </div>
             );
           })}
@@ -422,7 +549,7 @@ function StepBudget({ answers, setAnswers, quote }: { answers: Answers; setAnswe
         {budgets.map((b) => <Chip key={b} type="radio" name="budget" checked={answers.budget === b} onChange={() => setAnswers({ budget: b })}>{t(`budgets.${b}`)}</Chip>)}
       </Group>
       {ceiling !== null && quote.lines.length ? (
-        <p role="status" className={`mt-4 rounded-lg border p-4 text-sm ${quote.netCents > ceiling ? 'border-warning/40 text-warning' : 'border-success/40 text-success'}`}>
+        <p role="status" className={`mt-4 rounded-2xl bg-white/80 p-4 text-sm font-medium ring-1 ${quote.netCents > ceiling ? 'text-warning ring-warning/40' : 'text-success ring-success/40'}`}>
           {quote.netCents > ceiling ? t('budget.over') : t('budget.fit')}
         </p>
       ) : null}
@@ -430,15 +557,16 @@ function StepBudget({ answers, setAnswers, quote }: { answers: Answers; setAnswe
         {timelines.map((x) => <Chip key={x} type="radio" name="timeline" checked={answers.timeline === x} onChange={() => setAnswers({ timeline: x })}>{t(`timelines.${x}`)}</Chip>)}
       </Group>
       <label className="mt-10 block max-w-2xl">
-        <span className="text-lg font-semibold">{t('budget.notes')}</span>
+        <span className="text-lg font-semibold text-ink">{t('budget.notes')}</span>
         <textarea rows={4} maxLength={2000} value={answers.notes ?? ''} onChange={(e) => setAnswers({ notes: e.target.value })} className={`${inputCls} mt-3`} />
       </label>
     </div>
   );
 }
 
-function StepSend({ answers, items, bookingUrl, onReset }: { answers: Answers; items: Items; bookingUrl?: string; onReset: () => void }) {
+function StepSend({ answers, items, quote, bookingUrl, onReset }: { answers: Answers; items: Items; quote: Quote; bookingUrl?: string; onReset: () => void }) {
   const t = useTranslations('configurator');
+  const tp = useTranslations('common.price');
   const locale = useLocale() as Locale;
   const formId = useId();
   const [contact, setContact] = useState({ name: '', email: '', phone: '', company: '' });
@@ -521,29 +649,52 @@ function StepSend({ answers, items, bookingUrl, onReset }: { answers: Answers; i
 
   if (result) {
     return (
-      <div role="status" className="rounded-2xl border border-cyan/40 bg-cyan/5 p-8">
-        <h3 className="wdth-semi text-3xl font-semibold">{t('done.title')}</h3>
-        <p className="mt-3 text-lg text-mist">{t('done.text', { name: result.name })}</p>
-        {result.demo ? <p className="mt-3 text-sm text-warning">{t('done.demo')}</p> : null}
-        <div className="mt-8 flex flex-wrap gap-3">
-          <button type="button" onClick={downloadPdf} disabled={pdf === 'loading'} className="rounded-full bg-action px-6 py-3.5 font-medium text-white hover:bg-action-hover disabled:opacity-60">
-            {pdf === 'loading' ? t('done.pdfLoading') : t('done.pdf')}
-          </button>
-          {result.proposalToken ? (
-            <Link href={{ pathname: '/proposta/[token]', params: { token: result.proposalToken } }} className="rounded-full border border-line-strong px-6 py-3.5 hover:border-cyan hover:text-cyan">
-              {t('done.view')}
-            </Link>
-          ) : null}
-          <button type="button" onClick={onReset} className="rounded-full px-6 py-3.5 text-mist hover:text-ice">{t('done.again')}</button>
+      <div role="status" className="relative overflow-hidden rounded-[1.75rem] bg-[linear-gradient(135deg,#ffffff,#93d1ff_30%,#0085f4_55%,#bfe3ff_80%,#ffffff)] p-[1.5px] shadow-[var(--shadow-float)]">
+        <div className="relative grid gap-8 rounded-[1.7rem] bg-[linear-gradient(180deg,rgb(255_255_255/0.95),rgb(238_247_255/0.92))] p-6 sm:p-8 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+          <div>
+            <span aria-hidden className="aero-pop grid h-14 w-14 place-items-center rounded-full bg-action text-white shadow-[0_0_0_10px_rgb(0_112_224/0.12)]"><CheckIcon className="h-7 w-7" /></span>
+            <h3 className="mt-6 text-3xl font-semibold tracking-[-0.03em] text-ink md:text-4xl">{t('done.title')}</h3>
+            <p className="mt-3 text-lg text-ink-soft">{t('done.text', { name: result.name })}</p>
+            {result.demo ? <p className="mt-3 text-sm font-medium text-warning">{t('done.demo')}</p> : null}
+            <div className="mt-8 flex flex-wrap gap-3">
+              <button type="button" onClick={downloadPdf} disabled={pdf === 'loading'} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-action px-6 font-medium text-white shadow-[0_14px_30px_-12px_rgb(0_112_224/0.8)] hover:bg-action-hover disabled:opacity-60">
+                <svg viewBox="0 0 20 20" aria-hidden className="h-4 w-4"><path d="M10 3v10m-4-4 4 4 4-4M4 16h12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                {pdf === 'loading' ? t('done.pdfLoading') : t('done.pdf')}
+              </button>
+              {result.proposalToken ? (
+                <Link href={{ pathname: '/proposta/[token]', params: { token: result.proposalToken } }} className={`${secondaryBtn} min-h-12 px-6`}>
+                  {t('done.view')}
+                </Link>
+              ) : null}
+              <button type="button" onClick={onReset} className="min-h-12 rounded-full px-5 text-ink-soft hover:bg-white/70 hover:text-ink">{t('done.again')}</button>
+            </div>
+            {pdf === 'error' ? <p className="mt-3 text-sm text-danger">{t('done.pdfError')}</p> : null}
+          </div>
+          {/* Proposal ticket: what was sent, as the server priced it. */}
+          <div className="glass glass-rim self-start rounded-[1.4rem] p-5">
+            <p className="text-sm font-semibold text-ink">{t('done.selection')}</p>
+            <ul className="mt-3 space-y-2 text-sm">
+              {quote.lines.map((l, i) => (
+                <li key={l.productId} className="flex items-center justify-between gap-3">
+                  <span className="flex items-center gap-2 text-ink"><span aria-hidden className="h-2 w-2 shrink-0 rounded-full" style={{ background: segmentColor(i) }} />{l.name[locale]}</span>
+                  <span className="tabular text-ink-soft">{formatEuros(l.monthlyCents, locale)}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-4 flex items-end justify-between border-t border-dashed border-ink/15 pt-4">
+              <span className="text-sm text-ink-soft">{t('done.monthly')}</span>
+              <span className="tabular text-2xl font-semibold tracking-tight text-ink">{formatEuros(quote.netCents, locale)}<span className="text-sm font-normal text-ink-soft"> {tp('perMonth')}</span></span>
+            </div>
+            <p className="mt-1 text-right text-xs text-ink-faint">{tp('noVat')}</p>
+          </div>
         </div>
-        {pdf === 'error' ? <p className="mt-3 text-sm text-danger">{t('done.pdfError')}</p> : null}
       </div>
     );
   }
 
   const field = (key: keyof typeof contact, type: string, autoComplete: string, required = false) => (
     <label className="block">
-      <span className="text-sm text-mist">{t(`send.${key}`)}</span>
+      <span className="text-sm text-ink-soft">{t(`send.${key}`)}</span>
       <input
         type={type}
         name={key}
@@ -573,43 +724,43 @@ function StepSend({ answers, items, bookingUrl, onReset }: { answers: Answers; i
       <fieldset className="mt-8 space-y-3">
         <legend className="sr-only">Consentiments</legend>
         <label className="flex items-start gap-3">
-          <input type="checkbox" checked={consents.privacy} onChange={(e) => setConsents((c) => ({ ...c, privacy: e.target.checked }))} aria-invalid={errors.privacy ? true : undefined} aria-describedby={errors.privacy ? `${formId}-privacy-err` : undefined} className="mt-1 h-5 w-5 shrink-0 accent-cyan" />
-          <span className="text-mist">{t.rich('send.privacy', { link: (c) => <Link href="/privadesa" className="text-cyan underline underline-offset-2" target="_blank">{c}</Link> })}</span>
+          <input type="checkbox" checked={consents.privacy} onChange={(e) => setConsents((c) => ({ ...c, privacy: e.target.checked }))} aria-invalid={errors.privacy ? true : undefined} aria-describedby={errors.privacy ? `${formId}-privacy-err` : undefined} className="mt-1 h-5 w-5 shrink-0 accent-action" />
+          <span className="text-ink-soft">{t.rich('send.privacy', { link: (c) => <Link href="/privadesa" className="font-medium text-electric-ink underline underline-offset-2" target="_blank">{c}</Link> })}</span>
         </label>
         {errors.privacy ? <p id={`${formId}-privacy-err`} className="text-sm text-danger">{errors.privacy}</p> : null}
         <label className="flex items-start gap-3">
-          <input type="checkbox" checked={consents.commercialEmail} onChange={(e) => setConsents((c) => ({ ...c, commercialEmail: e.target.checked }))} className="mt-1 h-5 w-5 shrink-0 accent-cyan" />
-          <span className="text-mist">{t('send.commercialEmail')}</span>
+          <input type="checkbox" checked={consents.commercialEmail} onChange={(e) => setConsents((c) => ({ ...c, commercialEmail: e.target.checked }))} className="mt-1 h-5 w-5 shrink-0 accent-action" />
+          <span className="text-ink-soft">{t('send.commercialEmail')}</span>
         </label>
         <label className="flex items-start gap-3">
-          <input type="checkbox" checked={consents.whatsapp} onChange={(e) => setConsents((c) => ({ ...c, whatsapp: e.target.checked }))} className="mt-1 h-5 w-5 shrink-0 accent-cyan" />
-          <span className="text-mist">{t('send.whatsapp')}</span>
+          <input type="checkbox" checked={consents.whatsapp} onChange={(e) => setConsents((c) => ({ ...c, whatsapp: e.target.checked }))} className="mt-1 h-5 w-5 shrink-0 accent-action" />
+          <span className="text-ink-soft">{t('send.whatsapp')}</span>
         </label>
       </fieldset>
 
-      <fieldset className="mt-10 rounded-xl border border-line p-6">
-        <legend className="px-2 text-lg font-semibold">{t('send.meeting')}</legend>
+      <fieldset className="glass-tint mt-10 rounded-[1.4rem] p-6">
+        <legend className="float-left mb-3 w-full text-lg font-semibold text-ink">{t('send.meeting')}</legend>
         {bookingUrl ? (
-          <a href={bookingUrl} target="_blank" rel="noopener noreferrer" className="inline-flex rounded-full border border-line-strong px-5 py-2.5 text-sm hover:border-cyan hover:text-cyan">{t('send.meetingBook')}</a>
+          <a href={bookingUrl} target="_blank" rel="noopener noreferrer" className={`${secondaryBtn} clear-both`}>{t('send.meetingBook')}</a>
         ) : null}
-        <p className="mt-4 text-sm text-mist">{t('send.meetingSlots')}</p>
+        <p className="clear-both mt-4 text-sm text-ink-soft">{t('send.meetingSlots')}</p>
         <div className="mt-3 grid gap-3 sm:grid-cols-3">
           {slots.map((s, i) => (
             <label key={i} className="block">
-              <span className="text-xs text-mist-600">{t('send.slot', { n: i + 1 })}</span>
-              <input type="datetime-local" value={s} onChange={(e) => setSlots((xs) => xs.map((x, j) => (j === i ? e.target.value : x)))} className={`${inputCls} mt-1 [color-scheme:dark]`} />
+              <span className="text-xs text-ink-faint">{t('send.slot', { n: i + 1 })}</span>
+              <input type="datetime-local" value={s} onChange={(e) => setSlots((xs) => xs.map((x, j) => (j === i ? e.target.value : x)))} className={`${inputCls} mt-1 [color-scheme:light]`} />
             </label>
           ))}
         </div>
         <div className="mt-5 flex flex-wrap items-center gap-2">
-          <span className="mr-2 text-sm text-mist">{t('send.channel')}</span>
+          <span className="mr-2 text-sm text-ink-soft">{t('send.channel')}</span>
           {(['video', 'phone', 'in_person'] as const).map((c) => (
             <Chip key={c} type="radio" name="channel" checked={channel === c} onChange={() => setChannel(c)}>{t(`send.channels.${c}`)}</Chip>
           ))}
         </div>
       </fieldset>
 
-      <button type="submit" disabled={status === 'sending'} className="mt-10 min-h-14 w-full rounded-full bg-action px-8 text-lg font-medium text-white hover:bg-action-hover disabled:opacity-60 sm:w-auto">
+      <button type="submit" disabled={status === 'sending'} className="mt-10 min-h-14 w-full rounded-full bg-action px-8 text-lg font-medium text-white shadow-[0_14px_30px_-12px_rgb(0_112_224/0.8)] hover:bg-action-hover disabled:opacity-60 sm:w-auto">
         {status === 'sending' ? t('send.sending') : t('send.submit')}
       </button>
       {status === 'error' ? <p role="alert" className="mt-4 text-danger">{t('send.error')}</p> : null}
@@ -623,34 +774,48 @@ function QuotePanel({ quote, verifying, verified, hasItems, stepLabel }: { quote
   const t = useTranslations('configurator.summary');
   const tp = useTranslations('common.price');
   const locale = useLocale() as Locale;
+  const rolled = useRollingNumber(quote.netCents);
   return (
-    <div className="overflow-hidden rounded-2xl border border-line bg-night-950">
-      <div className="blueprint-fine border-b border-line p-6">
-        <p className="text-sm text-mist">{t('title')}</p>
-        <p className="wdth-expanded tabular mt-2 text-5xl font-bold tracking-tight" aria-live="polite" aria-atomic>
+    <div className="glass glass-rim overflow-hidden rounded-[1.75rem]">
+      <div className="relative p-6">
+        <div aria-hidden className="pointer-events-none absolute -right-16 -top-20 h-48 w-48 rounded-full bg-[radial-gradient(circle,rgb(49_200_255/0.35),transparent_70%)]" />
+        <div className="relative flex items-center justify-between gap-3">
+          <p className="text-sm text-ink-soft">{t('title')}</p>
+          <p className="flex items-center gap-1.5 rounded-full bg-white/70 px-2.5 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-electric-ink">
+            <span aria-hidden className={cx('h-1.5 w-1.5 rounded-full', hasItems ? 'bg-electric aero-dot' : 'bg-ink/20')} />
+            {t('signal')}
+          </p>
+        </div>
+        {/* Screen readers get the settled amount once; the rolling digits are visual only. */}
+        <p className="sr-only" aria-live="polite" aria-atomic>
+          {hasItems ? `${quote.indicative ? `${tp('from')} ` : ''}${formatEuros(quote.netCents, locale)}${tp('perMonth')} ${tp('noVat')}` : '—'}
+        </p>
+        <p aria-hidden className="tabular relative mt-2 flex items-end gap-1 text-ink">
           {hasItems ? (
             <>
-              {quote.indicative ? <span className="mr-1 text-lg font-normal text-mist">{tp('from')}</span> : null}
-              {formatEuros(quote.netCents, locale)}
-              <span className="text-lg font-normal text-mist">{tp('perMonth')}</span>
+              {quote.indicative ? <span className="mb-2 mr-1 text-sm text-ink-soft">{tp('from')}</span> : null}
+              <span className="font-semibold leading-none tracking-[-0.05em] [font-size:clamp(3rem,2.4rem+2vw,4rem)]">{formatEuros(rolled, locale)}</span>
+              <span className="mb-1 text-lg text-ink-soft">{tp('perMonth')}</span>
             </>
           ) : (
-            <span className="text-2xl font-normal text-mist">—</span>
+            <span className="text-4xl font-light text-ink-faint">—</span>
           )}
         </p>
-        <p className="mt-1 text-sm text-mist-600">{tp('noVat')} · {stepLabel}</p>
+        <p className="relative mt-2 text-xs text-ink-faint">{tp('noVat')} · {stepLabel}</p>
+        <SignalMeter quote={quote} className="relative mt-5" />
       </div>
       {hasItems ? (
-        <div className="p-6 text-sm">
+        <div className="border-t border-white/70 bg-white/35 p-6 text-sm">
+          <h3 className="sr-only">{t('detail')}</h3>
           <ul className="space-y-2">
-            {quote.lines.map((l) => (
+            {quote.lines.map((l, i) => (
               <li key={l.productId}>
                 <div className="flex justify-between gap-4">
-                  <span>{l.name[locale]}</span>
-                  <span className="tabular">{formatEuros(l.monthlyCents, locale)}</span>
+                  <span className="flex items-center gap-2 text-ink"><span aria-hidden className="h-2 w-2 shrink-0 rounded-full" style={{ background: segmentColor(i) }} />{l.name[locale]}</span>
+                  <span className="tabular text-ink">{formatEuros(l.monthlyCents, locale)}</span>
                 </div>
                 {l.extras.map((e) => (
-                  <div key={e.key} className="flex justify-between gap-4 pl-3 text-mist-600">
+                  <div key={e.key} className="flex justify-between gap-4 pl-4 text-ink-faint">
                     <span>+ {e.quantity} · {e.label[locale]}</span>
                     <span className="tabular">{formatEuros(e.totalCents, locale)}</span>
                   </div>
@@ -658,21 +823,21 @@ function QuotePanel({ quote, verifying, verified, hasItems, stepLabel }: { quote
               </li>
             ))}
           </ul>
-          <dl className="mt-5 space-y-1 border-t border-line pt-4">
-            <div className="flex justify-between"><dt className="text-mist">{t('net')}</dt><dd className="tabular">{formatEuros(quote.netCents, locale)}</dd></div>
-            <div className="flex justify-between"><dt className="text-mist">{t('vat', { rate: Math.round(quote.vatRate * 100) })}</dt><dd className="tabular">{formatEuros(quote.vatCents, locale)}</dd></div>
-            <div className="flex justify-between font-semibold"><dt>{t('total')}</dt><dd className="tabular">{formatEuros(quote.totalCents, locale)}</dd></div>
+          <dl className="mt-5 space-y-1 border-t border-dashed border-ink/15 pt-4">
+            <div className="flex justify-between"><dt className="text-ink-soft">{t('net')}</dt><dd className="tabular text-ink">{formatEuros(quote.netCents, locale)}</dd></div>
+            <div className="flex justify-between"><dt className="text-ink-soft">{t('vat', { rate: Math.round(quote.vatRate * 100) })}</dt><dd className="tabular text-ink">{formatEuros(quote.vatCents, locale)}</dd></div>
+            <div className="flex justify-between font-semibold text-ink"><dt>{t('total')}</dt><dd className="tabular">{formatEuros(quote.totalCents, locale)}</dd></div>
           </dl>
-          {quote.minTermMonths ? <p className="mt-4 text-mist">{t('term', { months: quote.minTermMonths })}</p> : null}
-          {quote.indicative ? <p className="mt-2 text-mist-600">{t('indicative')}</p> : null}
-          {quote.requiresCustomQuote ? <p className="mt-2 text-warning">{t('custom')}</p> : null}
-          <p className="mt-4 flex items-center gap-2 text-xs text-mist-600" aria-live="polite">
-            <span aria-hidden className={`h-1.5 w-1.5 rounded-full ${verifying ? 'animate-pulse bg-warning' : verified ? 'bg-success' : 'bg-line-strong'}`} />
+          {quote.minTermMonths ? <p className="mt-4 text-ink-soft">{t('term', { months: quote.minTermMonths })}</p> : null}
+          {quote.indicative ? <p className="mt-2 text-ink-faint">{t('indicative')}</p> : null}
+          {quote.requiresCustomQuote ? <p className="mt-2 font-medium text-warning">{t('custom')}</p> : null}
+          <p className="mt-4 flex items-center gap-2 text-xs text-ink-faint" aria-live="polite">
+            <span aria-hidden className={cx('h-1.5 w-1.5 rounded-full', verifying ? 'animate-pulse bg-warning' : verified ? 'bg-success' : 'bg-ink/20')} />
             {verifying ? t('verifying') : verified ? t('verified') : null}
           </p>
         </div>
       ) : (
-        <p className="p-6 text-sm text-mist">{t('empty')}</p>
+        <p className="border-t border-white/70 bg-white/35 p-6 text-sm text-ink-soft">{t('empty')}</p>
       )}
     </div>
   );

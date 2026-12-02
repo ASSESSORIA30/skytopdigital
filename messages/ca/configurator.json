@@ -165,7 +165,9 @@
     "indicative": "Inclou preus “des de”: l’import final es confirma a la proposta.",
     "verified": "Preu validat al servidor",
     "verifying": "Validant el preu…",
-    "custom": "Algun servei necessita una proposta personalitzada."
+    "custom": "Algun servei necessita una proposta personalitzada.",
+    "signal": "Senyal en directe",
+    "detail": "Detall de la quota"
   },
   "done": {
     "title": "Sol·licitud rebuda",
@@ -175,11 +177,27 @@
     "pdfLoading": "Preparant el PDF…",
     "pdfError": "No hem pogut generar el PDF ara mateix.",
     "view": "Veure la proposta en línia",
-    "again": "Configura un altre projecte"
+    "again": "Configura un altre projecte",
+    "selection": "La teva selecció",
+    "monthly": "Quota mensual"
   },
   "advisor": {
     "open": "Pregunta a l’assessor IA",
     "close": "Tanca l’assessor",
     "title": "Assessor comercial IA"
-  }
+  },
+  "title1": "Configura",
+  "title2": "el teu projecte",
+  "solutionNote": {
+    "label": "Has triat: {name}",
+    "text": "Hem afegit a la selecció els serveis d’aquesta solució. Ho pots ajustar tot al pas «Serveis».",
+    "dismiss": "Amaga l’avís",
+    "review": "Revisa la selecció"
+  },
+  "solutions": {
+    "title": "Solucions",
+    "hint": "Tria el que vols resoldre i hi afegim els serveis que calen. Si en treus una, traiem els seus serveis (excepte el pla web).",
+    "adds": "Afegeix {products}"
+  },
+  "requires": "Necessita {plans}"
 }

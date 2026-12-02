@@ -26,11 +26,16 @@ export interface PanelStage {
 }
 
 export const STAGES: readonly PanelStage[] = [
-  { p: [10.6, 4.25, -27.5], r: [0, -40, 0], mediaW: 7.4, glass: [4.2, 5.6], type: 'poster' },
-  { p: [-6.2, 3.0, -17.5], r: [0, 42, 0], mediaW: 5.6, glass: [2.7, 6.0], type: 'stele' },
-  { p: [-1.0, 1.0, -27.5], r: [-60, 14, 0], mediaW: 5.6, glass: [5.6, 3.5], type: 'table' },
-  { p: [12.2, 3.7, -34.5], r: [0, -50, 0], mediaW: 5.4, glass: [3.6, 4.9], type: 'poster' },
-  { p: [0.4, 9.4, -44.5], r: [13, 18, 0], mediaW: 7.6, glass: [4.4, 5.4], type: 'poster' },
+  // 01 — far end of the room, behind the cyan gate
+  { p: [9.6, 4.25, -28.5], r: [0, -36, 0], mediaW: 7.4, glass: [4.2, 5.6], type: 'poster' },
+  // 02 — a stele standing on the floor, far left
+  { p: [-12.5, 3.0, -20.5], r: [0, 52, 0], mediaW: 5.6, glass: [2.7, 6.0], type: 'stele' },
+  // 03 — low, almost lying down, like a table
+  { p: [-3.0, 1.0, -30], r: [-60, 14, 0], mediaW: 5.6, glass: [5.6, 3.5], type: 'table' },
+  // 04 — right side, behind the blue sluice gate
+  { p: [18, 3.7, -29], r: [0, -41, 0], mediaW: 5.4, glass: [3.6, 4.9], type: 'poster' },
+  // 05 — high in the air, tilted toward the visitor
+  { p: [2, 10, -42], r: [13, 8, 0], mediaW: 7.6, glass: [4.4, 5.4], type: 'poster' },
 ];
 
 export interface PanelNodes {
@@ -63,14 +68,14 @@ const drawGlassType = (project: ProtoProject, kind: PanelStage['type']): TypeDra
     t.font(400, w * 0.074, -0.01);
     ctx.fillText(project.kind, m, h - m);
   } else if (kind === 'table') {
-    // Low and wide: number to the left, name and kind bottom right.
-    const n = h * 0.86;
+    // Low and wide: number top left, name at the foot, kind bottom right.
+    const n = h * 0.66;
     t.font(200, n, -0.06);
-    ctx.fillText(project.index, m * 0.6, h * 0.5 + n * 0.36);
-    ctx.textAlign = 'right';
-    t.font(600, h * 0.13, -0.03);
-    ctx.fillText(project.name, w - m, h - m - h * 0.115);
+    ctx.fillText(project.index, m * 0.6, m * 0.5 + n * 0.76);
+    t.font(600, h * 0.125, -0.03);
+    ctx.fillText(project.name, m, h - m);
     ctx.fillStyle = BLUE;
+    ctx.textAlign = 'right';
     t.font(400, h * 0.075, -0.01);
     ctx.fillText(project.kind, w - m, h - m);
     ctx.textAlign = 'left';
@@ -309,6 +314,9 @@ export function Panels({
   );
 }
 
+/** Where the finale happens: behind the starting point, on open floor. */
+export const FINALE_TYPE: V3 = [-8.5, 0.012, 17.5];
+
 /** The price as a ground graphic for the finale: giant type lying on the floor, lit and shadowed like the floor. */
 export function FloorPrice({ price, perMonth, invalidate, register }: { price: string; perMonth: string; invalidate: () => void; register: (m: THREE.MeshStandardMaterial | null) => void }) {
   const draw = useMemo<TypeDraw>(
@@ -325,8 +333,8 @@ export function FloorPrice({ price, perMonth, invalidate, register }: { price: s
   );
   const texture = useTypeTexture(2048, 760, draw, invalidate);
   return (
-    <mesh rotation-x={-Math.PI / 2} position={[2.4, 0.012, -10.5]} scale={[1, 1.55, 1]} receiveShadow>
-      <planeGeometry args={[24, 24 * (760 / 2048)]} />
+    <mesh rotation-x={-Math.PI / 2} position={FINALE_TYPE as unknown as THREE.Vector3Tuple} scale={[1, 1.5, 1]} receiveShadow>
+      <planeGeometry args={[12, 12 * (760 / 2048)]} />
       <meshStandardMaterial ref={register} map={texture} transparent opacity={0} depthWrite={false} roughness={0.5} polygonOffset polygonOffsetFactor={-2} polygonOffsetUnits={-2} />
     </mesh>
   );

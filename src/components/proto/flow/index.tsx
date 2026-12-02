@@ -120,69 +120,91 @@ export function FlowPrototype({ copy, plans, projects }: ProtoProps) {
         const pose = (from: number, to: number, trigger: string, start: string, end: string) =>
           gsap.fromTo(state, { pose: from }, { pose: to, ease: 'none', immediateRender: false, scrollTrigger: { trigger, start, end, scrub: 1.1 } });
 
-        // Hero leaves with a slight lift while the ribbon unfolds into the sweep.
-        gsap.to('.flow-hero-inner', { yPercent: -14, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.flow-hero', start: 'top top', end: 'bottom 25%', scrub: true } });
-        pose(0, 1, '.flow-manifesto', 'top 90%', 'center center');
-
-        // Manifesto: words light up with the scroll.
-        const split = SplitText.create('.flow-manifesto-text', { type: 'words', aria: 'none' });
-        gsap.fromTo(split.words, { opacity: 0.14 }, { opacity: 1, ease: 'none', stagger: 0.08, scrollTrigger: { trigger: '.flow-manifesto', start: 'top 62%', end: 'bottom 72%', scrub: 0.6 } });
-        gsap.from('.flow-service', { y: 60, opacity: 0, duration: 1, ease: 'power3.out', stagger: 0.12, scrollTrigger: { trigger: '.flow-services', start: 'top 78%' } });
-
-        // Work: the frame opens until the real recording fills the screen.
-        pose(1, 2, '.flow-work', 'top 95%', 'top 20%');
-        const inset = desktop ? [13, 17] : [20, 5];
-        gsap.fromTo(
-          '.flow-reel',
-          { clipPath: `inset(${inset[0]}% ${inset[1]}% ${inset[0]}% ${inset[1]}% round 36px)` },
-          { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'power1.inOut', scrollTrigger: { trigger: '.flow-reel-pin', start: 'top top', end: '+=85%', pin: true, scrub: true } },
-        );
-        gsap.fromTo('.flow-reel-media', { scale: 1.18 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.flow-reel-pin', start: 'top bottom', end: 'top top', scrub: true } });
-        gsap.fromTo(
-          '.flow-reel-tag',
-          { x: () => window.innerWidth * (inset[1]! / 100), y: () => -window.innerHeight * (inset[0]! / 100) },
-          { x: 0, y: 0, ease: 'power1.inOut', scrollTrigger: { trigger: '.flow-reel-pin', start: 'top top', end: '+=85%', scrub: true, invalidateOnRefresh: true } },
-        );
-
-        // Plates: a horizontal journey on large screens, a rising stack on small ones.
-        if (desktop) {
-          const track = root.current!.querySelector<HTMLElement>('.flow-track')!;
-          const travel = gsap.to(track, {
-            x: () => -(track.scrollWidth - window.innerWidth),
-            ease: 'none',
-            scrollTrigger: { trigger: '.flow-plates', start: 'top top', end: () => `+=${track.scrollWidth - window.innerWidth}`, pin: true, scrub: 0.8, invalidateOnRefresh: true },
+        // The choreography is mounted in small steps, each in its own task, so setting up the
+        // scroll scenes never blocks the main thread in one go (ScrollTriggers are created in page order).
+        const steps: (() => void)[] = [
+          () => {
+          // Hero leaves with a slight lift while the ribbon unfolds into the sweep.
+          gsap.to('.flow-hero-inner', { yPercent: -14, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.flow-hero', start: 'top top', end: 'bottom 25%', scrub: true } });
+          pose(0, 1, '.flow-manifesto', 'top 90%', 'center center');
+          },
+          () => {
+          // Manifesto: words light up with the scroll.
+          const split = SplitText.create('.flow-manifesto-text', { type: 'words', aria: 'none' });
+          gsap.fromTo(split.words, { opacity: 0.14 }, { opacity: 1, ease: 'none', stagger: 0.08, scrollTrigger: { trigger: '.flow-manifesto', start: 'top 62%', end: 'bottom 72%', scrub: 0.6 } });
+          gsap.from('.flow-service', { y: 60, opacity: 0, duration: 1, ease: 'power3.out', stagger: 0.12, scrollTrigger: { trigger: '.flow-services', start: 'top 78%' } });
+          },
+          () => {
+          // Work: the frame opens until the real recording fills the screen.
+          pose(1, 2, '.flow-work', 'top 95%', 'top 20%');
+          const inset = desktop ? [13, 17] : [20, 5];
+          gsap.fromTo(
+            '.flow-reel',
+            { clipPath: `inset(${inset[0]}% ${inset[1]}% ${inset[0]}% ${inset[1]}% round 36px)` },
+            { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'power1.inOut', scrollTrigger: { trigger: '.flow-reel-pin', start: 'top top', end: '+=85%', pin: true, scrub: true } },
+          );
+          gsap.fromTo('.flow-reel-media', { scale: 1.18 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.flow-reel-pin', start: 'top bottom', end: 'top top', scrub: true } });
+          gsap.fromTo(
+            '.flow-reel-tag',
+            { x: () => window.innerWidth * (inset[1]! / 100), y: () => -window.innerHeight * (inset[0]! / 100) },
+            { x: 0, y: 0, ease: 'power1.inOut', scrollTrigger: { trigger: '.flow-reel-pin', start: 'top top', end: '+=85%', scrub: true, invalidateOnRefresh: true } },
+          );
+          },
+          () => {
+          // Plates: a horizontal journey on large screens, a rising stack on small ones.
+          if (desktop) {
+            const track = root.current!.querySelector<HTMLElement>('.flow-track')!;
+            const travel = gsap.to(track, {
+              x: () => -(track.scrollWidth - window.innerWidth),
+              ease: 'none',
+              scrollTrigger: { trigger: '.flow-plates', start: 'top top', end: () => `+=${track.scrollWidth - window.innerWidth}`, pin: true, scrub: 0.8, invalidateOnRefresh: true },
+            });
+            gsap.utils.toArray<HTMLElement>('.flow-num').forEach((el) => {
+              gsap.fromTo(el, { xPercent: 22 }, { xPercent: -22, ease: 'none', scrollTrigger: { trigger: el.parentElement, containerAnimation: travel, start: 'left right', end: 'right left', scrub: true } });
+            });
+          } else {
+            gsap.utils.toArray<HTMLElement>('.flow-plate').forEach((el) => {
+              gsap.from(el, { y: 80, opacity: 0, scale: 0.94, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%' } });
+            });
+          }
+          },
+          () => {
+          // Last project: mask reveal + counter-moving phone.
+          gsap.fromTo('.flow-last-frame', { clipPath: 'inset(100% 0% 0% 0% round 28px)' }, { clipPath: 'inset(0% 0% 0% 0% round 28px)', duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.flow-last', start: 'top 70%' } });
+          gsap.fromTo('.flow-last-frame > div', { scale: 1.25 }, { scale: 1, duration: 1.8, ease: 'expo.out', scrollTrigger: { trigger: '.flow-last', start: 'top 70%' } });
+          gsap.fromTo('.flow-last-phone', { yPercent: 28 }, { yPercent: -22, ease: 'none', scrollTrigger: { trigger: '.flow-last', start: 'top bottom', end: 'bottom top', scrub: true } });
+          SplitText.create('.flow-last-title', {
+            type: 'words,chars', aria: 'none',
+            onSplit: (self) => gsap.from(self.chars, { yPercent: 110, rotate: 6, duration: 1, ease: 'expo.out', stagger: 0.025, scrollTrigger: { trigger: '.flow-last', start: 'top 62%' } }),
           });
-          gsap.utils.toArray<HTMLElement>('.flow-num').forEach((el) => {
-            gsap.fromTo(el, { xPercent: 22 }, { xPercent: -22, ease: 'none', scrollTrigger: { trigger: el.parentElement, containerAnimation: travel, start: 'left right', end: 'right left', scrub: true } });
+          },
+          () => {
+          // Finale: the ribbon closes into a ring around the price, then leaves with the page.
+          pose(2, 3, '.flow-final', 'top 95%', 'top top');
+          gsap.timeline({ scrollTrigger: { trigger: '.flow-final', start: 'top top', end: '+=75%', pin: true, scrub: 0.6 } })
+            .fromTo('.flow-price', { scale: 0.72, opacity: 0.2 }, { scale: 1, opacity: 1, ease: 'power2.out', duration: 0.6 }, 0)
+            .from('.flow-final-meta', { y: 30, opacity: 0, stagger: 0.1, duration: 0.3 }, 0.35);
+          if (stage.current) {
+            gsap.to(stage.current, { y: () => -window.innerHeight, ease: 'none', scrollTrigger: { trigger: '.flow-after', start: 'top bottom', end: 'top top', scrub: true, invalidateOnRefresh: true } });
+          }
+          gsap.from('.flow-plan', { y: 50, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.1, scrollTrigger: { trigger: '.flow-plans', start: 'top 80%' } });
+          SplitText.create('.flow-talk', {
+            type: 'words,chars', aria: 'none',
+            onSplit: (self) => gsap.from(self.chars, { yPercent: 105, duration: 1.1, ease: 'expo.out', stagger: 0.04, scrollTrigger: { trigger: '.flow-talk', start: 'top 92%' } }),
           });
-        } else {
-          gsap.utils.toArray<HTMLElement>('.flow-plate').forEach((el) => {
-            gsap.from(el, { y: 80, opacity: 0, scale: 0.94, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%' } });
-          });
-        }
-
-        // Last project: mask reveal + counter-moving phone.
-        gsap.fromTo('.flow-last-frame', { clipPath: 'inset(100% 0% 0% 0% round 28px)' }, { clipPath: 'inset(0% 0% 0% 0% round 28px)', duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.flow-last', start: 'top 70%' } });
-        gsap.fromTo('.flow-last-frame > div', { scale: 1.25 }, { scale: 1, duration: 1.8, ease: 'expo.out', scrollTrigger: { trigger: '.flow-last', start: 'top 70%' } });
-        gsap.fromTo('.flow-last-phone', { yPercent: 28 }, { yPercent: -22, ease: 'none', scrollTrigger: { trigger: '.flow-last', start: 'top bottom', end: 'bottom top', scrub: true } });
-        SplitText.create('.flow-last-title', {
-          type: 'words,chars', aria: 'none',
-          onSplit: (self) => gsap.from(self.chars, { yPercent: 110, rotate: 6, duration: 1, ease: 'expo.out', stagger: 0.025, scrollTrigger: { trigger: '.flow-last', start: 'top 62%' } }),
-        });
-
-        // Finale: the ribbon closes into a ring around the price, then leaves with the page.
-        pose(2, 3, '.flow-final', 'top 95%', 'top top');
-        gsap.timeline({ scrollTrigger: { trigger: '.flow-final', start: 'top top', end: '+=75%', pin: true, scrub: 0.6 } })
-          .fromTo('.flow-price', { scale: 0.72, opacity: 0.2 }, { scale: 1, opacity: 1, ease: 'power2.out', duration: 0.6 }, 0)
-          .from('.flow-final-meta', { y: 30, opacity: 0, stagger: 0.1, duration: 0.3 }, 0.35);
-        if (stage.current) {
-          gsap.to(stage.current, { y: () => -window.innerHeight, ease: 'none', scrollTrigger: { trigger: '.flow-after', start: 'top bottom', end: 'top top', scrub: true, invalidateOnRefresh: true } });
-        }
-        gsap.from('.flow-plan', { y: 50, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.1, scrollTrigger: { trigger: '.flow-plans', start: 'top 80%' } });
-        SplitText.create('.flow-talk', {
-          type: 'words,chars', aria: 'none',
-          onSplit: (self) => gsap.from(self.chars, { yPercent: 105, duration: 1.1, ease: 'expo.out', stagger: 0.04, scrollTrigger: { trigger: '.flow-talk', start: 'top 92%' } }),
-        });
+          },
+        ];
+        let dead = false;
+        let timer = 0;
+        const next = () => {
+          if (dead) return;
+          const step = steps.shift();
+          if (!step) { ScrollTrigger.refresh(); return; }
+          ctx.add(step);
+          timer = window.setTimeout(next, 40);
+        };
+        timer = window.setTimeout(next, 0);
+        return () => { dead = true; window.clearTimeout(timer); };
       });
     },
     { scope: root },

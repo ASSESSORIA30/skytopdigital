@@ -33,15 +33,20 @@ interface Shot {
   n: readonly [number, number];
 }
 
+const at = (i: number): V3 => STAGES[i]!.p;
+
 const WIDE: readonly Shot[] = [
+  // arrival: the slabs read as the symbol
   { p: HERO.wide.cam, s: [0, 2.35, 0], n: [0, 0] },
-  { p: [-1.6, 2.1, 4.2], s: [3.9, 2.6, -0.8], n: [0.44, -0.02] },
-  { p: [3.4, 2.5, -11.5], s: [10.6, 4.25, -27.5], n: [0.43, 0.04] },
-  { p: [2.5, 1.5, -15.5], s: [-9.5, 3.0, -19.5], n: [-0.45, 0] },
-  { p: [-5.0, 5.4, -19], s: [-1.0, 1.0, -27.5], n: [0.36, -0.06] },
-  { p: [3.2, 2.6, -26.5], s: [12.2, 3.7, -34.5], n: [-0.42, 0] },
-  { p: [6.2, 4.8, -29], s: [0.4, 9.4, -44.5], n: [0.4, 0.04] },
-  { p: [2, 11.5, -1], s: [1.2, 0, -12.5], n: [-0.3, -0.3] },
+  // manifesto: close to the pearl ribbon, the cyan glass and the first monolith behind it
+  { p: [2.2, 2.2, 5.5], s: [3.9, 2.6, -0.8], n: [0.62, 0.05] },
+  { p: [3.5, 2.5, -12], s: at(0), n: [0.43, 0.04] },
+  { p: [1.5, 1.5, -16], s: at(1), n: [-0.45, 0] },
+  { p: [-6.5, 5.6, -21.5], s: at(2), n: [0.36, -0.06] },
+  { p: [7, 2.6, -22.5], s: at(3), n: [-0.42, 0] },
+  { p: [4.5, 4.5, -24], s: at(4), n: [0.4, 0.04] },
+  // finale: a crane pull-back over the whole room, down onto the price
+  { p: [-6, 13, 37], s: [-6, 0, 16], n: [-0.12, -0.12] },
 ];
 
 /** Portrait screens: same route, a little farther from each subject, subject in the upper part (text sits below). */
@@ -62,34 +67,37 @@ interface Key { t: number; p?: V3; r?: V3; /** Multiplier of the aligned scale. 
 const SLAB_KEYS: Record<SlabId, readonly Key[]> = {
   base: [
     { t: 13, p: [4.6, 0.9, 7.5], r: [0, 78, 0] },
-    { t: 40, p: [9.0, 0.5, -13], r: [-90, 0, 30], k: 1.8 },
-    { t: 52, p: [3.6, 0.35, -25], r: [-90, 0, -20], k: 2.2 },
-    { t: 76, p: [3.6, 0.35, -25], r: [-90, 0, -20], k: 2.2 },
-    { t: 92, p: [-4.6, 0.32, -7.5], r: [-90, 0, 12], k: 2.4 },
+    { t: 48, p: [2.4, 0.35, -27.5], r: [-90, 0, -20], k: 2.2 },
+    { t: 76, p: [2.4, 0.35, -27.5], r: [-90, 0, -20], k: 2.2 },
+    { t: 91, p: [-12, 0.3, 22.5], r: [-90, 0, 10], k: 2, ease: 'power3.inOut' },
   ],
   ribbon: [
     { t: 14, p: [3.9, 2.6, -0.8], r: [0, -46, 0] },
-    { t: 28, p: [1.2, 3.4, -6.5], r: [0, -88, 4] },
-    { t: 40, p: [-4.5, 6.6, -22], r: [-78, 20, 0], k: 1.3 },
-    { t: 52, p: [-1.6, 5.6, -28], r: [-84, 0, 24], k: 1.3 },
-    { t: 76, p: [-1.6, 5.6, -28], r: [-84, 0, 24], k: 1.3 },
-    { t: 92, p: [-5.2, 2.5, -15.5], r: [0, 52, -6], k: 1.2 },
+    { t: 23, p: [6.6, 3.2, -2], r: [0, -82, 0] },
+    { t: 48, p: [4, 0.3, -35], r: [-90, 0, 30], k: 1.3 },
+    { t: 76, p: [4, 0.3, -35], r: [-90, 0, 30], k: 1.3 },
+    { t: 91, p: [-0.5, 1.5, 16], r: [-62, -20, 0], k: 1.1, ease: 'power3.inOut' },
   ],
   core: [
     { t: 14, p: [6.9, 2.7, -6.2], r: [0, 50, 0] },
-    { t: 28, p: [9.4, 1.6, -15.5], r: [0, -66, 0], k: 0.8 },
-    { t: 40, p: [-12.5, 3.4, -22.5], r: [0, 50, 0], k: 1.5 },
-    { t: 52, p: [-12.5, 3.4, -22.5], r: [0, 50, 0], k: 1.5 },
-    { t: 58, p: [8.8, 3.6, -31.2], r: [0, -50, 0], k: 1.3 },
-    { t: 65, p: [9.4, 8.8, -31.2], r: [18, -50, 0], k: 1.3 },
-    { t: 76, p: [9.4, 8.8, -31.2], r: [18, -50, 0], k: 1.3 },
-    { t: 92, p: [9.6, 1.9, -12], r: [0, -58, 0], k: 0.9 },
+    { t: 28, p: [8.4, 2.4, -8.5], r: [0, 84, 0] },
+    { t: 40, p: [-17, 3.6, -24.5], r: [0, 62, 0], k: 1.6 },
+    { t: 52, p: [-17, 3.6, -24.5], r: [0, 62, 0], k: 1.6 },
+    { t: 58, p: [12.2, 3.6, -25.6], r: [0, -59, 0], k: 1.3 },
+    { t: 65, p: [12.6, 9.6, -25.9], r: [16, -59, 0], k: 1.3 },
+    { t: 76, p: [12.6, 9.6, -25.9], r: [16, -59, 0], k: 1.3 },
+    { t: 91, p: [-18, 1.8, 15], r: [0, 50, 0], k: 0.9, ease: 'power3.inOut' },
   ],
   peak: [
-    { t: 14, r: [0, -10, 0] },
-    { t: 26, p: [4.6, 5.3, -19], r: [0, -76, 0] },
-    { t: 76, p: [4.6, 5.3, -19], r: [0, -76, 0] },
-    { t: 92, p: [3.5, 3.5, -20.5], r: [-8, 8, 0], k: 0.85 },
+    { t: 14, r: [0, -6, 0] },
+    { t: 19 },
+    // the gate: hinged on its right edge, it swings away and unveils the first project
+    { t: 28, p: [10.4, 5.3, -19.2], r: [0, 76, 0] },
+    { t: 40, p: [10.4, 5.3, -19.2], r: [0, 76, 0] },
+    // then it leaves for the horizon and waits there as a backdrop for the fifth
+    { t: 62, p: [0, 6, -58], r: [0, 4, 0], k: 1.6 },
+    { t: 76, p: [0, 6, -58], r: [0, 4, 0], k: 1.6 },
+    { t: 91, p: [5.5, 3.3, 3.5], r: [0, -14, 0], k: 0.75, ease: 'power3.inOut' },
   ],
 };
 
@@ -127,34 +135,49 @@ export function buildJourney(rig: Rig, built: readonly BuiltSlab[], hero: HeroSt
     }
   });
 
-  // Panels: each one arrives in its own way.
-  const [p1, p2, p3, , p5] = rig.panels;
-  if (p1?.reveal) tl.fromTo(p1.reveal, { value: 0 }, { value: 1, duration: 8, ease: 'power1.inOut' }, 20.5);
-  if (p2?.outer) {
-    // revolves into place like a pivoting door
-    const yaw = rad(STAGES[1]!.r[1]);
-    tl.fromTo(p2.outer.rotation, { y: yaw + rad(96) }, { y: yaw, duration: 10, ease: 'power3.out' }, 30);
-    if (p2.reveal) tl.fromTo(p2.reveal, { value: 0 }, { value: 1, duration: 8, ease: 'power1.inOut' }, 32);
+  // Panels wait below the floor (or far above) and each one arrives in its own way.
+  const rise = (index: number, at: number, duration: number, depth: number, ease = 'power3.out') => {
+    const node = rig.panels[index]?.outer;
+    const stage = STAGES[index];
+    if (!node || !stage) return;
+    tl.fromTo(node.position, { y: stage.p[1] - depth }, { y: stage.p[1], duration, ease }, at);
+  };
+  const wipe = (index: number, at: number) => {
+    const reveal = rig.panels[index]?.reveal;
+    if (reveal) tl.fromTo(reveal, { value: 0 }, { value: 1, duration: 8, ease: 'power1.inOut' }, at);
+  };
+  // 01 — a monolith rising behind the cyan glass, unveiled when the glass swings open
+  rise(0, 9, 12, 8);
+  wipe(0, 20);
+  // 02 — rises while pivoting like a revolving door
+  rise(1, 26, 12, 8);
+  const p2 = rig.panels[1]?.outer;
+  if (p2) tl.fromTo(p2.rotation, { y: rad(STAGES[1]!.r[1] + 110) }, { y: rad(STAGES[1]!.r[1]), duration: 13, ease: 'power3.out' }, 27);
+  wipe(1, 31);
+  // 03 — rises upright, then lays itself down like a table
+  const p3 = rig.panels[2]?.outer;
+  if (p3) {
+    const stage = STAGES[2]!;
+    tl.fromTo(p3.position, { y: -4 }, { y: 3.3, duration: 7, ease: 'power2.out' }, 36);
+    tl.fromTo(p3.rotation, { x: rad(2) }, { x: rad(2), duration: 7 }, 36);
+    tl.to(p3.position, { y: stage.p[1], duration: 8, ease: 'power2.inOut' }, 43);
+    tl.to(p3.rotation, { x: rad(stage.r[0]), duration: 8, ease: 'power2.inOut' }, 43);
   }
-  if (p3?.outer) {
-    // stands upright, then lays itself down like a table
-    const s = STAGES[2]!;
-    tl.fromTo(p3.outer.rotation, { x: rad(4) }, { x: rad(s.r[0]), duration: 10, ease: 'power2.inOut' }, 42);
-    tl.fromTo(p3.outer.position, { y: 3.4 }, { y: s.p[1], duration: 10, ease: 'power2.inOut' }, 42);
-    if (p3.reveal) tl.fromTo(p3.reveal, { value: 0 }, { value: 1, duration: 8, ease: 'power1.inOut' }, 44);
+  wipe(2, 44);
+  // 04 — stands behind the blue slab, which lifts like a sluice gate
+  rise(3, 46, 11, 8);
+  wipe(3, 58);
+  // 05 — descends from the sky and tilts toward the visitor
+  const p5 = rig.panels[4]?.outer;
+  if (p5) {
+    const stage = STAGES[4]!;
+    tl.fromTo(p5.position, { y: stage.p[1] + 36 }, { y: stage.p[1], duration: 13, ease: 'power3.out' }, 63);
+    tl.fromTo(p5.rotation, { x: rad(50) }, { x: rad(stage.r[0]), duration: 13, ease: 'power3.out' }, 63);
   }
-  const p4 = rig.panels[3];
-  if (p4?.reveal) tl.fromTo(p4.reveal, { value: 0 }, { value: 1, duration: 7, ease: 'power1.inOut' }, 58);
-  if (p5?.outer) {
-    // descends from above and tilts toward the visitor
-    const s = STAGES[4]!;
-    tl.fromTo(p5.outer.position, { y: s.p[1] + 9 }, { y: s.p[1], duration: 11, ease: 'power3.out' }, 65);
-    tl.fromTo(p5.outer.rotation, { x: rad(46) }, { x: rad(s.r[0]), duration: 11, ease: 'power3.out' }, 65);
-    if (p5.reveal) tl.fromTo(p5.reveal, { value: 0 }, { value: 1, duration: 8, ease: 'power1.inOut' }, 68);
-  }
+  wipe(4, 68);
 
   // Finale: the price appears on the floor as the camera rises.
-  if (rig.floorPrice) tl.fromTo(rig.floorPrice, { opacity: 0 }, { opacity: 1, duration: 9, ease: 'power1.inOut' }, 80);
+  if (rig.floorPrice) tl.fromTo(rig.floorPrice, { opacity: 0 }, { opacity: 1, duration: 8, ease: 'power1.inOut' }, 82);
 
   // Pad to the full length so progress maps 1:1 to the scroll.
   tl.set({}, {}, DURATION);

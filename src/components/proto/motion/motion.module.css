@@ -49,6 +49,10 @@
 .char {
   display: inline-block;
 }
+.word {
+  display: inline-block;
+  white-space: nowrap;
+}
 
 /* ───────────────────────────── Act 1 · hero ───────────────────────────── */
 
@@ -89,6 +93,10 @@
 .frag {
   display: inline-block;
   font-kerning: none;
+}
+.frag,
+.frag * {
+  font-variation-settings: 'wdth' calc(var(--wdth) + var(--dw, 0)), 'wght' calc(var(--wght) + var(--dg, 0));
 }
 .condBlack { --wdth: 62; --wght: 900; letter-spacing: -0.012em; }
 .extThin { --wdth: 125; --wght: 230; letter-spacing: -0.035em; }
@@ -342,7 +350,7 @@
   pointer-events: none;
 }
 .blue {
-  --mfs: min(7.3vw, 11.4svh);
+  --mfs: min(8.3vw, 12.6svh);
   position: relative;
   z-index: 2;
   display: grid;
@@ -704,11 +712,11 @@
 }
 .bigUnit {
   display: inline-block;
-  font-size: 0.24em;
+  font-size: 0.22em;
   letter-spacing: -0.03em;
   color: var(--c-ink);
   --wdth: 125;
-  --wght: 260;
+  --wght: 300;
 }
 .plansBlock {
   display: grid;
@@ -716,8 +724,8 @@
 }
 .plansTitle {
   margin: 0;
-  font-size: clamp(1.9rem, 3.7vw, 3.5rem);
-  line-height: 0.95;
+  font-size: clamp(2.2rem, 8.8vw, 8.6rem);
+  line-height: 0.9;
   letter-spacing: -0.035em;
   --wdth: 125;
   --wght: 260;
@@ -752,19 +760,21 @@
 .planPrice {
   display: flex;
   align-items: baseline;
-  gap: 0.08em;
-  font-size: min(8.4vw, 15svh);
-  line-height: 0.82;
+  gap: 0.07em;
+  font-size: min(10.5vw, 18.5svh);
+  line-height: 0.8;
+  letter-spacing: -0.02em;
   white-space: nowrap;
+  font-kerning: none;
   --wdth: 62;
   --wght: 900;
 }
 .planPrice small {
-  font-size: 0.2em;
-  letter-spacing: -0.02em;
-  color: var(--c-soft);
+  font-size: 0.22em;
+  letter-spacing: -0.03em;
+  color: var(--c-ink);
   --wdth: 125;
-  --wght: 320;
+  --wght: 300;
 }
 .priceFoot {
   display: grid;
@@ -798,23 +808,25 @@
 /* Pinned sequence (desktop, motion allowed): the two numbers share the stage, the plans dock below. */
 .priceStage[data-pinned] {
   height: 100svh;
-  align-content: end;
+  grid-template-rows: minmax(0, 1fr);
   padding-top: calc(var(--header-h, 4.5rem) + 1.75rem);
   padding-bottom: 5.25rem;
 }
 .priceStage[data-pinned] .big {
   position: absolute;
   left: var(--pad);
-  top: calc(var(--header-h, 4.5rem) + 3.4svh + 1.5rem);
+  top: calc(50% - var(--bfs) * 0.4 + 0.5rem);
 }
 .priceStage[data-pinned] .bigMask {
-  clip-path: inset(-0.06em -100vw -0.05em -100vw);
+  clip-path: inset(0 -100vw -0.05em -100vw);
+}
+.priceStage[data-pinned] .plansBlock {
+  height: 100%;
+  grid-template-rows: 1fr auto auto;
 }
 .priceStage[data-pinned] .plansTitle {
-  justify-self: end;
-  max-width: 9ch;
-  text-align: right;
-  margin-bottom: 1.5svh;
+  align-self: start;
+  max-width: 8em;
 }
 
 /* ───────────────────────────── Cursor ───────────────────────────── */
@@ -891,35 +903,41 @@
 
 @media (max-width: 900px) {
   .hero {
-    --fs: min(27.4vw, 17.5svh);
-    align-content: start;
-    padding-top: calc(var(--header-h, 4.5rem) + 2.25rem);
-    padding-bottom: 5.5rem;
+    --fs: min(27.4vw, 19svh);
+    grid-template-rows: repeat(4, auto) 1fr auto;
+    align-content: stretch;
+    padding-top: calc(var(--header-h, 4.5rem) + 2rem);
+    padding-bottom: 5.6rem;
   }
   .title {
     line-height: 0.86;
   }
-  .l1 { font-size: 0.97em; }
-  .l2 { font-size: 0.5em; text-align: left; padding: 0.16em 0 0.2em 0.04em; }
-  .l3 { font-size: 0.7em; }
-  .l4 { font-size: 1em; text-align: left; }
+  .l1 { font-size: 0.86em; }
+  .l2 { font-size: 0.49em; text-align: left; padding: 0.2em 0 0.26em 0.03em; }
+  .l3 { font-size: 0.56em; }
+  .l4 { font-size: 0.93em; text-align: left; }
+  .pill {
+    width: 1.12em;
+  }
   .tag {
-    vertical-align: 3.1em;
-    margin-left: 0.4em;
+    margin-left: -0.05em;
+    font-size: 0.875rem;
+    vertical-align: 4.4em;
   }
   .claim {
     grid-row: 5;
     justify-self: start;
+    align-self: end;
     max-width: 16ch;
-    margin: 1.6rem 0 0;
-    font-size: 1.45rem;
+    margin: 1.25rem 0 0;
+    font-size: 1.5rem;
   }
   .cta {
     grid-row: 6;
-    padding: 1.4rem 0 0;
+    padding: 1.25rem 0 0;
   }
   .blue {
-    --mfs: min(11.6vw, 6.4svh);
+    --mfs: min(13vw, 6.5svh);
     padding-top: calc(var(--header-h, 4.5rem) + 1.6rem);
     padding-bottom: 5rem;
   }
@@ -965,8 +983,17 @@
   }
   .row[data-v='1'] .rowName,
   .row[data-v='3'] .rowName {
-    font-size: 0.74em;
+    font-size: calc(var(--nfs) * 0.74);
     line-height: 0.95;
+  }
+  .row[data-v='4'] .rowName {
+    font-size: calc(var(--nfs) * 0.84);
+  }
+  .row[data-align='end'] .rowName {
+    text-align: right;
+  }
+  .plansTitle {
+    font-size: 11vw;
   }
   .rowSum {
     min-height: 0;
@@ -998,6 +1025,30 @@
   .btnBig {
     width: 100%;
     justify-content: center;
+  }
+}
+
+@media (max-width: 900px) and (max-height: 720px) {
+  .hero {
+    --fs: min(27.4vw, 16.5svh);
+    padding-top: calc(var(--header-h, 4.5rem) + 1.6rem);
+  }
+  .claim {
+    max-width: 24ch;
+    margin-top: 0.75rem;
+    font-size: 1.2rem;
+  }
+  .cta {
+    gap: 0.5rem 1rem;
+    padding-top: 0.8rem;
+  }
+  .btn {
+    min-height: 3rem;
+    padding: 0 1.3rem 0 1.1rem;
+    font-size: 1rem;
+  }
+  .textLink {
+    font-size: 1rem;
   }
 }
 
@@ -1034,8 +1085,29 @@
     border-radius: 0.9rem;
     overflow: hidden;
   }
-  .row[data-align='end'] .rowMedia {
+  .row[data-align='end'] .rowMedia,
+  .row[data-align='end'] .rowSoon {
     margin-left: auto;
+  }
+  .rowSoon {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    width: min(100%, 22rem);
+    margin-top: 0.9rem;
+    color: var(--c-navy);
+  }
+  .rowSoon .soonNum {
+    position: static;
+    font-size: 5.5rem;
+    line-height: 0.8;
+    color: var(--c-canvas);
+    -webkit-text-stroke-width: 2px;
+  }
+  .rowSoon .soonText {
+    position: static;
+    padding-bottom: 0.2rem;
   }
   .btn::before,
   .btnDot,

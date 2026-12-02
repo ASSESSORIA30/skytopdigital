@@ -81,7 +81,7 @@ export function Projects({ copy, projects }: { copy: ProtoCopy; projects: ProtoP
 
         /* Names: split once into characters (words keep them from breaking on small screens). */
         const lenses: Lens[] = names.map((name, n) => {
-          const split = SplitText.create(name, { type: 'words,chars', charsClass: styles.char, tag: 'span', aria: 'none' });
+          const split = SplitText.create(name, { type: 'words,chars', wordsClass: styles.word, charsClass: styles.char, tag: 'span', aria: 'none' });
           const lens = createLens(name.offsetHeight * 1.5, 1);
           lens.add(split.chars as HTMLElement[], parseAxes(rowStyle(n).rest, [100, 400]), parseAxes(rowStyle(n).peak, [100, 400]));
           return lens;
@@ -144,16 +144,27 @@ export function Projects({ copy, projects }: { copy: ProtoCopy; projects: ProtoP
             },
           });
 
-          const place = (x: number, y: number, jump: boolean) => {
+          // The frame trails the pointer but never sits on the name being read: it keeps to the free
+          // side of the row, or drops below the line when the name leaves no room.
+          let nameBox = { left: 0, right: 0, top: 0, bottom: 0 };
+          const place = (n: number, x: number, y: number, jump: boolean) => {
             const fw = frame.offsetWidth;
             const fh = frame.offsetHeight;
-            const tx = x > window.innerWidth * 0.56 ? x - fw - 34 : x + 34;
-            const ty = gsap.utils.clamp(88, window.innerHeight - fh - 20, y - fh * 0.42);
+            const end = rowStyle(n).align === 'end';
+            const wanted = end ? Math.min(x - 34 - fw, nameBox.left - 30 - fw) : Math.max(x + 34, nameBox.right + 30);
+            const tx = gsap.utils.clamp(16, window.innerWidth - fw - 16, wanted);
+            const overlap = end ? tx + fw - nameBox.left : nameBox.right - tx;
+            const wantedY = overlap > 40 ? nameBox.bottom + 16 + (y - nameBox.top) * 0.12 : y - fh * 0.45;
+            const ty = gsap.utils.clamp(88, window.innerHeight - fh - 16, wantedY);
             if (jump) gsap.set(frame, { x: tx, y: ty });
             else {
               xTo(tx);
               yTo(ty);
             }
+          };
+          const readName = (n: number) => {
+            const r = (names[n] as HTMLElement).getBoundingClientRect();
+            nameBox = { left: r.left, right: r.right, top: r.top, bottom: r.bottom };
           };
           const show = (n: number) => {
             if (n === active) return;
@@ -213,7 +224,8 @@ export function Projects({ copy, projects }: { copy: ProtoCopy; projects: ProtoP
           const handlers = rows.map((row, n) => {
             const hit = row.querySelector('[data-hit]') as HTMLElement;
             const enter = (e: PointerEvent) => {
-              place(e.clientX, e.clientY, !placed);
+              readName(n);
+              place(n, e.clientX, e.clientY, !placed);
               placed = true;
               lenses[n]?.measure();
               lenses[n]?.point(e.clientX, null);
@@ -221,20 +233,20 @@ export function Projects({ copy, projects }: { copy: ProtoCopy; projects: ProtoP
               show(n);
             };
             const move = (e: PointerEvent) => {
-              place(e.clientX, e.clientY, false);
+              readName(n);
+              place(n, e.clientX, e.clientY, false);
               tiltTo(tilt(e.movementX * 0.35));
               settle.restart(true);
               lenses[n]?.point(e.clientX, null);
             };
             const focus = () => {
               if (!hit.matches(':focus-visible')) return;
-              // Keyboard: park the frame beside the name, opposite to its alignment.
-              const r = (row.querySelector('[data-name]') as HTMLElement).getBoundingClientRect();
-              const right = rowStyle(n).align !== 'end';
-              place(right ? Math.min(r.right, window.innerWidth * 0.5) : Math.max(r.left, window.innerWidth * 0.62), r.top + r.height / 2, !placed);
+              // Keyboard: park the frame beside the name.
+              readName(n);
+              place(n, (nameBox.left + nameBox.right) / 2, (nameBox.top + nameBox.bottom) / 2, !placed);
               placed = true;
               lenses[n]?.measure();
-              lenses[n]?.point(r.left + r.width / 2, null);
+              lenses[n]?.point((nameBox.left + nameBox.right) / 2, null);
               lenses[n]?.power(0.8);
               show(n);
             };

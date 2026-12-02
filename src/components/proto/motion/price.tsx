@@ -69,40 +69,44 @@ export function Price({ copy, plans }: { copy: ProtoCopy; plans: ProtoPlan[] }) 
         const a = charsOf(numA);
         const b = charsOf(numB);
         const title = q('[data-plans-title]')[0] as HTMLElement;
-        const dock = 0.42;
+        const firstPrice = q('[data-plan-figure]')[0] as HTMLElement;
+        // 39 €/mes does not leave: it lands as the price of the first plan (same type, smaller size).
+        gsap.set(firstPrice, { autoAlpha: 0 });
+        const dock = () => firstPrice.offsetHeight / bigB.offsetHeight;
         // The day price arrives wide and light, and gains weight until it is one dense block.
         gsap.fromTo(
           numA,
           { '--wdth': 125, '--wght': 180 },
-          { '--wdth': 62, '--wght': 900, ease: 'none', immediateRender: true, scrollTrigger: { trigger: el, start: 'top 85%', end: 'top top', scrub: true } },
+          { '--wdth': 62, '--wght': 900, ease: 'none', scrollTrigger: { trigger: el, start: 'top 70%', end: 'top -10%', scrub: true } },
         );
+        const titleSplit = SplitText.create(title, { type: 'lines', mask: 'lines', aria: 'none' });
         const tl = gsap.timeline({
           defaults: { ease: 'none' },
-          scrollTrigger: { trigger: stage, start: 'top top', end: () => `+=${Math.round(window.innerHeight * 1.25)}`, pin: true, scrub: true, invalidateOnRefresh: true },
+          scrollTrigger: { trigger: stage, start: 'top top', end: () => `+=${Math.round(window.innerHeight * 1.3)}`, pin: true, scrub: true, invalidateOnRefresh: true },
         });
-        tl.to(a, { yPercent: -118, duration: 0.16, ease: lift, stagger: 0.02 }, 0.04)
-          .to(unitA, { clipPath: 'inset(0% 0% 100% 0%)', duration: 0.1, ease: lift }, 0.04)
-          .fromTo(b, { yPercent: 118 }, { yPercent: 0, duration: 0.18, ease: flight, stagger: 0.03 }, 0.12)
-          .fromTo(unitB, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.14, ease: flight }, 0.24)
-          .to(numB, { '--wdth': 112, duration: 0.14, ease: 'sine.inOut' }, 0.3)
-          // …then it docks beside the title and the plans take the stage.
-          .to(numB, { '--wdth': 62, duration: 0.2, ease: 'power2.inOut' }, 0.46)
+        tl.to(a, { yPercent: -140, duration: 0.16, ease: lift, stagger: 0.02 }, 0.08)
+          .to(unitA, { clipPath: 'inset(0% 0% 100% 0%)', duration: 0.1, ease: lift }, 0.08)
+          .fromTo(b, { yPercent: 125 }, { yPercent: 0, duration: 0.18, ease: flight, stagger: 0.03 }, 0.15)
+          .fromTo(unitB, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.14, ease: flight }, 0.27)
+          .to(numB, { '--wdth': 112, duration: 0.14, ease: 'sine.inOut' }, 0.33)
+          .to(numB, { '--wdth': 62, duration: 0.2, ease: 'power2.inOut' }, 0.5)
           .to(
             bigB,
             {
               scale: dock,
-              y: () => title.offsetTop + title.offsetHeight - bigB.offsetTop - bigB.offsetHeight * dock,
-              duration: 0.22,
-              ease: 'power2.inOut',
+              x: () => firstPrice.offsetLeft - bigB.offsetLeft,
+              y: () => firstPrice.offsetTop - bigB.offsetTop,
+              duration: 0.24,
+              ease: 'power3.inOut',
             },
-            0.46,
+            0.5,
           )
-          .fromTo(q('[data-plans]'), { clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.24, ease: 'power2.inOut' }, 0.5)
-          .fromTo(title, { clipPath: 'inset(0% 0% 100% 0%)', yPercent: 30 }, { clipPath: 'inset(-5% 0% -5% 0%)', yPercent: 0, duration: 0.16, ease: flight }, 0.56);
-        priceChars.forEach((chars, n) => {
-          tl.fromTo(chars, { yPercent: 115 }, { yPercent: 0, duration: 0.16, ease: flight, stagger: 0.012 }, 0.58 + n * 0.035);
+          .fromTo(q('[data-plans]'), { clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.2, ease: 'power2.inOut' }, 0.58)
+          .fromTo(titleSplit.lines, { yPercent: 112 }, { yPercent: 0, duration: 0.18, ease: flight, stagger: 0.04 }, 0.6);
+        priceChars.slice(1).forEach((chars, n) => {
+          tl.fromTo(chars, { yPercent: 115 }, { yPercent: 0, duration: 0.16, ease: flight, stagger: 0.012 }, 0.66 + n * 0.04);
         });
-        tl.fromTo(q('[data-foot] > *'), { clipPath: 'inset(0% 0% 100% 0%)', y: 24 }, { clipPath: 'inset(-20% -5% -20% -5%)', y: 0, duration: 0.14, ease: flight, stagger: 0.035 }, 0.74).to({}, { duration: 0.06 });
+        tl.fromTo(q('[data-foot] > *'), { clipPath: 'inset(0% 0% 100% 0%)', y: 24 }, { clipPath: 'inset(-20% -5% -20% -5%)', y: 0, duration: 0.14, ease: flight, stagger: 0.035 }, 0.78).to({}, { duration: 0.04 });
 
         return () => {
           delete stage.dataset.pinned;
@@ -125,7 +129,7 @@ export function Price({ copy, plans }: { copy: ProtoCopy; plans: ProtoPlan[] }) 
             {plans.map((plan) => (
               <li key={plan.id} className={styles.plan} data-plan>
                 <span className={styles.planName}>{plan.name}</span>
-                <span className={styles.planPrice}>
+                <span className={styles.planPrice} data-plan-figure>
                   <span className="sr-only">
                     {plan.price}
                     {copy.perMonth}

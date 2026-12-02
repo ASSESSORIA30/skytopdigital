@@ -27,7 +27,6 @@ void main() {
   float s = max(dot(d, uSunDir), 0.0);
   col += vec3(1.0, 0.96, 0.9) * (pow(s, 10.0) * 0.1 + pow(s, 90.0) * 0.35) * uSun;
   gl_FragColor = vec4(col, 1.0);
-  #include <tonemapping_fragment>
   #include <colorspace_fragment>
 }`;
 
@@ -96,28 +95,31 @@ void main() {
 }`;
 
 /**
- * Floor joints, injected into MeshStandardMaterial: hairlines of constant pixel width drawn from
- * world-space xz, faded by distance and where the pattern would alias.
+ * Floor joints: hairlines of constant pixel width drawn from world-space xz on a transparent overlay,
+ * faded by distance and wherever the pattern would start to alias. Independent of the floor material,
+ * so the same joints work over the reflective floor (desktop) and the plain one (phones).
  */
-export const floorVertexPars = /* glsl */ `
-varying vec3 vFloorWorld; // world space
-`;
-export const floorVertexMain = /* glsl */ `
-vFloorWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;
-`;
-export const floorFragmentPars = /* glsl */ `
+export const jointVertex = /* glsl */ `
+varying vec3 vWorld; // world space
+void main() {
+  vec4 world = modelMatrix * vec4(position, 1.0);
+  vWorld = world.xyz;
+  gl_Position = projectionMatrix * viewMatrix * world;
+}`;
+
+export const jointFragment = /* glsl */ `
 uniform float uCell;
 uniform vec3 uJoint;
-varying vec3 vFloorWorld;
-`;
-export const floorFragmentMain = /* glsl */ `
-{
-  vec2 g = vFloorWorld.xz / uCell;
+uniform float uOpacity;
+varying vec3 vWorld;
+void main() {
+  vec2 g = vWorld.xz / uCell;
   vec2 fw = max(fwidth(g), vec2(1e-5));
   vec2 px = abs(fract(g - 0.5) - 0.5) / fw;       // distance to the nearest joint, in pixels
-  float joint = 1.0 - clamp(min(px.x, px.y) / 1.1, 0.0, 1.0);
-  float dist = length(vFloorWorld.xz - cameraPosition.xz);
-  joint *= (1.0 - smoothstep(22.0, 70.0, dist)) * (1.0 - smoothstep(0.08, 0.3, max(fw.x, fw.y)));
-  diffuseColor.rgb = mix(diffuseColor.rgb, uJoint, joint * 0.55);
-}
-`;
+  float joint = 1.0 - clamp(min(px.x, px.y) / 1.15, 0.0, 1.0);
+  float dist = length(vWorld.xz - cameraPosition.xz);
+  joint *= (1.0 - smoothstep(20.0, 64.0, dist)) * (1.0 - smoothstep(0.06, 0.25, max(fw.x, fw.y)));
+  if (joint < 0.004) discard;
+  gl_FragColor = vec4(uJoint, joint * uOpacity);
+  #include <colorspace_fragment>
+}`;

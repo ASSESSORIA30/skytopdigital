@@ -261,18 +261,15 @@ export function ActOne({ copy, projects, labels }: { copy: ProtoCopy; projects: 
         });
         tl.to(state, { p: 1, duration: 0.44, ease: 'power1.in', onUpdate: render }, 0)
           .to(q('[data-line]'), { xPercent: (n) => lineShift[n] ?? 0, duration: 0.42, ease: 'power1.in' }, 0)
+          // Offsets (not the axes themselves): the CSS intro animates --wdth, these stay independent of it.
           .fromTo(
             frags,
+            { '--dw': 0, '--dg': 0 },
             {
-              '--wdth': (_n: number, frag: HTMLElement) => parseAxes(frag.dataset.rest, [100, 400])[0],
-              '--wght': (_n: number, frag: HTMLElement) => parseAxes(frag.dataset.rest, [100, 400])[1],
-            },
-            {
-              '--wdth': (_n: number, frag: HTMLElement) => parseAxes(frag.dataset.peak, [100, 400])[0],
-              '--wght': (_n: number, frag: HTMLElement) => parseAxes(frag.dataset.peak, [100, 400])[1],
+              '--dw': (_n: number, frag: HTMLElement) => parseAxes(frag.dataset.peak, [100, 400])[0] - parseAxes(frag.dataset.rest, [100, 400])[0],
+              '--dg': (_n: number, frag: HTMLElement) => parseAxes(frag.dataset.peak, [100, 400])[1] - parseAxes(frag.dataset.rest, [100, 400])[1],
               duration: 0.34,
               ease: 'sine.inOut',
-              immediateRender: false,
             },
             0,
           )

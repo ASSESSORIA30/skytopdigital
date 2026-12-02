@@ -71,20 +71,20 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
             <p className="mt-6 max-w-[54ch] text-lg text-ink-soft">{t('model.lead')}</p>
             <Link href="/plans" className="mt-9 inline-flex rounded-full bg-action px-6 py-3.5 font-medium text-white hover:bg-action-hover">{t('model.plansCta')}</Link>
           </div>
-          <div className="sky-backdrop relative aspect-square overflow-hidden rounded-[2.5rem] shadow-[var(--shadow-float)] sm:aspect-[5/4]">
+          <div className="sky-backdrop relative overflow-hidden rounded-[2.5rem] p-5 shadow-[var(--shadow-float)] sm:aspect-[5/4] sm:p-0">
             <div aria-hidden className="absolute inset-0 bg-linear-to-t from-white/50 to-transparent" />
-            <div className="glass glass-rim absolute left-1/2 top-1/2 grid aspect-square w-[46%] -translate-x-1/2 -translate-y-1/2 place-items-center !rounded-full text-center">
+            <div className="glass glass-rim relative mx-auto grid aspect-square w-[62%] place-items-center !rounded-full text-center sm:absolute sm:left-1/2 sm:top-1/2 sm:w-[46%] sm:-translate-x-1/2 sm:-translate-y-1/2">
               <div>
                 <p className="text-sm text-ink-soft">{tc('price.from')}</p>
                 <p className="tabular font-semibold tracking-tight text-navy [font-size:clamp(2.4rem,1rem+5vw,4.5rem)] [line-height:1]">39 €</p>
                 <p className="text-sm text-ink-soft">{tc('price.perMonth').replace('/', '')} · {tc('price.noVat')}</p>
               </div>
             </div>
-            <dl className="contents">
+            <dl className="relative mt-5 grid grid-cols-2 gap-3 sm:contents">
               {facts.slice(0, 4).map((f, i) => {
-                const pos = ['left-[5%] top-[7%]', 'right-[5%] top-[12%]', 'left-[6%] bottom-[9%]', 'right-[5%] bottom-[6%]'][i];
+                const pos = ['sm:left-[5%] sm:top-[7%]', 'sm:right-[5%] sm:top-[12%]', 'sm:left-[6%] sm:bottom-[9%]', 'sm:right-[5%] sm:bottom-[6%]'][i];
                 return (
-                  <div key={f.label} className={`glass-soft absolute ${pos} flex w-[38%] max-w-[13rem] flex-col-reverse rounded-2xl p-3.5 sm:p-4`}>
+                  <div key={f.label} className={`glass-soft flex flex-col-reverse rounded-2xl p-3.5 sm:absolute ${pos} sm:w-[38%] sm:max-w-[13rem] sm:p-4`}>
                     <dt className="text-xs leading-snug text-ink-soft sm:text-sm">{f.label}</dt>
                     <dd className="tabular text-xl font-semibold tracking-tight text-ink sm:text-2xl">{f.value}</dd>
                   </div>

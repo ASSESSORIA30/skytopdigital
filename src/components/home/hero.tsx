@@ -134,7 +134,7 @@ export function Hero() {
         </div>
       ) : null}
       {/* Soft light veil behind the copy for legibility over the sky. */}
-      <div aria-hidden className="pointer-events-none absolute inset-y-0 left-0 -z-10 w-full bg-linear-to-r from-white/75 via-white/35 to-transparent lg:w-[62%]" />
+      <div aria-hidden className="pointer-events-none absolute inset-y-0 left-0 -z-10 w-full bg-linear-to-b from-white/85 via-white/70 to-white/10 lg:w-[62%] lg:bg-linear-to-r lg:from-white/75 lg:via-white/35 lg:to-transparent" />
 
       <div className="container-site grid min-h-[100svh] items-center gap-10 pb-16 pt-28 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:pt-24">
         <div data-hero-copy className="relative z-10 max-w-2xl">

@@ -1,0 +1,1051 @@
+/*
+ * Prototype C — MOTION, "type in flight".
+ * Archivo's two axes are the art direction: --wdth (62–125) and --wght (100–900) are registered
+ * custom properties, so they inherit, interpolate in CSS keyframes and can be driven by GSAP.
+ */
+@property --wdth {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 100;
+}
+@property --wght {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 400;
+}
+
+.root {
+  --c-canvas: #f5f9fd;
+  --c-ink: #0a1a3a;
+  --c-soft: #3e4e6c;
+  --c-electric: #0085f4;
+  --c-action: #0070e0;
+  --c-navy: #001852;
+  --c-cyan: #31c8ff;
+  --c-sky: #dcefff;
+  --c-line: rgb(10 26 58 / 0.16);
+  --pad: clamp(1rem, 2.2vw, 2.75rem);
+  --ease-flight: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-lift: cubic-bezier(0.7, 0, 0.2, 1);
+  --wdth: 100;
+  --wght: 400;
+  position: relative;
+  background: var(--c-canvas);
+  color: var(--c-ink);
+  font-family: var(--font-flight), var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: 'ss01';
+}
+/* Every element resolves the axes from its own (inherited or animated) custom properties. */
+.root,
+.root * {
+  font-variation-settings: 'wdth' var(--wdth), 'wght' var(--wght);
+}
+.root :focus-visible {
+  outline: 2px solid var(--c-action);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.char {
+  display: inline-block;
+}
+
+/* ───────────────────────────── Act 1 · hero ───────────────────────────── */
+
+.stage {
+  position: relative;
+}
+.hero {
+  --fs: min(15vw, 23.5svh);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: end;
+  min-height: 100svh;
+  padding: calc(var(--header-h, 4.5rem) + 1.5rem) var(--pad) 4.75rem;
+  overflow: clip;
+  background: var(--c-canvas);
+}
+.title {
+  display: contents;
+  font-size: var(--fs);
+  line-height: 0.84;
+}
+.line {
+  grid-column: 1;
+  display: block;
+  white-space: nowrap;
+  /* The mask of the intro: generous sideways and for descenders, exact at the top of the next line. */
+  clip-path: inset(-0.24em -100vw -0.17em -100vw);
+}
+.l1 { grid-row: 1; }
+.l2 { grid-row: 2; text-align: right; font-size: 0.86em; }
+.l3 { grid-row: 3; }
+.l4 { grid-row: 4; text-align: right; }
+.lineIn {
+  display: block;
+  will-change: transform;
+}
+.frag {
+  display: inline-block;
+  font-kerning: none;
+}
+.condBlack { --wdth: 62; --wght: 900; letter-spacing: -0.012em; }
+.extThin { --wdth: 125; --wght: 230; letter-spacing: -0.035em; }
+.extBlack { --wdth: 125; --wght: 900; letter-spacing: -0.03em; }
+.condThin { --wdth: 62; --wght: 230; }
+
+.seed {
+  display: inline-block;
+  width: 0.72em;
+  height: 0.72em;
+  margin-left: 0.07em;
+  vertical-align: -0.03em;
+}
+.seed svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.pill {
+  position: relative;
+  display: inline-block;
+  width: 1.5em;
+  height: 0.6em;
+  margin: 0 0.1em 0 0.12em;
+  padding: 0;
+  border: 0;
+  border-radius: 99em;
+  overflow: hidden;
+  vertical-align: 0.005em;
+  background: var(--c-sky);
+  cursor: pointer;
+  font-size: inherit;
+}
+.pill img,
+.pill video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 38%;
+}
+.pill video {
+  opacity: 0;
+  transition: opacity 0.6s linear;
+}
+.pill[data-ready] video {
+  opacity: 1;
+}
+.root .pill:focus-visible {
+  border-radius: 99em;
+}
+.tag {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4em;
+  margin-left: 0.5em;
+  padding: 0.62em 1em 0.6em;
+  border-radius: 99em;
+  background: var(--c-action);
+  color: #fff;
+  font-size: max(0.118em, 1rem);
+  line-height: 1;
+  letter-spacing: 0;
+  vertical-align: 3.6em;
+  transform: rotate(-7deg);
+  transform-origin: 20% 80%;
+  --wdth: 100;
+  --wght: 640;
+  transition: background-color 0.3s linear;
+}
+.tag:hover {
+  background: var(--c-navy);
+}
+.tag small {
+  font-size: 0.8em;
+  --wght: 480;
+}
+.root .tag:focus-visible {
+  border-radius: 99em;
+}
+
+.claim {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: end;
+  align-self: start;
+  max-width: 13.5ch;
+  margin: 0.45rem 0 0;
+  font-size: clamp(1.3rem, 2.05vw, 1.95rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  --wdth: 96;
+  --wght: 560;
+  text-wrap: balance;
+}
+.cta {
+  grid-column: 1;
+  grid-row: 4;
+  justify-self: start;
+  align-self: end;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.75rem;
+  padding-bottom: 0.9rem;
+}
+.btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 3.5rem;
+  padding: 0 1.75rem 0 1.4rem;
+  border-radius: 99em;
+  overflow: hidden;
+  background: var(--c-action);
+  color: #fff;
+  font-size: 1.0625rem;
+  line-height: 1.1;
+  --wdth: 102;
+  --wght: 580;
+  touch-action: manipulation;
+}
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--c-navy);
+  transform: translateY(102%);
+  transition: transform 0.55s var(--ease-flight);
+}
+.btn:hover::before,
+.btn:focus-visible::before {
+  transform: none;
+}
+.btnDot {
+  flex: none;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--c-cyan);
+  transition: transform 0.55s var(--ease-flight);
+}
+.btn:hover .btnDot {
+  transform: scale(1.9);
+}
+.root .btn:focus-visible {
+  border-radius: 99em;
+}
+.btnLight {
+  background: #fff;
+  color: var(--c-navy);
+}
+.btnLight::before {
+  background: var(--c-navy);
+}
+.btnLight:hover,
+.btnLight:focus-visible {
+  color: #fff;
+}
+.textLink {
+  padding: 0.7rem 0;
+  font-size: 1.0625rem;
+  line-height: 1.1;
+  --wght: 560;
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 calc(100% - 0.45rem) / 100% 1px;
+  transition: background-size 0.45s var(--ease-flight);
+  touch-action: manipulation;
+}
+.textLink:hover {
+  background-size: 0 1px;
+  background-position: 100% calc(100% - 0.45rem);
+}
+
+/* Intro: pure CSS so it starts with the first paint, before hydration. */
+@keyframes rise {
+  from { transform: translateY(150%); }
+}
+@keyframes settleNarrow {
+  from { --wdth: 125; }
+}
+@keyframes settleWide {
+  from { --wdth: 62; }
+}
+@keyframes pop {
+  from { transform: scale(0) rotate(-50deg); }
+}
+@keyframes unroll {
+  from { clip-path: inset(0 100% 0 0 round 99em); }
+  to { clip-path: inset(0 0 0 0 round 99em); }
+}
+@keyframes stick {
+  from { transform: rotate(18deg) scale(0); }
+}
+@keyframes wipe {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(-10% -10% -10% -10%); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lineIn {
+    animation: rise 1.05s var(--ease-flight) backwards;
+    animation-delay: calc(var(--i, 0) * 85ms);
+  }
+  .condBlack,
+  .condThin {
+    animation: settleNarrow 1.5s var(--ease-flight) backwards;
+    animation-delay: calc(var(--i, 0) * 85ms);
+  }
+  .extThin,
+  .extBlack {
+    animation: settleWide 1.5s var(--ease-flight) backwards;
+    animation-delay: calc(var(--i, 0) * 85ms);
+  }
+  .seed svg {
+    animation: pop 0.9s cubic-bezier(0.34, 1.4, 0.64, 1) 0.5s backwards;
+  }
+  .pill {
+    animation: unroll 0.9s var(--ease-lift) 0.55s backwards;
+  }
+  .tag {
+    animation: stick 0.7s cubic-bezier(0.34, 1.5, 0.64, 1) 0.95s backwards;
+  }
+  .claim {
+    animation: wipe 0.9s var(--ease-flight) 0.55s backwards;
+  }
+  .cta {
+    animation: wipe 0.9s var(--ease-flight) 0.75s backwards;
+  }
+}
+
+/* ───────────────────────────── Act 1 · portal + blue ───────────────────────────── */
+
+.defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+.facets {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.blue {
+  --mfs: min(7.3vw, 11.4svh);
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  min-height: 100svh;
+  padding: calc(var(--header-h, 4.5rem) + 1.4rem) 0 4.6rem;
+  overflow: clip;
+  background: var(--c-electric);
+  color: #fff;
+}
+.stage[data-pinned] {
+  height: 100svh;
+  overflow: clip;
+}
+.stage[data-pinned] .hero {
+  height: 100%;
+  min-height: 0;
+}
+.stage[data-pinned] .blue {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  visibility: hidden;
+  clip-path: url(#flight-portal);
+}
+.stage[data-pinned] .facets {
+  display: block;
+  visibility: hidden;
+}
+
+.marquee {
+  display: flex;
+  overflow: clip;
+  white-space: nowrap;
+  user-select: none;
+}
+.track {
+  display: flex;
+  flex: none;
+  will-change: transform;
+}
+.group {
+  display: flex;
+  flex: none;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.group > * {
+  display: flex;
+  align-items: center;
+}
+.glyph {
+  flex: none;
+  width: 0.5em;
+  height: 0.5em;
+  margin: 0 0.5em;
+}
+.mqTop {
+  font-size: clamp(1.75rem, 4.4vw, 4rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  --wdth: 125;
+  --wght: 300;
+  /* Outline type: the fill hides the inner half of the stroke and any overlapping contours. */
+  color: var(--c-electric);
+  -webkit-text-stroke: 2px #fff;
+  paint-order: stroke fill;
+}
+.mqTop .glyph {
+  fill: #fff;
+}
+.mqBottom {
+  font-size: clamp(2.5rem, 7.2vw, 6.6rem);
+  line-height: 0.95;
+  --wdth: 62;
+  --wght: 900;
+}
+.mqBottom .glyph {
+  fill: var(--c-navy);
+}
+.manifesto {
+  align-self: center;
+  margin: 0;
+  padding: 1.5rem var(--pad);
+  font-size: var(--mfs);
+  line-height: 0.95;
+  letter-spacing: -0.012em;
+  text-indent: 1.85em;
+  text-wrap: wrap;
+  --wdth: 66;
+  --wght: 760;
+}
+.manifesto > span {
+  display: block;
+  will-change: transform;
+}
+.manifesto > span > * {
+  text-indent: 0;
+}
+.blueFoot {
+  position: relative;
+}
+.pause {
+  position: absolute;
+  right: var(--pad);
+  bottom: calc(100% + 1rem);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0 1.1rem 0 0.95rem;
+  border: 0;
+  border-radius: 99em;
+  background: #fff;
+  color: var(--c-navy);
+  font-size: 0.875rem;
+  line-height: 1;
+  cursor: pointer;
+  --wdth: 104;
+  --wght: 600;
+  touch-action: manipulation;
+}
+.pause svg {
+  width: 0.7rem;
+  height: 0.7rem;
+  fill: currentColor;
+}
+.root .pause:focus-visible {
+  outline-color: #fff;
+  border-radius: 99em;
+}
+
+/* ───────────────────────────── Act 2 · projects ───────────────────────────── */
+
+.work {
+  position: relative;
+  padding: clamp(4.5rem, 9vw, 8.5rem) var(--pad) clamp(3.5rem, 7vw, 7rem);
+  background: var(--c-canvas);
+}
+.workHead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 23rem);
+  align-items: end;
+  gap: 2rem;
+  padding-bottom: clamp(1.5rem, 2.4vw, 2.4rem);
+}
+.workTitle {
+  margin: 0;
+  font-size: clamp(2.6rem, 6.4vw, 6rem);
+  line-height: 0.86;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  font-kerning: none;
+  --wdth: 125;
+  --wght: 240;
+}
+.workLead {
+  margin: 0;
+  font-size: clamp(1.05rem, 1.4vw, 1.3rem);
+  line-height: 1.28;
+  text-wrap: wrap;
+  --wght: 470;
+}
+.list {
+  --nfs: min(8.6vw, 15.5svh);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--c-line);
+}
+.row {
+  position: relative;
+  padding: 1.15rem 0 1.25rem;
+  border-bottom: 1px solid var(--c-line);
+}
+.rowHit {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.15rem;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: opacity 0.45s linear;
+  touch-action: manipulation;
+}
+.rowName {
+  display: block;
+  font-size: var(--nfs);
+  line-height: 0.9;
+  white-space: nowrap;
+  font-kerning: none;
+  letter-spacing: -0.012em;
+  transform-origin: 0 100%;
+}
+/* Names (and their split characters) also react to scroll velocity through --sq. */
+.rowName,
+.rowName * {
+  font-variation-settings: 'wdth' clamp(62, calc(var(--wdth) + var(--sq, 0) * var(--sqk, 1)), 125), 'wght' var(--wght);
+}
+.rowMeta {
+  display: grid;
+  gap: 0.15rem;
+  padding-top: 0.55rem;
+  font-size: 0.9375rem;
+  line-height: 1.25;
+  white-space: nowrap;
+  --wdth: 104;
+  --wght: 520;
+}
+.rowMeta span:last-child {
+  color: var(--c-soft);
+  --wght: 440;
+}
+.rowSum {
+  max-width: 47ch;
+  min-height: 2.7em;
+  margin: 0.8rem 0 0;
+  color: var(--c-soft);
+  font-size: 1rem;
+  line-height: 1.35;
+  text-wrap: wrap;
+  --wght: 440;
+}
+.row[data-align='end'] .rowHit {
+  flex-direction: row-reverse;
+}
+.row[data-align='end'] .rowName {
+  transform-origin: 100% 100%;
+}
+.row[data-align='end'] .rowMeta {
+  text-align: right;
+}
+.row[data-align='end'] .rowSum {
+  margin-left: auto;
+  text-align: right;
+}
+.row[data-align='indent'] {
+  padding-left: 15vw;
+}
+.row[data-v='0'] .rowName { --wdth: 62; --wght: 900; --sqk: 1; }
+.row[data-v='1'] .rowName { --wdth: 125; --wght: 220; --sqk: -1; letter-spacing: -0.035em; }
+.row[data-v='2'] .rowName { --wdth: 62; --wght: 900; --sqk: 1; }
+.row[data-v='3'] .rowName { --wdth: 92; --wght: 330; --sqk: -1; letter-spacing: -0.03em; }
+.row[data-v='4'] .rowName { --wdth: 62; --wght: 900; --sqk: 1; }
+.list[data-hot] .row:not([data-active]) .rowHit {
+  opacity: 0.24;
+}
+
+/* Media: cursor-attached frame (fine pointers) and in-flow frame (touch / small screens). */
+.frame {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 40;
+  width: min(31vw, 31rem);
+  aspect-ratio: 16 / 10;
+  border-radius: 1.15rem;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+  will-change: transform, clip-path;
+}
+.panel {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  background: var(--c-sky);
+}
+.panel img,
+.panel video,
+.rowMedia img,
+.rowMedia video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+.soon {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--c-sky);
+  color: var(--c-navy);
+}
+.soonNum {
+  position: absolute;
+  left: 0.03em;
+  bottom: -0.17em;
+  font-size: min(17vw, 17rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  --wdth: 125;
+  --wght: 900;
+  color: var(--c-sky);
+  -webkit-text-stroke: 3px var(--c-navy);
+  paint-order: stroke fill;
+}
+.soonText {
+  position: absolute;
+  top: 1.1rem;
+  right: 1.2rem;
+  max-width: 13ch;
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.2;
+  text-align: right;
+  --wdth: 104;
+  --wght: 560;
+}
+.rowMedia,
+.rowSoon {
+  display: none;
+}
+
+/* ───────────────────────────── Act 3 · price ───────────────────────────── */
+
+.price {
+  position: relative;
+  background: var(--c-canvas);
+}
+.priceStage {
+  --bfs: min(27.5vw, 52svh);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  padding: clamp(3rem, 7vw, 6rem) var(--pad) 6.5rem;
+  border-top: 1px solid var(--c-line);
+  overflow: clip;
+}
+.big {
+  display: flex;
+  align-items: baseline;
+  gap: 0.07em;
+  margin: 0;
+  color: var(--c-action);
+  font-size: var(--bfs);
+  line-height: 0.8;
+  white-space: nowrap;
+  font-kerning: none;
+  transform-origin: 0 0;
+}
+.bigNum {
+  display: inline-block;
+  letter-spacing: -0.02em;
+  --wdth: 62;
+  --wght: 900;
+}
+.bigUnit {
+  display: inline-block;
+  font-size: 0.24em;
+  letter-spacing: -0.03em;
+  color: var(--c-ink);
+  --wdth: 125;
+  --wght: 260;
+}
+.plansBlock {
+  display: grid;
+  gap: clamp(1.25rem, 2.2vw, 2rem);
+}
+.plansTitle {
+  margin: 0;
+  font-size: clamp(1.9rem, 3.7vw, 3.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  --wdth: 125;
+  --wght: 260;
+}
+.plans {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--c-line);
+  border-bottom: 1px solid var(--c-line);
+}
+.plan {
+  display: grid;
+  gap: 0.6rem;
+  padding: 1.1rem 0 1.25rem 1.4rem;
+  border-left: 1px solid var(--c-line);
+  overflow: clip;
+}
+.plan:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+.planName {
+  font-size: clamp(1.05rem, 1.5vw, 1.4rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  --wdth: 125;
+  --wght: 420;
+}
+.planPrice {
+  display: flex;
+  align-items: baseline;
+  gap: 0.08em;
+  font-size: min(8.4vw, 15svh);
+  line-height: 0.82;
+  white-space: nowrap;
+  --wdth: 62;
+  --wght: 900;
+}
+.planPrice small {
+  font-size: 0.2em;
+  letter-spacing: -0.02em;
+  color: var(--c-soft);
+  --wdth: 125;
+  --wght: 320;
+}
+.priceFoot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) auto;
+  align-items: center;
+  gap: 1.5rem 2.5rem;
+}
+.note {
+  max-width: 34ch;
+  margin: 0;
+  color: var(--c-soft);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  --wght: 440;
+}
+.custom {
+  max-width: 24ch;
+  margin: 0;
+  font-size: clamp(1.15rem, 1.7vw, 1.6rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  --wdth: 92;
+  --wght: 560;
+}
+.btnBig {
+  min-height: 4.25rem;
+  padding: 0 2.2rem 0 1.8rem;
+  font-size: 1.1875rem;
+}
+
+/* Pinned sequence (desktop, motion allowed): the two numbers share the stage, the plans dock below. */
+.priceStage[data-pinned] {
+  height: 100svh;
+  align-content: end;
+  padding-top: calc(var(--header-h, 4.5rem) + 1.75rem);
+  padding-bottom: 5.25rem;
+}
+.priceStage[data-pinned] .big {
+  position: absolute;
+  left: var(--pad);
+  top: calc(var(--header-h, 4.5rem) + 3.4svh + 1.5rem);
+}
+.priceStage[data-pinned] .bigMask {
+  clip-path: inset(-0.06em -100vw -0.05em -100vw);
+}
+.priceStage[data-pinned] .plansTitle {
+  justify-self: end;
+  max-width: 9ch;
+  text-align: right;
+  margin-bottom: 1.5svh;
+}
+
+/* ───────────────────────────── Cursor ───────────────────────────── */
+
+.cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 45;
+  width: 0;
+  height: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.cursorDot {
+  position: absolute;
+  left: -2.75rem;
+  top: -2.75rem;
+  display: grid;
+  place-items: center;
+  width: 5.5rem;
+  height: 5.5rem;
+  border-radius: 50%;
+  background: var(--c-electric);
+  transform: scale(0.11);
+  will-change: transform;
+}
+.cursorLabel {
+  color: #fff;
+  font-size: 0.8125rem;
+  line-height: 1.05;
+  text-align: center;
+  opacity: 0;
+  --wdth: 100;
+  --wght: 620;
+}
+
+/* ───────────────────────────── Small screens / touch ───────────────────────────── */
+
+@media (hover: none), (max-width: 900px) {
+  .frame,
+  .cursor {
+    display: none;
+  }
+  .rowMedia {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 10;
+    margin-top: 1.1rem;
+    border-radius: 0.9rem;
+    overflow: hidden;
+    background: var(--c-sky);
+  }
+  .rowSoon {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 0.9rem;
+    color: var(--c-navy);
+  }
+  .rowSoon .soonNum {
+    position: static;
+    font-size: 5.5rem;
+    line-height: 0.8;
+    color: var(--c-canvas);
+    -webkit-text-stroke-width: 2px;
+  }
+  .rowSoon .soonText {
+    position: static;
+    padding-bottom: 0.2rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero {
+    --fs: min(27.4vw, 17.5svh);
+    align-content: start;
+    padding-top: calc(var(--header-h, 4.5rem) + 2.25rem);
+    padding-bottom: 5.5rem;
+  }
+  .title {
+    line-height: 0.86;
+  }
+  .l1 { font-size: 0.97em; }
+  .l2 { font-size: 0.5em; text-align: left; padding: 0.16em 0 0.2em 0.04em; }
+  .l3 { font-size: 0.7em; }
+  .l4 { font-size: 1em; text-align: left; }
+  .tag {
+    vertical-align: 3.1em;
+    margin-left: 0.4em;
+  }
+  .claim {
+    grid-row: 5;
+    justify-self: start;
+    max-width: 16ch;
+    margin: 1.6rem 0 0;
+    font-size: 1.45rem;
+  }
+  .cta {
+    grid-row: 6;
+    padding: 1.4rem 0 0;
+  }
+  .blue {
+    --mfs: min(11.6vw, 6.4svh);
+    padding-top: calc(var(--header-h, 4.5rem) + 1.6rem);
+    padding-bottom: 5rem;
+  }
+  .manifesto {
+    text-indent: 1.4em;
+  }
+  .pause {
+    bottom: calc(100% + 0.6rem);
+  }
+  .work {
+    padding-top: 4.5rem;
+  }
+  .workHead {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.1rem;
+  }
+  .workTitle {
+    font-size: 17.5vw;
+  }
+  .list {
+    --nfs: 17.2vw;
+  }
+  .row,
+  .row[data-align='indent'] {
+    padding: 1rem 0 1.5rem;
+  }
+  .rowHit,
+  .row[data-align='end'] .rowHit {
+    flex-direction: column-reverse;
+    gap: 0.35rem;
+  }
+  .row[data-align='end'] .rowHit {
+    align-items: flex-end;
+  }
+  .rowMeta {
+    display: flex;
+    gap: 0.9rem;
+    padding: 0;
+  }
+  .rowName {
+    white-space: normal;
+    line-height: 0.88;
+  }
+  .row[data-v='1'] .rowName,
+  .row[data-v='3'] .rowName {
+    font-size: 0.74em;
+    line-height: 0.95;
+  }
+  .rowSum {
+    min-height: 0;
+  }
+  .priceStage {
+    --bfs: 30vw;
+    gap: 1.5rem;
+    padding-top: 4rem;
+    padding-bottom: 7rem;
+  }
+  .plans {
+    grid-template-columns: minmax(0, 1fr);
+    border-bottom: 0;
+  }
+  .plan,
+  .plan:first-child {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    padding: 0.9rem 0 1rem;
+    border-left: 0;
+    border-bottom: 1px solid var(--c-line);
+  }
+  .planPrice {
+    font-size: 19vw;
+  }
+  .priceFoot {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .btnBig {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Reduced motion: everything is static and readable in normal flow. */
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    flex-wrap: wrap;
+    flex: 1 1 auto;
+    white-space: normal;
+    padding: 0 var(--pad);
+  }
+  .group {
+    flex-wrap: wrap;
+    flex: 1 1 auto;
+  }
+  .group[data-clone],
+  .pause,
+  .frame,
+  .cursor {
+    display: none;
+  }
+  .mqTop {
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+  }
+  .mqBottom {
+    font-size: clamp(2rem, 5vw, 4rem);
+  }
+  .rowMedia {
+    position: relative;
+    display: block;
+    width: min(100%, 34rem);
+    aspect-ratio: 16 / 10;
+    margin-top: 1.1rem;
+    border-radius: 0.9rem;
+    overflow: hidden;
+  }
+  .row[data-align='end'] .rowMedia {
+    margin-left: auto;
+  }
+  .btn::before,
+  .btnDot,
+  .textLink,
+  .rowHit {
+    transition: none;
+  }
+}
+
+/* Lean of the project names with scroll velocity (set from JS on the list). */
+.rowName {
+  transform: skewX(var(--lean, 0deg));
+}

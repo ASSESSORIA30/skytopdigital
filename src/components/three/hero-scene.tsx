@@ -1,24 +1,25 @@
 'use client';
 
 import { useEffect, useMemo, useRef } from 'react';
-import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { Environment, Lightformer } from '@react-three/drei';
+import { Canvas, useFrame, useLoader, useThree } from '@react-three/fiber';
+import { Environment, Lightformer, MeshTransmissionMaterial } from '@react-three/drei';
 import * as THREE from 'three';
 import { SVGLoader } from 'three/examples/jsm/loaders/SVGLoader.js';
 import { symbolPaths } from '@/components/brand/logo-data';
 
 /**
- * ALTITUD hero: the SkyTop symbol rebuilt as three extruded layers (peak, ribbon, base) floating over
- * a sea of clouds at night. The pieces assemble on load ("fold"), tilt toward the pointer, and on
- * scroll the camera climbs while the layers separate — the "altitude" metaphor.
+ * SKYTOP AERO hero: the SkyTop symbol as three layers of liquid glass floating in a daylight sky.
+ * The glass refracts the sky behind it (transmission), with an iridescent sheen and blue attenuation.
+ * The pieces assemble on load, tilt toward the pointer and spread apart in depth as the visitor scrolls.
  *
- * `progress` (0..1) is the hero scroll progress, written by the parent through a ref (no re-renders).
+ * `progressRef` (0..1) is the hero scroll progress, written by the parent (no re-renders).
  */
-
 export interface HeroSceneProps {
   progressRef: React.RefObject<number>;
   reducedMotion: boolean;
   quality: 'high' | 'low';
+  /** Render one assembled frame and stop (used to produce the static poster). */
+  still?: boolean;
 }
 
 const SVG_CENTER = new THREE.Vector2(476, 485);
@@ -29,16 +30,15 @@ function shapesFrom(d: string) {
   return data.paths.flatMap((p) => SVGLoader.createShapes(p));
 }
 
-/** Extruded geometry, centered on the symbol and converted from SVG (y-down) to 3D (y-up). */
-function useLayerGeometry(d: string, depth: number) {
+function useLayerGeometry(d: string, depth: number, bevel = 9) {
   return useMemo(() => {
     const geo = new THREE.ExtrudeGeometry(shapesFrom(d), {
       depth,
       bevelEnabled: true,
-      bevelThickness: 6,
-      bevelSize: 5,
-      bevelSegments: 4,
-      curveSegments: 24,
+      bevelThickness: bevel,
+      bevelSize: bevel * 0.8,
+      bevelSegments: 8,
+      curveSegments: 32,
     });
     geo.translate(-SVG_CENTER.x, -SVG_CENTER.y, -depth / 2);
     geo.scale(SVG_SCALE, SVG_SCALE, SVG_SCALE);
@@ -46,221 +46,176 @@ function useLayerGeometry(d: string, depth: number) {
     geo.rotateX(Math.PI);
     geo.computeVertexNormals();
     return geo;
-  }, [d, depth]);
+  }, [d, depth, bevel]);
 }
 
-/** Vertical colour ramp baked into vertex colours (keeps the logo's gradients without textures). */
-function applyGradient(geo: THREE.BufferGeometry, top: string, bottom: string) {
-  geo.computeBoundingBox();
-  const box = geo.boundingBox!;
-  const pos = geo.getAttribute('position');
-  const colors = new Float32Array(pos.count * 3);
-  const a = new THREE.Color(top), b = new THREE.Color(bottom), c = new THREE.Color();
-  for (let i = 0; i < pos.count; i++) {
-    const t = (pos.getY(i) - box.min.y) / (box.max.y - box.min.y || 1);
-    c.copy(b).lerp(a, t);
-    colors.set([c.r, c.g, c.b], i * 3);
-  }
-  geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-  return geo;
+/** The daylight sky as a backdrop plane, so the glass has something real to refract. */
+function SkyBackdrop() {
+  const tex = useLoader(THREE.TextureLoader, '/aero/sky.webp');
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const { viewport } = useThree();
+  const v = viewport.getCurrentViewport(undefined, [0, 0, -6]);
+  const aspect = 2560 / 1600;
+  const w = Math.max(v.width, v.height * aspect) * 1.25;
+  return (
+    <mesh position={[0, 0.4, -6]}>
+      <planeGeometry args={[w, w / aspect]} />
+      <meshBasicMaterial map={tex} toneMapped={false} />
+    </mesh>
+  );
 }
 
-function Symbol3D({ progressRef, reducedMotion }: Omit<HeroSceneProps, 'quality'>) {
+function GlassSymbol({ progressRef, reducedMotion, still }: Omit<HeroSceneProps, 'quality'>) {
   const group = useRef<THREE.Group>(null);
   const peak = useRef<THREE.Mesh>(null);
   const ribbon = useRef<THREE.Mesh>(null);
   const core = useRef<THREE.Mesh>(null);
   const base = useRef<THREE.Mesh>(null);
   const born = useRef<number | null>(null);
-  const { pointer } = useThree();
+  const { pointer, invalidate } = useThree();
 
-  const peakGeo = useLayerGeometry(symbolPaths.peak, 70);
-  const ribbonGeo = useLayerGeometry(symbolPaths.ribbon, 46);
-  const coreGeo = useLayerGeometry(symbolPaths.core, 54);
-  const baseGeo = useLayerGeometry(symbolPaths.base, 80);
-  useMemo(() => {
-    applyGradient(peakGeo, '#3CD2FF', '#0784F8');
-    applyGradient(ribbonGeo, '#F6FDFF', '#A6E2FF');
-    applyGradient(coreGeo, '#0A4FA3', '#022A6E');
-    applyGradient(baseGeo, '#05328A', '#011A50');
-  }, [peakGeo, ribbonGeo, coreGeo, baseGeo]);
-
+  const peakGeo = useLayerGeometry(symbolPaths.peak, 64);
+  const ribbonGeo = useLayerGeometry(symbolPaths.ribbon, 40, 7);
+  const coreGeo = useLayerGeometry(symbolPaths.core, 50);
+  const baseGeo = useLayerGeometry(symbolPaths.base, 72);
   useEffect(() => () => [peakGeo, ribbonGeo, coreGeo, baseGeo].forEach((g) => g.dispose()), [peakGeo, ribbonGeo, coreGeo, baseGeo]);
 
-  // Assembled z-positions (front to back: ribbon, peak, core, base) and the "exploded" offsets.
   const layers = useMemo(
     () => [
-      { ref: ribbon, z: 0.32, from: new THREE.Vector3(-2.4, -0.6, 1.6), lift: 0.15 },
-      { ref: peak, z: 0.12, from: new THREE.Vector3(0.4, 2.8, -0.6), lift: 1.1 },
-      { ref: core, z: 0.02, from: new THREE.Vector3(2.6, 0.2, -1.2), lift: -0.2 },
-      { ref: base, z: -0.14, from: new THREE.Vector3(-1.6, -2.6, -1.8), lift: -1.0 },
+      { ref: ribbon, z: 0.34, from: new THREE.Vector3(-2.2, -0.4, 1.4), lift: 0.2 },
+      { ref: peak, z: 0.12, from: new THREE.Vector3(0.5, 2.6, -0.4), lift: 1.0 },
+      { ref: core, z: 0.0, from: new THREE.Vector3(2.4, 0.2, -1), lift: -0.15 },
+      { ref: base, z: -0.16, from: new THREE.Vector3(-1.4, -2.4, -1.6), lift: -0.9 },
     ],
     [],
   );
+
+  useEffect(() => {
+    if (still) invalidate();
+  }, [still, invalidate]);
 
   useFrame((state, delta) => {
     const g = group.current;
     if (!g) return;
     if (born.current === null) born.current = state.clock.elapsedTime;
     const age = state.clock.elapsedTime - born.current;
-    // Assembly: 0 → 1 over ~2.2s, staggered per layer, expo-out.
-    const progress = reducedMotion ? 0 : (progressRef.current ?? 0);
+    const settled = reducedMotion || still;
+    const progress = settled ? 0 : (progressRef.current ?? 0);
     layers.forEach((l, i) => {
       const m = l.ref.current;
       if (!m) return;
-      const t = reducedMotion ? 1 : THREE.MathUtils.clamp((age - 0.15 - i * 0.18) / 1.6, 0, 1);
+      const t = settled ? 1 : THREE.MathUtils.clamp((age - 0.1 - i * 0.16) / 1.7, 0, 1);
       const e = 1 - Math.pow(2, -10 * t);
       const spread = progress * progress;
       m.position.set(
         THREE.MathUtils.lerp(l.from.x, 0, e),
-        THREE.MathUtils.lerp(l.from.y, 0, e) + spread * l.lift * 1.6,
-        THREE.MathUtils.lerp(l.from.z, l.z, e) + spread * (l.z * 6),
+        THREE.MathUtils.lerp(l.from.y, 0, e) + spread * l.lift * 1.5,
+        THREE.MathUtils.lerp(l.from.z, l.z, e) + spread * l.z * 7,
       );
-      m.rotation.z = (1 - e) * (i % 2 ? 0.5 : -0.5);
-      const mat = m.material as THREE.MeshPhysicalMaterial;
-      mat.opacity = Math.min(1, t * 1.4);
+      m.rotation.z = (1 - e) * (i % 2 ? 0.45 : -0.45);
     });
-    if (reducedMotion) return;
-    // Pointer tilt + slow breathing.
-    const k = 1 - Math.pow(0.001, delta);
-    const targetY = pointer.x * 0.35 + Math.sin(age * 0.25) * 0.08 - 0.25;
-    const targetX = -pointer.y * 0.2 + 0.05;
-    g.rotation.y += (targetY - g.rotation.y) * k;
-    g.rotation.x += (targetX - g.rotation.x) * k;
-    g.position.y = Math.sin(age * 0.6) * 0.06 + progress * 0.8;
+    if (settled) {
+      g.rotation.set(0.06, -0.32, 0);
+      return;
+    }
+    const k = 1 - Math.pow(0.002, delta);
+    g.rotation.y += (pointer.x * 0.4 + Math.sin(age * 0.3) * 0.1 - 0.32 - g.rotation.y) * k;
+    g.rotation.x += (-pointer.y * 0.18 + 0.06 - g.rotation.x) * k;
+    g.position.y = Math.sin(age * 0.7) * 0.07 + progress * 0.6;
   });
 
-  const shared = { transparent: true, vertexColors: true } as const;
+  // Liquid glass: transmission with back-face refraction, slight chromatic aberration and an
+  // iridescent film. Tints stay light so the sky reads through; depth comes from attenuation.
+  const glass = {
+    samples: 6,
+    resolution: 512,
+    transmission: 1,
+    roughness: 0.04,
+    thickness: 0.55,
+    ior: 1.4,
+    chromaticAberration: 0.08,
+    anisotropicBlur: 0.12,
+    distortion: 0.15,
+    distortionScale: 0.4,
+    temporalDistortion: 0.05,
+    clearcoat: 1,
+    clearcoatRoughness: 0.05,
+    iridescence: 0.7,
+    iridescenceIOR: 1.3,
+    iridescenceThicknessRange: [150, 480] as [number, number],
+    backside: true,
+    backsideThickness: 0.3,
+  };
   return (
-    <group ref={group} rotation={[0.05, -0.25, 0]} scale={0.84} position-x={0.25}>
+    <group ref={group} scale={0.66}>
       <mesh ref={base} geometry={baseGeo}>
-        <meshPhysicalMaterial {...shared} metalness={0.55} roughness={0.35} clearcoat={0.6} clearcoatRoughness={0.25} />
+        <MeshTransmissionMaterial {...glass} color="#7cb9ff" attenuationColor="#2f7fe0" attenuationDistance={2.2} />
       </mesh>
       <mesh ref={core} geometry={coreGeo}>
-        <meshPhysicalMaterial {...shared} metalness={0.5} roughness={0.3} clearcoat={0.8} />
+        <MeshTransmissionMaterial {...glass} color="#8cc4ff" attenuationColor="#1d6fd8" attenuationDistance={1.8} />
       </mesh>
       <mesh ref={peak} geometry={peakGeo}>
-        <meshPhysicalMaterial {...shared} metalness={0.1} roughness={0.12} clearcoat={1} clearcoatRoughness={0.05} iridescence={0.35} iridescenceIOR={1.3} />
+        <MeshTransmissionMaterial {...glass} color="#d4f1ff" attenuationColor="#31c8ff" attenuationDistance={2.6} />
       </mesh>
       <mesh ref={ribbon} geometry={ribbonGeo}>
-        <meshPhysicalMaterial {...shared} metalness={0} roughness={0.22} sheen={1} sheenColor="#DFF7FF" clearcoat={0.7} emissive="#CDEFFF" emissiveIntensity={0.38} />
+        {/* Frosted white glass for the "S" ribbon, like the white band of the logo. */}
+        <MeshTransmissionMaterial {...glass} samples={10} roughness={0.16} anisotropicBlur={0.14} color="#ffffff" attenuationColor="#ffffff" attenuationDistance={4} iridescence={0.4} />
       </mesh>
     </group>
   );
 }
 
-/** Night cloud sea: a large plane with animated fbm noise, lit from above by a cyan horizon. */
-const cloudShader = {
-  uniforms: { uTime: { value: 0 }, uRise: { value: 0 } },
-  vertexShader: /* glsl */ `
-    varying vec2 vUv; varying vec3 vWorld;
-    void main(){ vUv = uv; vec4 w = modelMatrix * vec4(position,1.0); vWorld = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }
-  `,
-  fragmentShader: /* glsl */ `
-    uniform float uTime; uniform float uRise; varying vec2 vUv; varying vec3 vWorld;
-    float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7))) * 43758.5453); }
-    float noise(vec2 p){ vec2 i=floor(p), f=fract(p); vec2 u=f*f*(3.0-2.0*f);
-      return mix(mix(hash(i),hash(i+vec2(1,0)),u.x), mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),u.x), u.y); }
-    float fbm(vec2 p){ float v=0.0, a=0.5; for(int i=0;i<5;i++){ v+=a*noise(p); p*=2.03; a*=0.5; } return v; }
-    void main(){
-      vec2 p = vWorld.xz * 0.18 + vec2(uTime*0.012, uTime*0.02);
-      float n = fbm(p + fbm(p*1.7 - uTime*0.01));
-      float d = smoothstep(0.38, 0.85, n);
-      float dist = length(vWorld.xz) ;
-      float fade = 1.0 - smoothstep(6.0, 22.0, dist);
-      vec3 deep = vec3(0.016,0.043,0.141);
-      vec3 lit = mix(vec3(0.05,0.16,0.42), vec3(0.62,0.88,1.0), pow(d, 3.0));
-      vec3 col = mix(deep, lit, d);
-      float alpha = d * fade * (1.0 - uRise*0.6);
-      gl_FragColor = vec4(col, alpha);
-    }
-  `,
-};
-
-function CloudSea({ progressRef, reducedMotion }: Omit<HeroSceneProps, 'quality'>) {
-  const mat = useRef<THREE.ShaderMaterial>(null);
-  const uniforms = useMemo(() => THREE.UniformsUtils.clone(cloudShader.uniforms), []);
+/** A few small glass droplets in orbit: depth cues for the "spatial" feeling. */
+function Droplets({ count, reducedMotion }: { count: number; reducedMotion: boolean }) {
+  const refs = useRef<THREE.Mesh[]>([]);
+  const seeds = useMemo(
+    () => Array.from({ length: count }, (_, i) => ({ r: 2.1 + (i % 3) * 0.55, s: 0.06 + (i % 4) * 0.035, a: (i / count) * Math.PI * 2, y: ((i * 37) % 10) / 10 - 0.5, sp: 0.08 + (i % 5) * 0.02 })),
+    [count],
+  );
   useFrame((state) => {
-    if (!mat.current) return;
-    if (!reducedMotion) mat.current.uniforms.uTime!.value = state.clock.elapsedTime;
-    mat.current.uniforms.uRise!.value = progressRef.current ?? 0;
+    const t = reducedMotion ? 0 : state.clock.elapsedTime;
+    refs.current.forEach((m, i) => {
+      const s = seeds[i]!;
+      const a = s.a + t * s.sp;
+      m.position.set(Math.cos(a) * s.r, s.y * 2 + Math.sin(t * 0.6 + i) * 0.08, Math.sin(a) * s.r * 0.5 - 0.6);
+    });
   });
   return (
-    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -2.3, 0]}>
-      <planeGeometry args={[60, 60, 1, 1]} />
-      <shaderMaterial ref={mat} uniforms={uniforms} vertexShader={cloudShader.vertexShader} fragmentShader={cloudShader.fragmentShader} transparent depthWrite={false} />
-    </mesh>
+    <>
+      {seeds.map((s, i) => (
+        <mesh key={i} ref={(m) => { if (m) refs.current[i] = m; }} scale={s.s}>
+          <sphereGeometry args={[1, 32, 32]} />
+          <meshPhysicalMaterial transmission={1} roughness={0.02} thickness={0.6} ior={1.33} iridescence={0.6} color="#e6f6ff" />
+        </mesh>
+      ))}
+    </>
   );
 }
 
-/** Deterministic PRNG (mulberry32): the same sky on every render, and pure for React. */
-function mulberry32(seed: number) {
-  return () => {
-    seed |= 0;
-    seed = (seed + 0x6d2b79f5) | 0;
-    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-function Stars({ count }: { count: number }) {
-  const geo = useMemo(() => {
-    const rand = mulberry32(20261201);
-    const g = new THREE.BufferGeometry();
-    const p = new Float32Array(count * 3);
-    for (let i = 0; i < count; i++) {
-      const r = 18 + rand() * 12;
-      const th = rand() * Math.PI * 2;
-      const ph = rand() * Math.PI * 0.45;
-      p.set([r * Math.sin(ph) * Math.cos(th), r * Math.cos(ph) - 2, r * Math.sin(ph) * Math.sin(th) - 6], i * 3);
-    }
-    g.setAttribute('position', new THREE.BufferAttribute(p, 3));
-    return g;
-  }, [count]);
-  useEffect(() => () => geo.dispose(), [geo]);
-  return (
-    <points geometry={geo}>
-      <pointsMaterial size={0.06} sizeAttenuation color="#CFEFFF" transparent opacity={0.75} depthWrite={false} />
-    </points>
-  );
-}
-
-function CameraRig({ progressRef, reducedMotion }: Omit<HeroSceneProps, 'quality'>) {
-  useFrame(({ camera }, delta) => {
-    const p = reducedMotion ? 0 : (progressRef.current ?? 0);
-    const k = 1 - Math.pow(0.0005, delta);
-    // Climb: the camera rises above the symbol and tilts down as the visitor scrolls.
-    camera.position.y += (0.2 + p * 3.2 - camera.position.y) * k;
-    camera.position.z += (6.4 - p * 1.2 - camera.position.z) * k;
-    camera.lookAt(0, p * 1.4, 0);
-  });
-  return null;
-}
-
-export default function HeroScene({ progressRef, reducedMotion, quality }: HeroSceneProps) {
+export default function HeroScene({ progressRef, reducedMotion, quality, still }: HeroSceneProps) {
   return (
     <Canvas
       dpr={quality === 'high' ? [1, 1.75] : [1, 1.25]}
-      camera={{ position: [0, 0.2, 6.4], fov: 38, near: 0.1, far: 100 }}
-      gl={{ antialias: quality === 'high', alpha: true, powerPreference: 'high-performance' }}
-      frameloop={reducedMotion ? 'demand' : 'always'}
+      camera={{ position: [0, 0.1, 6.2], fov: 36, near: 0.1, far: 50 }}
+      gl={{ antialias: true, alpha: false, powerPreference: 'high-performance', preserveDrawingBuffer: Boolean(still), toneMapping: THREE.NeutralToneMapping, toneMappingExposure: 1 }}
+      frameloop={reducedMotion || still ? 'demand' : 'always'}
       aria-hidden
     >
-      <fog attach="fog" args={['#040b24', 9, 30]} />
-      <ambientLight intensity={0.25} />
-      <directionalLight position={[3, 5, 4]} intensity={1.6} color="#dff6ff" />
-      <pointLight position={[-4, -1, 3]} intensity={18} color="#31c8ff" distance={12} />
-      <pointLight position={[3.5, -2.5, 2]} intensity={10} color="#2e9bff" distance={10} />
-      <Environment resolution={128} frames={1}>
-        <Lightformer form="rect" intensity={3} color="#9adffe" position={[0, 4, -3]} scale={[10, 1.4, 1]} />
-        <Lightformer form="rect" intensity={1.6} color="#0085f4" position={[-5, 0, 2]} rotation-y={Math.PI / 2} scale={[6, 2, 1]} />
-        <Lightformer form="ring" intensity={2} color="#ffffff" position={[4, 2, 3]} scale={1.6} />
+      <ambientLight intensity={0.6} />
+      <directionalLight position={[4, 6, 5]} intensity={2.2} color="#ffffff" />
+      <directionalLight position={[-5, -2, 3]} intensity={0.8} color="#9adfff" />
+      <Environment resolution={256} frames={1}>
+        {/* Daylight studio: a bright sky dome strip, a cool fill and a warm sun spot for reflections. */}
+        <Lightformer form="rect" intensity={6} color="#ffffff" position={[0, 5, -2]} rotation-x={Math.PI / 2} scale={[12, 6, 1]} />
+        <Lightformer form="rect" intensity={2.2} color="#9adfff" position={[-6, 1, 1]} rotation-y={Math.PI / 2} scale={[8, 3, 1]} />
+        <Lightformer form="rect" intensity={1.6} color="#0085f4" position={[6, -1, 0]} rotation-y={-Math.PI / 2} scale={[6, 2, 1]} />
+        <Lightformer form="circle" intensity={6} color="#fff6e0" position={[3, 4, 4]} scale={1.2} />
       </Environment>
-      <CameraRig progressRef={progressRef} reducedMotion={reducedMotion} />
-      <Symbol3D progressRef={progressRef} reducedMotion={reducedMotion} />
-      <CloudSea progressRef={progressRef} reducedMotion={reducedMotion} />
-      <Stars count={quality === 'high' ? 1400 : 500} />
+      <SkyBackdrop />
+      <group position={[quality === 'high' ? 1.55 : 0, -0.05, 0]}>
+        <GlassSymbol progressRef={progressRef} reducedMotion={reducedMotion} still={still} />
+        <Droplets count={quality === 'high' ? 9 : 5} reducedMotion={reducedMotion || Boolean(still)} />
+      </group>
     </Canvas>
   );
 }

@@ -1,13 +1,33 @@
 {
   "meta": {
-    "title": "SkyTopDigital · Webs premium, CRM y agentes IA por cuota mensual",
+    "title": "SkyTopDigital · Webs premium, CRM e IA por suscripción desde 39 €/mes",
     "description": "Diseñamos webs premium, CRM y software a medida, automatizaciones y agentes de IA. Por una cuota mensual desde 39 €/mes sin IVA y sin cuota de alta en los planes web."
   },
   "hero": {
-    "display": "Más arriba.",
-    "sub": "Webs premium, CRM, automatizaciones y agentes de IA por cuota mensual.",
-    "lead": "Diseñamos y programamos las herramientas digitales que hacen crecer tu negocio, y las mantenemos cada mes. Los planes web no tienen cuota de alta.",
-    "scroll": "Desplázate para subir"
+    "line1": "Tu negocio,",
+    "line2": "a otra altitud.",
+    "lead": "Webs premium, CRM, automatizaciones y agentes de IA, diseñados y mantenidos por un solo equipo.",
+    "priceFrom": "Suscripción desde",
+    "price": "39 €",
+    "perMonth": "/mes",
+    "priceNote": "Sin cuota de alta en los planes web. Precios sin IVA.",
+    "labPill": "Nuevo: prueba nuestras soluciones en el SkyTop Lab",
+    "labCta": "Explora el SkyTop Lab",
+    "scroll": "Desplázate",
+    "mock": {
+      "demo": "Demo",
+      "webTitle": "Web Signature",
+      "webHeadline": "Diseño que se nota",
+      "phoneName": "Asistente IA",
+      "chat1": "¡Hola! Quería reservar mesa para el sábado.",
+      "chat2": "Perfecto. ¿Para cuántas personas y a qué hora?",
+      "chat3": "Somos 4, a las 21 h.",
+      "typing": "escribiendo…",
+      "dashTitle": "Pipeline",
+      "dashValue": "Oportunidades",
+      "toast": "Propuesta aceptada",
+      "toastSub": "Contratación iniciada automáticamente"
+    }
   },
   "ascent": {
     "title": "Todo lo que tu negocio necesita en internet, hecho por el mismo equipo.",
@@ -18,10 +38,22 @@
     "title": "Pagas cada mes lo que usas, no una factura grande el primer día.",
     "lead": "La cuota incluye el diseño, el desarrollo, el alojamiento, el mantenimiento y unas horas de cambios cada mes. Cada plan tiene límites claros para que sepas siempre qué incluye.",
     "facts": [
-      { "value": "0 €", "label": "de cuota de alta en los planes web" },
-      { "value": "39 €", "label": "al mes, el plan web más pequeño, sin IVA" },
-      { "value": "24", "label": "meses de permanencia en los planes web estándar" },
-      { "value": "1–6 h", "label": "de cambios incluidos cada mes, según el plan" }
+      {
+        "value": "0 €",
+        "label": "de cuota de alta en los planes web"
+      },
+      {
+        "value": "39 €",
+        "label": "al mes, el plan web más pequeño, sin IVA"
+      },
+      {
+        "value": "24",
+        "label": "meses de permanencia en los planes web estándar"
+      },
+      {
+        "value": "1–6 h",
+        "label": "de cambios incluidos cada mes, según el plan"
+      }
     ]
   },
   "work": {

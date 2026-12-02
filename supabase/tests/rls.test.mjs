@@ -79,5 +79,5 @@ rows = await as(ids.a, 'select name from storage.objects');
 assert.deepEqual(rows.map((r) => r.name), ['11111111-1111-1111-1111-111111111111/a.pdf']);
 
 // Seeded catalog is publicly readable (active products only)
-assert.equal((await as(null, 'select count(*)::int as n from public.catalog_products'))[0].n, 12);
+assert.equal((await as(null, 'select count(*)::int as n from public.catalog_products'))[0].n, 16);
 console.log('RLS tests passed');

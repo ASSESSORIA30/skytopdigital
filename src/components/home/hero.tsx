@@ -7,8 +7,8 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { Link } from '@/i18n/navigation';
-import { SkySymbol } from '@/components/brand/symbol';
 import { useReducedMotion } from '@/components/motion/use-reduced-motion';
+import { BrowserWindow, ChatScreen, DashCard, MiniSite, Phone, Toast } from '@/components/aero/mockups';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -29,49 +29,68 @@ function canUseWebGL() {
   }
 }
 
+/**
+ * SKYTOP AERO hero. Daylight sky, the symbol in liquid glass (WebGL on capable desktops, a pre-rendered
+ * poster elsewhere), and floating glass interfaces that show what we build: a website, an AI chat on a
+ * phone, a sales dashboard and an automation notification. They respond to the pointer in depth and
+ * spread apart as the visitor scrolls.
+ */
 export function Hero() {
   const t = useTranslations('home.hero');
   const tm = useTranslations('common.motion');
   const tc = useTranslations('common.cta');
   const reduced = useReducedMotion();
   const root = useRef<HTMLElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
   const progress = useRef(0);
-  const [scene, setScene] = useState<null | 'high' | 'low'>(null);
+  const [scene, setScene] = useState(false);
   const [ready, setReady] = useState(false);
   const [paused, setPaused] = useState(false);
 
-  // Load the 3D scene after the page is interactive, only if WebGL is available and data saving is off.
   useEffect(() => {
     const nav = navigator as Navigator & { connection?: { saveData?: boolean }; deviceMemory?: number };
-    // The real-time scene is reserved for capable devices: large screens with a hardware GPU.
-    // Phones, data-saver and software renderers keep the static symbol (fast LCP, low CPU).
-    if (nav.connection?.saveData || !canUseWebGL() || window.matchMedia('(max-width: 767px)').matches) return;
-    const low = (nav.deviceMemory ?? 8) < 4 || (navigator.hardwareConcurrency ?? 8) < 4;
-    const start = () => setScene(low ? 'low' : 'high');
+    if (nav.connection?.saveData || window.matchMedia('(max-width: 1023px)').matches) return;
+    if ((nav.deviceMemory ?? 8) < 4 || (navigator.hardwareConcurrency ?? 8) < 4 || !canUseWebGL()) return;
+    const start = () => setScene(true);
     const hasIdle = 'requestIdleCallback' in window;
-    const id = hasIdle ? window.requestIdleCallback(start, { timeout: 1200 }) : window.setTimeout(start, 600);
+    const id = hasIdle ? window.requestIdleCallback(start, { timeout: 1500 }) : window.setTimeout(start, 700);
     return () => (hasIdle ? window.cancelIdleCallback(id) : window.clearTimeout(id));
   }, []);
 
   useEffect(() => {
     if (!scene) return;
-    const id = window.setTimeout(() => setReady(true), 250);
+    const id = window.setTimeout(() => setReady(true), 600);
     return () => window.clearTimeout(id);
   }, [scene]);
+
+  // Pointer parallax for the floating interfaces (depth set per element with data-depth).
+  useEffect(() => {
+    if (reduced) return;
+    const el = stage.current;
+    if (!el) return;
+    const items = Array.from(el.querySelectorAll<HTMLElement>('[data-depth]'));
+    const setters = items.map((it) => ({ x: gsap.quickTo(it, 'x', { duration: 1.2, ease: 'power3.out' }), y: gsap.quickTo(it, 'y', { duration: 1.2, ease: 'power3.out' }), d: Number(it.dataset.depth) }));
+    const onMove = (e: PointerEvent) => {
+      const nx = e.clientX / window.innerWidth - 0.5;
+      const ny = e.clientY / window.innerHeight - 0.5;
+      setters.forEach((s) => {
+        s.x(nx * s.d * 40);
+        s.y(ny * s.d * 28);
+      });
+    };
+    window.addEventListener('pointermove', onMove, { passive: true });
+    return () => window.removeEventListener('pointermove', onMove);
+  }, [reduced]);
 
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
       mm.add('(prefers-reduced-motion: no-preference)', () => {
-        // One orchestrated moment: the headline expands from condensed to wide, like a horizon opening.
-        const chars = gsap.utils.toArray<HTMLElement>('[data-char]');
-        gsap.fromTo(
-          chars,
-          { '--w': 62, opacity: 0, yPercent: 40 },
-          { '--w': 125, opacity: 1, yPercent: 0, duration: 1.6, ease: 'expo.out', stagger: 0.05, delay: 0.15 },
-        );
-        gsap.from('[data-hero-fade]', { opacity: 0, y: 24, duration: 1, ease: 'power3.out', stagger: 0.12, delay: 0.7 });
-        // Scroll: drive the 3D climb and lift the copy away.
+        const intro = gsap.timeline({ defaults: { ease: 'expo.out' } });
+        intro
+          .from('[data-hero-line]', { yPercent: 110, opacity: 0, duration: 1.4, stagger: 0.12 }, 0.1)
+          .from('[data-hero-fade]', { y: 24, opacity: 0, duration: 1.1, stagger: 0.08 }, 0.5)
+          .from('[data-depth]', { y: 80, opacity: 0, scale: 0.92, duration: 1.6, stagger: 0.12 }, 0.35);
         ScrollTrigger.create({
           trigger: root.current,
           start: 'top top',
@@ -81,74 +100,109 @@ export function Hero() {
             progress.current = self.progress;
           },
         });
-        gsap.to('[data-hero-copy]', {
-          yPercent: -30,
-          opacity: 0,
-          ease: 'none',
-          scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom 30%', scrub: true },
+        // Spatial exit: interfaces spread apart in depth while the copy rises.
+        gsap.utils.toArray<HTMLElement>('[data-spread]').forEach((el) => {
+          const [sx = 0, sy = 0] = (el.dataset.spread ?? '0,0').split(',').map(Number);
+          gsap.to(el, { xPercent: sx, yPercent: sy, rotate: sx / 12, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true } });
         });
+        gsap.to('[data-hero-copy]', { yPercent: -18, opacity: 0.2, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom 20%', scrub: true } });
       });
       return () => mm.revert();
     },
     { scope: root },
   );
 
-  const display = t('display');
+  const chat = [
+    { me: true, text: t('mock.chat1') },
+    { me: false, text: t('mock.chat2') },
+    { me: true, text: t('mock.chat3') },
+  ];
 
   return (
-    <section ref={root} className="relative isolate flex min-h-[100svh] flex-col overflow-hidden pt-[var(--header-h)]" aria-labelledby="hero-title">
-      {/* Horizon glow: the only light source, sits behind the clouds. */}
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-[18%] -z-10 mx-auto h-[38vh] max-w-6xl rounded-[50%] bg-electric/25 blur-[120px]" />
-
-      {/* Static symbol: instant paint, and the permanent fallback (no WebGL / reduced data / reduced motion before load). */}
-      <div aria-hidden className={`absolute inset-0 -z-10 flex items-start justify-center pt-[18vh] transition-opacity duration-1000 md:items-center md:pt-0 ${ready ? 'opacity-0' : 'opacity-100'}`}>
-        <div className="md:translate-x-[18vw]"><SkySymbol className="symbol-drift h-[44vmin] w-[44vmin] opacity-90 drop-shadow-[0_30px_80px_rgba(0,133,244,0.35)]" /></div>
+    <section ref={root} className="relative isolate min-h-[100svh] overflow-hidden" aria-labelledby="hero-title">
+      {/* Daylight sky (instant paint) + poster of the glass symbol for phones and non-WebGL devices. */}
+      <div aria-hidden className="sky-backdrop absolute inset-0 -z-20" />
+      <div aria-hidden className={`absolute inset-0 -z-10 transition-opacity duration-[1400ms] ${ready ? 'opacity-0' : 'opacity-100'}`}>
+        <picture>
+          <source media="(min-width: 1024px)" srcSet="/aero/hero-glass.webp" />
+          <img src="/aero/hero-glass-mobile.webp" alt="" className="h-full w-full object-cover object-[70%_40%] lg:object-center" fetchPriority="high" />
+        </picture>
       </div>
       {scene ? (
-        <div aria-hidden className={`absolute inset-0 -z-10 transition-opacity duration-1000 md:left-[22%] ${ready ? 'opacity-100' : 'opacity-0'}`}>
-          <HeroScene progressRef={progress} reducedMotion={reduced || paused} quality={scene} />
+        <div aria-hidden className={`absolute inset-0 -z-10 transition-opacity duration-[1400ms] ${ready ? 'opacity-100' : 'opacity-0'}`}>
+          <HeroScene progressRef={progress} reducedMotion={reduced || paused} quality="high" />
         </div>
       ) : null}
+      {/* Soft light veil behind the copy for legibility over the sky. */}
+      <div aria-hidden className="pointer-events-none absolute inset-y-0 left-0 -z-10 w-full bg-linear-to-r from-white/75 via-white/35 to-transparent lg:w-[62%]" />
 
-      <div data-hero-copy className="container-site relative flex flex-1 flex-col justify-end pb-[12vh] md:justify-center md:pb-0">
-        <h1 id="hero-title">
-          <span className="sr-only">{display} </span>
-          <span aria-hidden className="block font-extrabold leading-[0.86] tracking-[-0.02em] text-ice [font-size:var(--text-display)]">
-            {display.split(' ').map((word, wi, words) => (
-              <span key={wi} className="inline-block whitespace-nowrap">
-                {word.split('').map((c, i) => (
-                  <span key={i} data-char className="inline-block [font-variation-settings:'wdth'_var(--w,125)]">
-                    {c}
-                  </span>
-                ))}
-                {wi < words.length - 1 ? '\u00a0' : null}
+      <div className="container-site grid min-h-[100svh] items-center gap-10 pb-16 pt-28 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:pt-24">
+        <div data-hero-copy className="relative z-10 max-w-2xl">
+          <Link data-hero-fade href="/lab" className="glass-soft inline-flex items-center gap-2 rounded-full py-1.5 pl-1.5 pr-4 text-sm text-ink-soft hover:text-ink">
+            <span className="rounded-full bg-action px-2.5 py-0.5 text-xs font-medium text-white">Lab</span>
+            {t('labPill')}
+          </Link>
+          <h1 id="hero-title" className="mt-7 text-ink">
+            <span className="block overflow-hidden pb-[0.06em]">
+              <span data-hero-line className="block font-light tracking-[-0.035em] [font-size:clamp(2.9rem,1.2rem+6.4vw,7.6rem)] [line-height:0.95]">
+                {t('line1')}
               </span>
-            ))}
-          </span>
-          <span data-hero-fade className="wdth-semi mt-6 block max-w-[30ch] text-xl font-medium leading-snug text-cyan-200 md:text-2xl">
-            {t('sub')}
-          </span>
-        </h1>
-        <p data-hero-fade className="mt-6 max-w-[52ch] text-lg text-mist">
-          {t('lead')}
-        </p>
-        <div data-hero-fade className="mt-9 flex flex-wrap items-center gap-3">
-          <Link href="/configurador" className="rounded-full bg-action px-7 py-4 font-medium text-white transition-colors hover:bg-action-hover">
-            {tc('configure')}
-          </Link>
-          <Link href="/plans" className="rounded-full border border-line-strong px-7 py-4 font-medium text-ice transition-colors hover:border-cyan hover:text-cyan">
-            {tc('seePlans')}
-          </Link>
+            </span>
+            <span className="block overflow-hidden pb-[0.08em]">
+              <span data-hero-line className="block font-semibold tracking-[-0.04em] text-navy [font-size:clamp(2.9rem,1.2rem+6.4vw,7.6rem)] [line-height:0.95]">
+                {t('line2')}
+              </span>
+            </span>
+          </h1>
+          <p data-hero-fade className="mt-7 max-w-[44ch] text-lg leading-relaxed text-ink-soft md:text-xl">{t('lead')}</p>
+
+          <div data-hero-fade className="glass glass-rim mt-8 inline-flex flex-wrap items-end gap-x-4 gap-y-1 rounded-3xl px-6 py-4">
+            <span className="w-full text-sm text-ink-soft">{t('priceFrom')}</span>
+            <span className="tabular text-5xl font-semibold tracking-tight text-ink md:text-6xl">
+              {t('price')}
+              <span className="text-2xl font-normal text-ink-soft">{t('perMonth')}</span>
+            </span>
+            <span className="max-w-[20ch] pb-2 text-xs leading-snug text-ink-faint">{t('priceNote')}</span>
+          </div>
+
+          <div data-hero-fade className="mt-8 flex flex-wrap items-center gap-3">
+            <Link href="/configurador" className="rounded-full bg-action px-7 py-4 font-medium text-white shadow-[0_14px_30px_-12px_rgb(0_112_224/0.8)] transition-colors hover:bg-action-hover">
+              {tc('configure')}
+            </Link>
+            <Link href="/lab" className="glass-soft rounded-full px-7 py-4 font-medium text-ink transition-colors hover:bg-white/80">
+              {t('labCta')}
+            </Link>
+          </div>
+        </div>
+
+        {/* Floating interfaces. Purely illustrative, hidden from assistive tech. */}
+        <div ref={stage} aria-hidden className="relative h-[30rem] lg:h-[40rem]">
+          <div data-depth="0.6" data-spread="-30,-25" className="absolute left-0 top-0 w-[70%] max-w-[22rem] lg:left-[-10%] lg:top-[2%] lg:w-[46%]">
+            <BrowserWindow url="studio.demo">
+              <MiniSite headline={t('mock.webHeadline')} />
+            </BrowserWindow>
+          </div>
+          <div data-depth="1.4" data-spread="25,-10" className="absolute right-0 top-[22%] w-[10.5rem] md:w-[12rem] lg:right-[-4%] lg:top-[34%]">
+            <Phone className="aero-float">
+              <ChatScreen name={t('mock.phoneName')} messages={chat} typing={t('mock.typing')} demo={t('mock.demo')} />
+            </Phone>
+          </div>
+          <div data-depth="1" data-spread="-20,30" className="absolute bottom-0 left-[2%] w-[14rem] md:w-[15rem] lg:bottom-[2%] lg:left-[-4%]">
+            <DashCard title={t('mock.dashTitle')} label={t('mock.dashValue')} value="128" demo={t('mock.demo')} />
+          </div>
+          <div data-depth="1.8" data-spread="35,40" className="absolute bottom-[8%] right-[30%] hidden md:block lg:bottom-[0%] lg:right-[14%]">
+            <Toast title={t('mock.toast')} sub={t('mock.toastSub')} />
+          </div>
         </div>
       </div>
 
-      <div className="container-site relative flex items-center justify-between pb-6 text-sm text-mist-600">
+      <div className="container-site absolute inset-x-0 bottom-5 flex items-center justify-between text-sm text-ink-faint">
         <span aria-hidden className="flex items-center gap-3">
-          <span className="block h-10 w-px origin-top animate-pulse bg-linear-to-b from-cyan to-transparent" />
+          <span className="block h-9 w-[1.5px] animate-pulse rounded bg-linear-to-b from-action to-transparent" />
           {t('scroll')}
         </span>
         {scene && !reduced ? (
-          <button type="button" onClick={() => setPaused((p) => !p)} className="rounded-full border border-line px-3 py-1.5 text-xs text-mist hover:text-ice" aria-pressed={paused}>
+          <button type="button" onClick={() => setPaused((p) => !p)} className="glass-soft rounded-full px-3 py-1.5 text-xs text-ink-soft hover:text-ink" aria-pressed={paused}>
             {paused ? tm('play') : tm('pause')}
           </button>
         ) : null}

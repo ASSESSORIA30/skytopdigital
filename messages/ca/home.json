@@ -1,13 +1,33 @@
 {
   "meta": {
-    "title": "SkyTopDigital · Webs premium, CRM i agents IA per quota mensual",
+    "title": "SkyTopDigital · Webs premium, CRM i IA per subscripció des de 39 €/mes",
     "description": "Dissenyem webs premium, CRM i software a mida, automatitzacions i agents d’IA. Per una quota mensual des de 39 €/mes sense IVA i sense quota d’alta als plans web."
   },
   "hero": {
-    "display": "Més amunt.",
-    "sub": "Webs premium, CRM, automatitzacions i agents d’IA per quota mensual.",
-    "lead": "Dissenyem i programem les eines digitals que fan créixer el teu negoci, i les mantenim cada mes. Els plans web no tenen quota d’alta.",
-    "scroll": "Desplaça’t per pujar"
+    "line1": "El teu negoci,",
+    "line2": "a una altra altitud.",
+    "lead": "Webs premium, CRM, automatitzacions i agents d’IA, dissenyats i mantinguts per un sol equip.",
+    "priceFrom": "Subscripció des de",
+    "price": "39 €",
+    "perMonth": "/mes",
+    "priceNote": "Sense quota d’alta als plans web. Preus sense IVA.",
+    "labPill": "Nou: prova les nostres solucions al SkyTop Lab",
+    "labCta": "Explora el SkyTop Lab",
+    "scroll": "Desplaça’t",
+    "mock": {
+      "demo": "Demo",
+      "webTitle": "Web Signature",
+      "webHeadline": "Disseny que es nota",
+      "phoneName": "Assistent IA",
+      "chat1": "Hola! Voldria reservar taula per dissabte.",
+      "chat2": "Perfecte. Per a quantes persones i a quina hora?",
+      "chat3": "Som 4, a les 21 h.",
+      "typing": "escrivint…",
+      "dashTitle": "Pipeline",
+      "dashValue": "Oportunitats",
+      "toast": "Proposta acceptada",
+      "toastSub": "Contractació iniciada automàticament"
+    }
   },
   "ascent": {
     "title": "Tot el que el teu negoci necessita a internet, fet pel mateix equip.",
@@ -18,10 +38,22 @@
     "title": "Pagues cada mes el que fas servir, no una factura gran el primer dia.",
     "lead": "La quota inclou el disseny, el desenvolupament, l’allotjament, el manteniment i unes hores de canvis cada mes. Cada pla té límits clars perquè sàpigues sempre què inclou.",
     "facts": [
-      { "value": "0 €", "label": "de quota d’alta als plans web" },
-      { "value": "39 €", "label": "al mes, el pla web més petit, sense IVA" },
-      { "value": "24", "label": "mesos de permanència als plans web estàndard" },
-      { "value": "1–6 h", "label": "de canvis inclosos cada mes, segons el pla" }
+      {
+        "value": "0 €",
+        "label": "de quota d’alta als plans web"
+      },
+      {
+        "value": "39 €",
+        "label": "al mes, el pla web més petit, sense IVA"
+      },
+      {
+        "value": "24",
+        "label": "mesos de permanència als plans web estàndard"
+      },
+      {
+        "value": "1–6 h",
+        "label": "de canvis inclosos cada mes, segons el pla"
+      }
     ]
   },
   "work": {

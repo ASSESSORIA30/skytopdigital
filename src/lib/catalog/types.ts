@@ -43,6 +43,8 @@ export const productSchema = z.object({
   excludes: z.array(z.string()).default([]),
   requiresCustomQuote: z.boolean().default(false),
   highlight: z.boolean().default(false),
+  /** Price proposed by the team but not yet validated by the owner (shown as such in the admin). */
+  provisional: z.boolean().default(false),
   active: z.boolean().default(true),
   sort: z.number().int().default(0),
   stripePriceId: z.string().nullable().default(null),

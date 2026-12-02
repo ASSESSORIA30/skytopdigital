@@ -2,7 +2,7 @@
   "skip": "Salta al contingut",
   "nav": {
     "label": "Navegació principal",
-    "services": "Serveis",
+    "services": "Solucions",
     "work": "Projectes",
     "plans": "Plans",
     "insights": "Insights",
@@ -13,7 +13,10 @@
     "close": "Tanca el menú",
     "clientArea": "Àrea de clients",
     "language": "Idioma",
-    "switchTo": "Llegeix en castellà"
+    "switchTo": "Llegeix en castellà",
+    "lab": "SkyTop Lab",
+    "priceChip": "Des de 39 €/mes",
+    "home": "Inici"
   },
   "footer": {
     "tagline": "Webs premium, CRM a mida, automatitzacions i agents d’IA per quota mensual.",

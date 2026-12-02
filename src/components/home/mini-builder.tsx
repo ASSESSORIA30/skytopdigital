@@ -36,7 +36,7 @@ export function MiniBuilder({ catalog }: { catalog: Catalog }) {
               return (
                 <label key={id} className="cursor-pointer">
                   <input type="radio" name="mini-web" value={id} checked={web === id} onChange={() => setWeb(id)} className="peer sr-only" />
-                  <span className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line-strong px-5 text-sm transition-colors peer-checked:border-cyan peer-checked:bg-cyan/10 peer-checked:text-ice peer-focus-visible:outline-2 peer-focus-visible:outline-cyan">
+                  <span className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white/70 px-5 text-sm text-ink shadow-[0_0_0_1px_rgb(10_26_58/0.08)] transition-all peer-checked:bg-white peer-checked:shadow-[0_0_0_2px_var(--color-action),0_8px_20px_-10px_rgb(0_112_224/0.6)] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-action">
                     {p.name[locale]} <span className="tabular text-mist">{formatEuros(p.monthlyPriceCents, locale)}</span>
                   </span>
                 </label>
@@ -53,7 +53,7 @@ export function MiniBuilder({ catalog }: { catalog: Catalog }) {
               return (
                 <label key={id} className="cursor-pointer">
                   <input type="checkbox" checked={extras.includes(id)} onChange={() => toggle(id)} className="peer sr-only" />
-                  <span className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line-strong px-5 text-sm transition-colors peer-checked:border-electric peer-checked:bg-electric/15 peer-checked:text-ice peer-focus-visible:outline-2 peer-focus-visible:outline-cyan">
+                  <span className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white/70 px-5 text-sm text-ink shadow-[0_0_0_1px_rgb(10_26_58/0.08)] transition-all peer-checked:bg-action peer-checked:text-white peer-checked:[&_.tabular]:text-white/80 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-action">
                     {p.name[locale]}{' '}
                     <span className="tabular text-mist">
                       {p.priceIsFrom ? `${tp('from')} ` : ''}
@@ -66,9 +66,9 @@ export function MiniBuilder({ catalog }: { catalog: Catalog }) {
           </div>
         </fieldset>
       </div>
-      <div className="rounded-2xl border border-line bg-night-800/60 p-7">
+      <div className="glass glass-rim rounded-[2rem] p-7">
         <p className="text-sm text-mist" id="mini-total-label">{t('total')}</p>
-        <p className="wdth-expanded tabular mt-2 text-6xl font-bold tracking-tight" aria-live="polite" aria-labelledby="mini-total-label">
+        <p className="tabular mt-2 text-6xl font-semibold tracking-tight text-navy" aria-live="polite" aria-labelledby="mini-total-label">
           {quote.indicative ? <span className="mr-2 align-middle text-xl font-normal text-mist">{tp('from')}</span> : null}
           {formatEuros(quote.netCents, locale)}
           <span className="text-xl font-normal text-mist">{tp('perMonth')}</span>

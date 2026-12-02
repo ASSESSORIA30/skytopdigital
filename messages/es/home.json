@@ -29,14 +29,9 @@
       "toastSub": "Contratación iniciada automáticamente"
     }
   },
-  "ascent": {
-    "title": "Todo lo que tu negocio necesita en internet, hecho por el mismo equipo.",
-    "lead": "Empezamos por la web y, cuando hace falta, conectamos el CRM, las automatizaciones y los agentes de IA. Cada pieza funciona sola y todavía mejor junta.",
-    "includes": "Incluye"
-  },
   "model": {
-    "title": "Pagas cada mes lo que usas, no una factura grande el primer día.",
-    "lead": "La cuota incluye el diseño, el desarrollo, el alojamiento, el mantenimiento y unas horas de cambios cada mes. Cada plan tiene límites claros para que sepas siempre qué incluye.",
+    "title": "Una cuota mensual. Sin pagar miles de euros de entrada.",
+    "lead": "La cuota incluye diseño, desarrollo, alojamiento, mantenimiento y horas de cambios cada mes. Cada plan tiene límites claros.",
     "facts": [
       {
         "value": "0 €",
@@ -54,11 +49,15 @@
         "value": "1–6 h",
         "label": "de cambios incluidos cada mes, según el plan"
       }
-    ]
+    ],
+    "plansCta": "Compara los planes"
   },
   "work": {
     "title": "Proyectos",
-    "lead": "Webs, CRM y proyectos de IA que hemos construido o estamos construyendo. Cuando los datos son internos, los mostramos con datos ficticios."
+    "lead": "Webs, CRM y proyectos de IA que hemos construido o estamos construyendo. Cuando los datos son internos, lo mostramos con datos ficticios.",
+    "prev": "Proyecto anterior",
+    "next": "Proyecto siguiente",
+    "open": "Abre el proyecto"
   },
   "builder": {
     "title": "Dinos qué necesitas. El precio lo ves al momento.",
@@ -76,5 +75,22 @@
     "title": "Hablemos.",
     "lead": "Cuéntanos dónde está tu negocio hoy y adónde lo quieres llevar. Te responderemos con una propuesta concreta.",
     "contact": "Escríbenos"
+  },
+  "solutions": {
+    "title": "Catorce soluciones. Un solo equipo.",
+    "lead": "Las webs premium son nuestro oficio principal. A su alrededor conectamos el software, la IA y las automatizaciones que tu negocio necesita.",
+    "configure": "Configúralo",
+    "demo": "Prueba la demo",
+    "previewLabel": "Vista previa"
+  },
+  "macbook": {
+    "title": "Webs que se notan desde el primer segundo.",
+    "lead": "Dirección de arte, movimiento y rendimiento. Diseñamos cada web a medida y la mantenemos cada mes dentro de la cuota.",
+    "cta": "Descubre las webs premium"
+  },
+  "lab": {
+    "title": "Pruébalo antes de pedirlo.",
+    "lead": "En el SkyTop Lab puedes usar demostraciones reales de CRM, dashboards, agentes de IA, tiendas, reservas y automatizaciones, con datos ficticios.",
+    "cta": "Entra en el SkyTop Lab"
   }
 }

@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
-import { services } from '@/content/services';
 import { projects } from '@/content/projects';
 import { categoryLabels } from '@/content/insights';
 import { loadPublicCatalog } from '@/lib/catalog/load';
@@ -10,7 +9,10 @@ import { formatEuros } from '@/lib/pricing/engine';
 import { listPosts } from '@/lib/insights';
 import { pageMetadata } from '@/lib/seo';
 import { Hero } from '@/components/home/hero';
-import { AscentMotion } from '@/components/home/ascent';
+import { SolutionsExplorer } from '@/components/home/solutions-explorer';
+import { MacbookScroll } from '@/components/home/macbook-scroll';
+import { GlassCarousel } from '@/components/work/glass-carousel';
+import { ChatScreen, DashCard, Phone, Toast } from '@/components/aero/mockups';
 import { MiniBuilder } from '@/components/home/mini-builder';
 import { ProjectCover } from '@/components/work/project-cover';
 
@@ -27,159 +29,139 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
   const tc = await getTranslations('common');
   const catalog = await loadPublicCatalog();
   const posts = (await listPosts(locale)).slice(0, 3);
-  const product = (id: string) => catalog.products.find((p) => p.id === id);
   const facts = t.raw('model.facts') as { value: string; label: string }[];
+
+  const items = projects.map((p) => ({
+    id: p.slug,
+    title: p.name,
+    subtitle: p.service[locale],
+    badge: tc(`status.${p.status}`),
+    media: <ProjectCover project={p} className="aspect-[16/10] w-full" />,
+    href: (
+      <Link href={{ pathname: '/projectes/[slug]', params: { slug: p.slug } }} className="inline-flex rounded-full bg-action px-4 py-2 text-sm font-medium text-white hover:bg-action-hover">
+        {t('work.open')}<span className="sr-only">: {p.name}</span>
+      </Link>
+    ),
+  }));
 
   return (
     <>
       <Hero />
 
-      {/* The ascent: four layers of one system, in priority order. */}
-      <section aria-labelledby="ascent-title" className="relative py-28 md:py-40">
+      {/* Solutions: editorial index with a live glass preview. */}
+      <section aria-labelledby="solutions-title" className="relative py-28 md:py-36">
         <div className="container-site">
-          <div className="max-w-4xl">
-            <h2 id="ascent-title" className="wdth-semi font-semibold tracking-tight [font-size:var(--text-headline)] [line-height:var(--text-headline--line-height)]">
-              {t('ascent.title')}
+          <div className="mb-16 grid gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-end">
+            <h2 id="solutions-title" className="font-light tracking-[-0.035em] text-ink [font-size:var(--text-headline)] [line-height:var(--text-headline--line-height)]">
+              {t('solutions.title')}
             </h2>
-            <p className="mt-6 max-w-[60ch] text-lg text-mist">{t('ascent.lead')}</p>
+            <p className="max-w-[52ch] text-lg text-ink-soft">{t('solutions.lead')}</p>
           </div>
+          <SolutionsExplorer />
         </div>
-        <AscentMotion>
-          <div className="container-site mt-20 space-y-24 md:mt-32 md:space-y-40 md:pl-16">
-            {services.map((s) => {
-              const first = product(s.productIds[0]!);
-              return (
-                <article key={s.key} data-layer className="grid gap-8 border-t border-line pt-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-16">
-                  <div>
-                    <h3
-                      data-layer-name
-                      className="font-extrabold leading-[0.85] tracking-[-0.03em] text-ice [font-variation-settings:'wdth'_var(--w,125)]"
-                      // Size the giant word so even the longest name fits the viewport at full width.
-                      style={{ fontSize: `min(10rem, calc((100vw - 9rem) / ${(s.short[locale].length * 0.82).toFixed(2)}))` }}
-                    >
-                      {s.short[locale]}
-                    </h3>
-                    <p data-layer-detail className="wdth-semi mt-6 max-w-[26ch] text-2xl font-medium leading-snug text-cyan-200 md:text-3xl">
-                      {s.headline[locale]}
-                    </p>
-                  </div>
-                  <div className="lg:pt-6">
-                    <p data-layer-detail className="text-mist">{s.intro[locale]}</p>
-                    <p data-layer-detail className="mt-8 text-sm text-mist-600">{t('ascent.includes')}</p>
-                    <ul data-layer-detail className="mt-2 divide-y divide-line border-y border-line">
-                      {s.builds[locale].map((b) => (
-                        <li key={b.title} className="py-3">{b.title}</li>
-                      ))}
-                    </ul>
-                    <div data-layer-detail className="mt-8 flex flex-wrap items-center justify-between gap-4">
-                      {first ? (
-                        <p className="tabular text-lg">
-                          <span className="text-mist">{tc('price.from')} </span>
-                          <span className="font-semibold">{formatEuros(first.monthlyPriceCents, locale)}</span>
-                          <span className="text-mist">{tc('price.perMonth')} · {tc('price.noVat')}</span>
-                        </p>
-                      ) : null}
-                      <Link
-                        href={{ pathname: '/serveis/[slug]', params: { slug: s.slug[locale] } }}
-                        className="rounded-full border border-line-strong px-5 py-2.5 text-sm hover:border-cyan hover:text-cyan"
-                      >
-                        {tc('cta.explore')}
-                        <span className="sr-only">: {s.name[locale]}</span>
-                      </Link>
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        </AscentMotion>
       </section>
 
-      {/* Subscription model: real terms, not marketing statistics. */}
-      <section aria-labelledby="model-title" className="blueprint relative border-y border-line bg-night-950/60 py-28 md:py-36">
-        <div className="container-site">
-          <h2 id="model-title" className="wdth-semi max-w-5xl font-semibold tracking-tight [font-size:var(--text-headline)] [line-height:var(--text-headline--line-height)]">
-            {t('model.title')}
-          </h2>
-          <p className="mt-6 max-w-[62ch] text-lg text-mist">{t('model.lead')}</p>
-          <dl className="mt-16 grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
-            {facts.map((f) => (
-              <div key={f.label} className="flex flex-col-reverse justify-end bg-night-900 p-7">
-                <dt className="mt-3 text-mist">{f.label}</dt>
-                <dd className="wdth-expanded tabular text-5xl font-bold tracking-tight text-ice">{f.value}</dd>
+      <MacbookScroll />
+
+      {/* Subscription model: a glass "instrument" with the real terms around the price. */}
+      <section aria-labelledby="model-title" className="relative py-28 md:py-36">
+        <div className="container-site grid items-center gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+          <div>
+            <h2 id="model-title" className="font-light tracking-[-0.035em] text-ink [font-size:var(--text-headline)] [line-height:var(--text-headline--line-height)]">{t('model.title')}</h2>
+            <p className="mt-6 max-w-[54ch] text-lg text-ink-soft">{t('model.lead')}</p>
+            <Link href="/plans" className="mt-9 inline-flex rounded-full bg-action px-6 py-3.5 font-medium text-white hover:bg-action-hover">{t('model.plansCta')}</Link>
+          </div>
+          <div className="sky-backdrop relative aspect-square overflow-hidden rounded-[2.5rem] shadow-[var(--shadow-float)] sm:aspect-[5/4]">
+            <div aria-hidden className="absolute inset-0 bg-linear-to-t from-white/50 to-transparent" />
+            <div className="glass glass-rim absolute left-1/2 top-1/2 grid aspect-square w-[46%] -translate-x-1/2 -translate-y-1/2 place-items-center !rounded-full text-center">
+              <div>
+                <p className="text-sm text-ink-soft">{tc('price.from')}</p>
+                <p className="tabular font-semibold tracking-tight text-navy [font-size:clamp(2.4rem,1rem+5vw,4.5rem)] [line-height:1]">39 €</p>
+                <p className="text-sm text-ink-soft">{tc('price.perMonth').replace('/', '')} · {tc('price.noVat')}</p>
               </div>
-            ))}
-          </dl>
-          <Link href="/plans" className="mt-10 inline-flex rounded-full bg-action px-6 py-3.5 font-medium text-white hover:bg-action-hover">
-            {tc('cta.seePlans')}
-          </Link>
-        </div>
-      </section>
-
-      {/* Work */}
-      <section aria-labelledby="work-title" className="py-28 md:py-40">
-        <div className="container-site">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <div>
-              <h2 id="work-title" className="wdth-expanded font-bold tracking-tight [font-size:var(--text-headline)] [line-height:var(--text-headline--line-height)]">
-                {t('work.title')}
-              </h2>
-              <p className="mt-4 max-w-[56ch] text-mist">{t('work.lead')}</p>
             </div>
-            <Link href="/projectes" className="rounded-full border border-line-strong px-5 py-2.5 text-sm hover:border-cyan hover:text-cyan">
-              {tc('cta.seeWork')}
-            </Link>
+            <dl className="contents">
+              {facts.slice(0, 4).map((f, i) => {
+                const pos = ['left-[5%] top-[7%]', 'right-[5%] top-[12%]', 'left-[6%] bottom-[9%]', 'right-[5%] bottom-[6%]'][i];
+                return (
+                  <div key={f.label} className={`glass-soft absolute ${pos} flex w-[38%] max-w-[13rem] flex-col-reverse rounded-2xl p-3.5 sm:p-4`}>
+                    <dt className="text-xs leading-snug text-ink-soft sm:text-sm">{f.label}</dt>
+                    <dd className="tabular text-xl font-semibold tracking-tight text-ink sm:text-2xl">{f.value}</dd>
+                  </div>
+                );
+              })}
+            </dl>
           </div>
-          <ul className="mt-14 grid gap-x-6 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
-            {projects.map((p, i) => (
-              <li key={p.slug} className={i % 3 === 1 ? 'lg:translate-y-16' : undefined}>
-                <Link href={{ pathname: '/projectes/[slug]', params: { slug: p.slug } }} className="group block">
-                  <div className="overflow-hidden rounded-xl border border-line">
-                    <ProjectCover project={p} className="aspect-[10/7] w-full transition-transform duration-700 ease-[var(--ease-altitude)] group-hover:scale-[1.04]" />
-                  </div>
-                  <div className="mt-4 flex items-start justify-between gap-4">
-                    <div>
-                      <h3 className="wdth-semi text-xl font-semibold">{p.name}</h3>
-                      <p className="text-sm text-mist">{p.service[locale]}</p>
-                    </div>
-                    <span className="shrink-0 rounded-full border border-line-strong px-2.5 py-0.5 text-xs text-mist">{tc(`status.${p.status}`)}</span>
-                  </div>
-                </Link>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 
-      {/* SENYAL: live price teaser */}
-      <section aria-labelledby="builder-title" className="relative overflow-hidden border-t border-line py-28 md:py-36">
-        <div aria-hidden className="blueprint-fine absolute inset-0 -z-10 [mask-image:radial-gradient(70%_60%_at_70%_50%,black,transparent)]" />
+      {/* Work: visionOS-style glass carousel. */}
+      <section aria-labelledby="work-title" className="relative overflow-hidden bg-linear-to-b from-canvas via-sky-50 to-canvas py-28 md:py-36">
         <div className="container-site">
-          <h2 id="builder-title" className="wdth-semi max-w-4xl font-semibold tracking-tight [font-size:var(--text-headline)] [line-height:var(--text-headline--line-height)]">
-            {t('builder.title')}
-          </h2>
-          <p className="mb-14 mt-6 max-w-[60ch] text-lg text-mist">{t('builder.lead')}</p>
-          <MiniBuilder catalog={catalog} />
+          <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <h2 id="work-title" className="font-light tracking-[-0.035em] text-ink [font-size:var(--text-headline)] [line-height:var(--text-headline--line-height)]">{t('work.title')}</h2>
+              <p className="mt-4 max-w-[56ch] text-ink-soft">{t('work.lead')}</p>
+            </div>
+            <Link href="/projectes" className="glass-soft rounded-full px-5 py-2.5 text-sm font-medium text-ink hover:bg-white">{tc('cta.seeWork')}</Link>
+          </div>
+          <GlassCarousel items={items} label={t('work.title')} />
+        </div>
+      </section>
+
+      {/* Lab teaser */}
+      <section aria-labelledby="lab-title" className="py-28 md:py-36">
+        <div className="container-site">
+          <div className="sky-backdrop relative overflow-hidden rounded-[2.5rem] px-6 py-16 shadow-[var(--shadow-float)] md:px-14 md:py-20">
+            <div aria-hidden className="absolute inset-0 bg-linear-to-r from-white/80 via-white/40 to-transparent" />
+            <div className="relative grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+              <div>
+                <h2 id="lab-title" className="font-light tracking-[-0.035em] text-ink [font-size:var(--text-headline)] [line-height:var(--text-headline--line-height)]">{t('lab.title')}</h2>
+                <p className="mt-6 max-w-[48ch] text-lg text-ink-soft">{t('lab.lead')}</p>
+                <Link href="/lab" className="mt-8 inline-flex rounded-full bg-action px-6 py-3.5 font-medium text-white hover:bg-action-hover">{t('lab.cta')}</Link>
+              </div>
+              <div aria-hidden className="relative h-80 [perspective:1400px]">
+                <DashCard className="absolute left-[4%] top-2 w-60 [transform:rotateY(18deg)_rotateX(4deg)]" title="CRM" label="Pipeline" value="24" demo="Demo" />
+                <div className="absolute right-0 top-0 w-48 [transform:rotateY(-16deg)]">
+                  <Phone><ChatScreen name="Agent IA" demo="Demo" messages={[{ me: true, text: locale === 'ca' ? 'Voldria un pressupost' : 'Quería un presupuesto' }, { me: false, text: locale === 'ca' ? 'Et faig tres preguntes i te’l preparo.' : 'Te hago tres preguntas y te lo preparo.' }]} /></Phone>
+                </div>
+                <Toast className="absolute bottom-[-1.5rem] left-0 max-w-[62%]" title={locale === 'ca' ? 'Reserva confirmada' : 'Reserva confirmada'} sub={locale === 'ca' ? 'Dijous, 17:00 · dades fictícies' : 'Jueves, 17:00 · datos ficticios'} />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SENYAL: live price teaser in a glass instrument panel. */}
+      <section aria-labelledby="builder-title" className="relative py-28 md:py-36">
+        <div className="container-site">
+          <div className="mb-12 grid gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-end">
+            <h2 id="builder-title" className="font-light tracking-[-0.035em] text-ink [font-size:var(--text-headline)] [line-height:var(--text-headline--line-height)]">{t('builder.title')}</h2>
+            <p className="max-w-[52ch] text-lg text-ink-soft">{t('builder.lead')}</p>
+          </div>
+          <div className="glass-tint glass-rim rounded-[2.5rem] p-6 md:p-10">
+            <MiniBuilder catalog={catalog} />
+          </div>
         </div>
       </section>
 
       {/* Insights */}
       {posts.length ? (
-        <section aria-labelledby="insights-title" className="border-t border-line py-28">
+        <section aria-labelledby="insights-title" className="py-24">
           <div className="container-site">
             <div className="flex flex-wrap items-end justify-between gap-6">
               <div>
-                <h2 id="insights-title" className="wdth-expanded text-5xl font-bold tracking-tight md:text-6xl">{t('insights.title')}</h2>
+                <h2 id="insights-title" className="text-5xl font-light tracking-[-0.035em] text-ink md:text-6xl">{t('insights.title')}</h2>
                 <p className="mt-3 text-mist">{t('insights.lead')}</p>
               </div>
-              <Link href="/insights" className="rounded-full border border-line-strong px-5 py-2.5 text-sm hover:border-cyan hover:text-cyan">{t('insights.all')}</Link>
+              <Link href="/insights" className="glass-soft rounded-full px-5 py-2.5 text-sm font-medium text-ink hover:bg-white">{t('insights.all')}</Link>
             </div>
             <ul className="mt-12 divide-y divide-line border-y border-line">
               {posts.map((p) => (
                 <li key={p.slug}>
                   <Link href={{ pathname: '/insights/[slug]', params: { slug: p.slug } }} className="group grid gap-2 py-7 md:grid-cols-[12rem_1fr_auto] md:items-baseline md:gap-8">
                     <span className="text-sm text-cyan">{categoryLabels[p.category][locale]}</span>
-                    <span className="wdth-semi text-2xl font-semibold tracking-tight group-hover:text-cyan-200">{p.title}</span>
+                    <span className="text-2xl font-normal tracking-tight text-ink group-hover:text-electric-ink">{p.title}</span>
                     <time dateTime={p.publishedAt} className="text-sm text-mist-600">{new Date(p.publishedAt).toLocaleDateString(locale === 'ca' ? 'ca-ES' : 'es-ES', { day: 'numeric', month: 'long', year: 'numeric' })}</time>
                   </Link>
                 </li>
@@ -189,17 +171,18 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         </section>
       ) : null}
 
-      {/* Final call */}
-      <section aria-labelledby="final-title" className="relative overflow-hidden border-t border-line py-32 md:py-48">
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 -bottom-40 -z-10 mx-auto h-80 max-w-5xl rounded-[50%] bg-electric/20 blur-[120px]" />
-        <div className="container-site text-center">
-          <h2 id="final-title" className="wdth-expanded font-extrabold tracking-[-0.03em] [font-size:var(--text-display)] [line-height:var(--text-display--line-height)]">
-            {t('final.title')}
-          </h2>
-          <p className="mx-auto mt-8 max-w-[50ch] text-lg text-mist">{t('final.lead')}</p>
-          <div className="mt-10 flex flex-wrap justify-center gap-3">
-            <Link href="/configurador" className="rounded-full bg-action px-7 py-4 font-medium text-white hover:bg-action-hover">{tc('cta.configure')}</Link>
-            <Link href="/contacte" className="rounded-full border border-line-strong px-7 py-4 font-medium hover:border-cyan hover:text-cyan">{t('final.contact')}</Link>
+      {/* Final call over the sky. */}
+      <section aria-labelledby="final-title" className="relative isolate overflow-hidden py-32 md:py-44">
+        <div aria-hidden className="sky-backdrop absolute inset-0 -z-10" />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-b from-canvas via-white/30 to-white/60" />
+        <div className="container-site">
+          <div className="glass glass-rim mx-auto max-w-4xl rounded-[2.5rem] px-6 py-14 text-center md:px-16 md:py-20">
+            <h2 id="final-title" className="font-light tracking-[-0.045em] text-navy [font-size:clamp(3.5rem,2rem+6vw,8rem)] [line-height:0.9]">{t('final.title')}</h2>
+            <p className="mx-auto mt-7 max-w-[46ch] text-lg text-ink-soft">{t('final.lead')}</p>
+            <div className="mt-10 flex flex-wrap justify-center gap-3">
+              <Link href="/configurador" className="rounded-full bg-action px-7 py-4 font-medium text-white shadow-[0_14px_30px_-12px_rgb(0_112_224/0.8)] hover:bg-action-hover">{tc('cta.configure')}</Link>
+              <Link href="/contacte" className="glass-soft rounded-full px-7 py-4 font-medium text-ink hover:bg-white">{t('final.contact')}</Link>
+            </div>
           </div>
         </div>
       </section>

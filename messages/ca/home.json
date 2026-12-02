@@ -29,14 +29,9 @@
       "toastSub": "Contractació iniciada automàticament"
     }
   },
-  "ascent": {
-    "title": "Tot el que el teu negoci necessita a internet, fet pel mateix equip.",
-    "lead": "Comencem per la web i, quan cal, hi connectem el CRM, les automatitzacions i els agents d’IA. Cada peça funciona sola i encara millor junta.",
-    "includes": "Inclou"
-  },
   "model": {
-    "title": "Pagues cada mes el que fas servir, no una factura gran el primer dia.",
-    "lead": "La quota inclou el disseny, el desenvolupament, l’allotjament, el manteniment i unes hores de canvis cada mes. Cada pla té límits clars perquè sàpigues sempre què inclou.",
+    "title": "Una quota mensual. Sense pagar milers d’euros d’entrada.",
+    "lead": "La quota inclou disseny, desenvolupament, allotjament, manteniment i hores de canvis cada mes. Cada pla té límits clars.",
     "facts": [
       {
         "value": "0 €",
@@ -54,11 +49,15 @@
         "value": "1–6 h",
         "label": "de canvis inclosos cada mes, segons el pla"
       }
-    ]
+    ],
+    "plansCta": "Compara els plans"
   },
   "work": {
     "title": "Projectes",
-    "lead": "Webs, CRM i projectes d’IA que hem construït o estem construint. Quan les dades són internes, les mostrem amb dades fictícies."
+    "lead": "Webs, CRM i projectes d’IA que hem construït o estem construint. Quan les dades són internes, ho mostrem amb dades fictícies.",
+    "prev": "Projecte anterior",
+    "next": "Projecte següent",
+    "open": "Obre el projecte"
   },
   "builder": {
     "title": "Digues què necessites. El preu el veus al moment.",
@@ -76,5 +75,22 @@
     "title": "Parlem.",
     "lead": "Explica’ns on és el teu negoci avui i on el vols portar. Et respondrem amb una proposta concreta.",
     "contact": "Escriu-nos"
+  },
+  "solutions": {
+    "title": "Catorze solucions. Un sol equip.",
+    "lead": "Les webs premium són el nostre ofici principal. Al seu voltant hi connectem el software, la IA i les automatitzacions que el teu negoci necessita.",
+    "configure": "Configura-ho",
+    "demo": "Prova la demo",
+    "previewLabel": "Vista prèvia"
+  },
+  "macbook": {
+    "title": "Webs que es noten des del primer segon.",
+    "lead": "Direcció d’art, moviment i rendiment. Dissenyem cada web a mida i la mantenim cada mes dins de la quota.",
+    "cta": "Descobreix les webs premium"
+  },
+  "lab": {
+    "title": "Prova-ho abans de demanar-ho.",
+    "lead": "Al SkyTop Lab pots fer servir demostracions reals de CRM, dashboards, agents d’IA, botigues, reserves i automatitzacions, amb dades fictícies.",
+    "cta": "Entra al SkyTop Lab"
   }
 }

@@ -1,6 +1,6 @@
 import type { Project } from '@/content/projects';
 
-const HUES = { cyan: '#31c8ff', electric: '#0085f4', ice: '#9adffe' } as const;
+const HUES = { cyan: '#0a9fe0', electric: '#0070e0', ice: '#3aa0ff' } as const;
 
 /**
  * Generated cover art for portfolio cards. No screenshots are shown until the owner approves them;
@@ -11,7 +11,10 @@ export function ProjectCover({ project, className }: { project: Project; classNa
   const seed = [...project.slug].reduce((a, ch) => a + ch.charCodeAt(0), 0);
   return (
     <svg viewBox="0 0 800 560" className={className} aria-hidden preserveAspectRatio="xMidYMid slice">
-      <rect width="800" height="560" fill="#071538" />
+      <defs>
+        <linearGradient id={`pc-${project.slug}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#bfe3ff" /><stop offset="0.6" stopColor="#eef7ff" /><stop offset="1" stopColor="#ffffff" /></linearGradient>
+      </defs>
+      <rect width="800" height="560" fill={`url(#pc-${project.slug})`} />
       {project.cover.pattern === 'strata' &&
         Array.from({ length: 14 }, (_, i) => {
           const y = 120 + i * 30 + ((seed * (i + 3)) % 18);
@@ -19,8 +22,8 @@ export function ProjectCover({ project, className }: { project: Project; classNa
         })}
       {project.cover.pattern === 'grid' && (
         <>
-          {Array.from({ length: 11 }, (_, i) => <line key={`v${i}`} x1={i * 80} y1="0" x2={i * 80} y2="560" stroke="#a9b8d6" strokeOpacity=".08" />)}
-          {Array.from({ length: 8 }, (_, i) => <line key={`h${i}`} x1="0" y1={i * 80} x2="800" y2={i * 80} stroke="#a9b8d6" strokeOpacity=".08" />)}
+          {Array.from({ length: 11 }, (_, i) => <line key={`v${i}`} x1={i * 80} y1="0" x2={i * 80} y2="560" stroke="#0a1a3a" strokeOpacity=".06" />)}
+          {Array.from({ length: 8 }, (_, i) => <line key={`h${i}`} x1="0" y1={i * 80} x2="800" y2={i * 80} stroke="#0a1a3a" strokeOpacity=".06" />)}
           {Array.from({ length: 6 }, (_, i) => (
             <rect key={i} x={120 + i * 96} y={420 - ((seed * (i + 1)) % 220) - 60} width="56" height={((seed * (i + 1)) % 220) + 60} fill={c} fillOpacity={0.15 + i * 0.1} rx="4" />
           ))}

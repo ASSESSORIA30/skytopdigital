@@ -148,8 +148,9 @@
   .wght-light { font-weight: 300; }
 
   /* Width axis of Archivo: expanded for display, condensed for dense data. */
-  .wdth-expanded { font-variation-settings: 'wdth' 125; }
-  .wdth-semi { font-variation-settings: 'wdth' 112; }
+  /* Aero editorial: the former wide display styles become light, tightly tracked editorial type. */
+  .wdth-expanded { font-variation-settings: 'wdth' 100; font-weight: 300 !important; letter-spacing: -0.035em; }
+  .wdth-semi { font-variation-settings: 'wdth' 100; letter-spacing: -0.02em; }
   .wdth-normal { font-variation-settings: 'wdth' 100; }
   .wdth-condensed { font-variation-settings: 'wdth' 75; }
   .tabular { font-variant-numeric: tabular-nums; }

@@ -53,7 +53,7 @@ function Plate({ project, soon, variant, onEnergy }: { project: ProtoProject; so
   const shell = [
     'bg-[#0a4fd0] text-white shadow-[0_60px_120px_-60px_rgb(0_50_170/0.8)]',
     'bg-white text-ink shadow-[0_0_0_1px_rgb(10_26_58/0.06),0_60px_120px_-70px_rgb(0_60_160/0.45)]',
-    'bg-white/35 text-ink shadow-[inset_0_0_0_1px_rgb(255_255_255/0.8),0_60px_120px_-70px_rgb(0_60_160/0.4)] backdrop-blur-2xl backdrop-saturate-150',
+    'bg-white/60 text-ink shadow-[inset_0_0_0_1px_rgb(255_255_255/0.8),0_60px_120px_-70px_rgb(0_60_160/0.4)] lg:bg-white/35 lg:backdrop-blur-2xl lg:backdrop-saturate-150',
   ][variant];
   return (
     <article
@@ -226,7 +226,7 @@ export function FlowPrototype({ copy, plans, projects }: ProtoProps) {
                 </Link>
               </Magnetic>
               <Magnetic strength={0.25}>
-                <a href="#flow-work" className="inline-flex items-center rounded-full bg-white/70 px-7 py-[1.1rem] font-medium text-ink shadow-[inset_0_0_0_1px_rgb(10_26_58/0.08)] backdrop-blur-md transition-colors hover:bg-white">{copy.ctaWork}</a>
+                <a href="#flow-work" className="inline-flex items-center rounded-full bg-white/70 px-7 py-[1.1rem] font-medium text-ink shadow-[inset_0_0_0_1px_rgb(10_26_58/0.08)] transition-colors hover:bg-white md:backdrop-blur-md">{copy.ctaWork}</a>
               </Magnetic>
             </div>
           </div>
@@ -248,7 +248,7 @@ export function FlowPrototype({ copy, plans, projects }: ProtoProps) {
           <h2 id="flow-services" className="mb-10 text-[0.72rem] font-medium uppercase tracking-[0.16em] text-ink-soft">{copy.servicesTitle}</h2>
           <ol className="grid gap-4 md:grid-cols-3">
             {copy.services.map((s, i) => (
-              <li key={s.name} className="flow-service rounded-[1.75rem] bg-white/45 p-7 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.85),0_40px_80px_-60px_rgb(0_60_160/0.5)] backdrop-blur-xl backdrop-saturate-150 md:p-9">
+              <li key={s.name} className="flow-service rounded-[1.75rem] bg-white/70 p-7 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.85),0_40px_80px_-60px_rgb(0_60_160/0.5)] md:bg-white/45 md:backdrop-blur-xl md:backdrop-saturate-150 md:p-9">
                 <span className="tabular text-sm font-medium text-electric-ink">0{i + 1}</span>
                 <h3 className="mt-16 text-[1.7rem] font-medium leading-[1.05] tracking-[-0.03em] text-navy md:mt-28 md:text-[2rem]">{s.name}</h3>
                 <p className="mt-4 text-ink-soft">{s.text}</p>

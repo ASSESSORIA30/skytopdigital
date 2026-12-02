@@ -21,7 +21,7 @@ export function CrmDemo({ locale }: { locale: Locale }) {
   const stages = locale === 'ca' ? ['Nou contacte', 'Qualificat', 'Proposta', 'Negociació', 'Guanyat'] : ['Nuevo contacto', 'Cualificado', 'Propuesta', 'Negociación', 'Ganado'];
   const counts = [9, 6, 4, 2, 3];
   return (
-    <figure className="overflow-hidden rounded-xl border border-line-strong bg-night-950">
+    <figure className="glass glass-rim overflow-hidden rounded-[1.6rem]">
       <div className="flex items-center gap-2 border-b border-line px-4 py-3">
         <span className="h-2.5 w-2.5 rounded-full bg-line-strong" /><span className="h-2.5 w-2.5 rounded-full bg-line-strong" /><span className="h-2.5 w-2.5 rounded-full bg-line-strong" />
         <span className="ml-3 text-xs text-mist-600">crm.demo</span>
@@ -67,7 +67,7 @@ export function AiDemo({ locale }: { locale: Locale }) {
           { me: false, t: 'Te lo puedo preparar. ¿Me dices la potencia contratada y si tienes una factura reciente a mano? Si lo prefieres, te paso con una persona del equipo.' },
         ];
   return (
-    <figure className="mx-auto max-w-xl rounded-xl border border-line-strong bg-night-950 p-5">
+    <figure className="glass glass-rim mx-auto max-w-xl rounded-[1.6rem] p-5">
       <ul className="space-y-3">
         {msgs.map((m, i) => (
           <li key={i} className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm ${m.me ? 'ml-auto bg-action text-white' : 'bg-night-800 text-ice'}`}>{m.t}</li>

@@ -21,11 +21,11 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
     <>
       <PageIntro title={t('title')} lead={t('lead')} />
       <div className="container-site grid gap-16 py-20 lg:grid-cols-[1.4fr_1fr]">
-        <section aria-labelledby="form-title">
-          <h2 id="form-title" className="wdth-semi mb-8 text-3xl font-semibold">{t('formTitle')}</h2>
+        <section aria-labelledby="form-title" className="glass glass-rim rounded-[2rem] p-6 md:p-10">
+          <h2 id="form-title" className="mb-8 text-3xl font-light tracking-tight text-ink">{t('formTitle')}</h2>
           <ContactForm />
         </section>
-        <aside className="self-start rounded-2xl border border-line p-8 lg:sticky lg:top-[calc(var(--header-h)+2rem)]">
+        <aside className="sky-backdrop self-start overflow-hidden rounded-[2rem] p-8 shadow-[var(--shadow-float)] lg:sticky lg:top-[calc(var(--header-h)+2rem)]">
           <h2 className="text-xl font-semibold">{t('configureTitle')}</h2>
           <p className="mt-2 text-mist">{t('configureText')}</p>
           <Link href="/configurador" className="mt-6 inline-flex rounded-full bg-action px-6 py-3 font-medium text-white hover:bg-action-hover">{tc('cta.configure')}</Link>

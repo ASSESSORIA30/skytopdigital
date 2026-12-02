@@ -86,7 +86,7 @@ export function Header() {
           if (r) bar.current!.style.setProperty('--mx', `${e.clientX - r.left}px`);
         }}
         className={`glass glass-rim pointer-events-auto relative flex w-full items-center justify-between gap-3 overflow-hidden rounded-full pl-3 pr-2 transition-[max-width,height,box-shadow] duration-500 ease-[var(--ease-altitude)] ${
-          scrolled ? 'h-14 max-w-5xl' : 'h-16 max-w-6xl'
+          scrolled ? 'h-14 max-w-6xl' : 'h-16 max-w-7xl'
         }`}
       >
         {/* Cursor light travelling along the bar. */}
@@ -112,7 +112,7 @@ export function Header() {
                   onFocus={() => setHover(i)}
                   onBlur={() => setHover(null)}
                   style={{ transform: `scale(${scaleFor(i)})` }}
-                  className={`relative block origin-bottom rounded-full px-3.5 py-2 text-[0.95rem] transition-[transform,color,background-color] duration-300 ease-[var(--ease-altitude)] xl:px-4 ${
+                  className={`relative block origin-bottom whitespace-nowrap rounded-full px-3 py-2 text-[0.95rem] transition-[transform,color,background-color] duration-300 ease-[var(--ease-altitude)] xl:px-4 ${
                     isActive(item.href) ? 'bg-white/80 font-medium text-ink shadow-[0_1px_0_rgb(255_255_255)_inset,0_4px_14px_-6px_rgb(0_60_140/0.35)]' : 'text-ink-soft hover:text-ink'
                   }`}
                 >
@@ -124,9 +124,9 @@ export function Header() {
         </nav>
 
         <div className="relative flex items-center gap-1.5">
-          <span className="mr-1 hidden rounded-full bg-sky-100/80 px-3 py-1 text-xs font-medium text-electric-ink xl:inline">{t('priceChip')}</span>
+          <span className="mr-1 hidden whitespace-nowrap rounded-full bg-sky-100/80 px-3 py-1 text-xs font-medium text-electric-ink 2xl:inline">{t('priceChip')}</span>
           {languageLink}
-          <Link href="/configurador" className="hidden h-10 items-center rounded-full bg-action px-5 text-sm font-medium text-white shadow-[0_8px_20px_-8px_rgb(0_112_224/0.8)] transition-colors hover:bg-action-hover sm:inline-flex">
+          <Link href="/configurador" className="hidden h-10 items-center whitespace-nowrap rounded-full bg-action px-5 text-sm font-medium text-white shadow-[0_8px_20px_-8px_rgb(0_112_224/0.8)] transition-colors hover:bg-action-hover sm:inline-flex">
             {t('cta')}
           </Link>
           <button

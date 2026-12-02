@@ -4,7 +4,7 @@ import { useId, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 
-const input = 'mt-2 w-full rounded-lg border border-line-strong bg-night-950 px-4 py-3 text-ice placeholder:text-mist-600 focus:border-cyan focus:outline-none aria-[invalid=true]:border-danger';
+const input = 'mt-2 w-full rounded-xl border border-line-strong bg-white/80 px-4 py-3 text-ice placeholder:text-mist-600 focus:border-cyan focus:outline-none aria-[invalid=true]:border-danger';
 
 /** Contact form. Reuses the lead endpoint (no products selected) so every contact lands in the CRM. */
 export function ContactForm() {

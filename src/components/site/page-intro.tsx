@@ -5,7 +5,7 @@ export function PageIntro({ eyebrow, title, lead, children }: { eyebrow?: ReactN
   return (
     <header className="relative isolate overflow-hidden pt-[calc(var(--header-h)+5rem)] pb-16 md:pb-24 md:pt-[calc(var(--header-h)+8rem)]">
       <div aria-hidden className="sky-backdrop absolute inset-0 -z-20" />
-      <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-b from-white/10 via-white/40 to-canvas" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-b from-transparent via-white/20 to-canvas" />
       <div className="container-site relative">
         {eyebrow ? <div className="mb-6 text-sm font-medium text-electric-ink">{eyebrow}</div> : null}
         <h1 className="max-w-5xl font-light tracking-[-0.04em] text-ink [font-size:var(--text-headline)] [line-height:var(--text-headline--line-height)]">{title}</h1>

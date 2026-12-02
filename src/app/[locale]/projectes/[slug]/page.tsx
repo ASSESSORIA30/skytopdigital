@@ -7,6 +7,7 @@ import { projects, projectBySlug } from '@/content/projects';
 import { pageMetadata } from '@/lib/seo';
 import { ProjectCover } from '@/components/work/project-cover';
 import { CrmDemo, AiDemo } from '@/components/work/demos';
+import { Laptop } from '@/components/aero/mockups';
 
 type Params = Promise<{ locale: Locale; slug: string }>;
 
@@ -31,24 +32,26 @@ export default async function ProjectPage({ params }: { params: Params }) {
   const tc = await getTranslations('common');
   return (
     <article>
-      <header className="pt-[calc(var(--header-h)+4rem)]">
+      <header className="relative isolate overflow-hidden pt-[calc(var(--header-h)+4rem)] pb-10">
+        <div aria-hidden className="sky-backdrop absolute inset-0 -z-20" />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-b from-white/10 via-white/30 to-canvas" />
         <div className="container-site">
-          <Link href="/projectes" className="text-sm text-cyan hover:text-ice">{t('back')}</Link>
+          <Link href="/projectes" className="glass-soft inline-flex rounded-full px-4 py-2 text-sm font-medium text-ink hover:bg-white">{t('back')}</Link>
           <h1
-            className="wdth-expanded mt-6 font-extrabold tracking-[-0.03em] [line-height:var(--text-display--line-height)]"
+            className="mt-8 font-light tracking-[-0.045em] text-ink [line-height:0.92]"
             // The longest word must fit the viewport: giant type, never horizontal scroll.
-            style={{ fontSize: `min(var(--text-display), calc((100vw - 3rem) / ${(Math.max(...p.name.split(' ').map((w) => w.length)) * 0.86).toFixed(2)}))` }}
+            style={{ fontSize: `min(var(--text-display), calc((100vw - 3rem) / ${(Math.max(...p.name.split(' ').map((w) => w.length)) * 0.62).toFixed(2)}))` }}
           >
             {p.name}
           </h1>
-          <dl className="mt-10 grid max-w-3xl grid-cols-2 gap-6 border-t border-line pt-6 text-sm">
-            <div><dt className="text-mist-600">{t('service')}</dt><dd className="mt-1 text-lg">{p.service[locale]}</dd></div>
-            <div><dt className="text-mist-600">{t('status')}</dt><dd className="mt-1 text-lg">{tc(`status.${p.status}`)}</dd></div>
+          <dl className="mt-8 flex flex-wrap gap-3 text-sm">
+            <div className="glass-soft rounded-2xl px-4 py-3"><dt className="text-ink-faint">{t('service')}</dt><dd className="mt-0.5 font-medium text-ink">{p.service[locale]}</dd></div>
+            <div className="glass-soft rounded-2xl px-4 py-3"><dt className="text-ink-faint">{t('status')}</dt><dd className="mt-0.5 font-medium text-ink">{tc(`status.${p.status}`)}</dd></div>
           </dl>
         </div>
-        <div className="container-site mt-14">
-          <div className="overflow-hidden rounded-2xl border border-line">
-            <ProjectCover project={p} className="aspect-[16/8] w-full" />
+        <div aria-hidden className="container-site mt-12">
+          <div className="mx-auto max-w-5xl">
+            <Laptop><ProjectCover project={p} className="h-full w-full" /></Laptop>
           </div>
         </div>
       </header>

@@ -1,1 +1,42 @@
-{}
+{
+  "assessoria-3-0": {
+    "cover": {
+      "src": "/projects/assessoria-3-0/cover.webp",
+      "width": 1600,
+      "height": 1000,
+      "blur": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAADQAwCdASoYABAAPu1iqk4ppaQiMAgBMB2JZQDCgCHe2Tg8S+7+1nAA/u/B7IP8LjOzO8X6fj5fYRmQJcz03O8TEo/K4lPPQG2dcCuHtZUv+icyr6u9infYc2sS55LewmK3huI85L+IQIW6Zo/nwSAA"
+    },
+    "desktop": {
+      "webm": "/projects/assessoria-3-0/desktop.webm",
+      "mp4": "/projects/assessoria-3-0/desktop.mp4",
+      "poster": "/projects/assessoria-3-0/cover.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "mobile": {
+      "poster": "/projects/assessoria-3-0/mobile.webp",
+      "width": 720,
+      "height": 1226
+    }
+  },
+  "modulardom": {
+    "cover": {
+      "src": "/projects/modulardom/cover.webp",
+      "width": 1600,
+      "height": 1000,
+      "blur": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAAAQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JYwC+SdwA2uYKo9HwuMAlOAD+3a2WrLpP+dxQSHHGZnDrZoslq1GHXv/j24POIq0lmVjrAN2ik35ik+SzcWO4cmJRQCjr+RQj27Gq1YguAbB1qsQ7TLPYUG/y4OufzWne656nXl83HBzz/+jiaCoNgSj0pyNAAAA="
+    },
+    "desktop": {
+      "webm": "/projects/modulardom/desktop.webm",
+      "mp4": "/projects/modulardom/desktop.mp4",
+      "poster": "/projects/modulardom/cover.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "mobile": {
+      "poster": "/projects/modulardom/mobile.webp",
+      "width": 720,
+      "height": 1226
+    }
+  }
+}

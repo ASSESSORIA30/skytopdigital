@@ -9,6 +9,7 @@ import { isLiveSite } from '@/lib/site';
 import { SITE_URL } from '@/i18n/urls';
 import { Header } from '@/components/site/header';
 import { Footer } from '@/components/site/footer';
+import { HideOnProto } from '@/components/site/hide-on-proto';
 import { AlternatesProvider } from '@/components/site/alternates';
 import { organizationJsonLd, JsonLd } from '@/lib/seo';
 import { archivo } from '@/fonts';
@@ -63,7 +64,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
             <ViewTransition>
               <main id="main">{children}</main>
             </ViewTransition>
-            <Footer />
+            <HideOnProto><Footer /></HideOnProto>
           </AlternatesProvider>
         </NextIntlClientProvider>
         <JsonLd data={organizationJsonLd(locale as 'ca' | 'es')} />

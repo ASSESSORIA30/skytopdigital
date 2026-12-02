@@ -71,7 +71,8 @@ for (const slug of fs.readdirSync(SRC).filter((d) => fs.statSync(path.join(SRC, 
   image(cover, path.join(out, 'cover-960.webp'), 960);
   const mobileCover = find(dir, 'mobile-cover', IMG);
   const desktop = find(dir, 'desktop', VID);
-  if (desktop) entry.desktop = video(desktop, path.join(out, 'desktop'), 1600);
+  // The poster of the desktop video is the real cover (sharper than a video frame).
+  if (desktop) entry.desktop = { ...video(desktop, path.join(out, 'desktop'), 1600), poster: entry.cover.src };
   const mobile = find(dir, 'mobile', VID);
   if (mobile) entry.mobile = video(mobile, path.join(out, 'mobile'), 720);
   else if (mobileCover) { const img = image(mobileCover, path.join(out, 'mobile.webp'), 720); entry.mobile = { poster: img.src, width: img.width, height: img.height }; }

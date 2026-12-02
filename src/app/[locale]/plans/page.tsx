@@ -79,7 +79,7 @@ export default async function PlansPage({ params }: { params: Promise<{ locale: 
 
       <section aria-labelledby="svc-plans" className="container-site pb-20 md:pb-28">
         <div className="grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,2fr)] lg:gap-14">
-          <div>
+          <div className="lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:self-start">
             <h2 id="svc-plans" className="text-3xl font-semibold tracking-[-0.03em] text-ink md:text-4xl">{t('servicesTitle')}</h2>
             <p className="mt-4 max-w-[40ch] text-ink-soft">{t('servicesLead')}</p>
           </div>

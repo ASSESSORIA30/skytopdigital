@@ -1,11 +1,66 @@
 {
-  "meta": { "title": "Servicios", "description": "Webs premium, CRM y software a medida, automatizaciones y agentes de IA para empresas, por cuota mensual." },
+  "meta": {
+    "title": "Soluciones",
+    "description": "Webs premium, tiendas online, CRM y software a medida, automatizaciones, agentes de IA y SEO para empresas, por cuota mensual."
+  },
+  "eyebrow": "Soluciones",
+  "title1": "Todo lo que el negocio",
+  "title2": "necesita en digital.",
   "title": "Cuatro servicios que trabajan juntos.",
-  "lead": "Puedes empezar por uno y añadir más cuando el negocio lo pida. Todo lo hace el mismo equipo, con la misma base técnica.",
+  "lead": "Catorce soluciones agrupadas en cuatro ámbitos. Puedes empezar por una y añadir más cuando el negocio lo pida: todo lo hace el mismo equipo, con la misma base técnica.",
+  "main": {
+    "tag": "Servicio principal",
+    "discover": "Descubre el servicio",
+    "configure": "Quiero una solución como esta",
+    "demo": "Prueba la demo"
+  },
+  "solution": {
+    "service": "Servicio",
+    "configure": "Quiero una solución como esta",
+    "configureShort": "Configura",
+    "demo": "Demo",
+    "count": "{count, plural, one {# solución} other {# soluciones}}",
+    "estimate": "Estimación con los precios del catálogo"
+  },
+  "servicesTitle": "Los cuatro servicios",
+  "servicesLead": "Cada solución pertenece a un servicio. Aquí tienes cómo trabajamos cada uno, con planes y precios.",
+  "solutionsTitle": "Soluciones de este servicio",
+  "solutionsLead": "Elige una y la llevamos al configurador con los servicios que necesita.",
   "builds": "Qué construimos",
   "process": "Cómo trabajamos",
   "plans": "Planes",
   "faq": "Preguntas frecuentes",
-  "allServices": "Todos los servicios",
-  "nextService": "Siguiente servicio"
+  "allServices": "Todas las soluciones",
+  "nextService": "Siguiente servicio",
+  "mock": {
+    "demo": "Demo",
+    "webHeadline": "Tu marca, a otra altitud",
+    "webToast": "Web publicada",
+    "webToastSub": "Rendimiento y SEO revisados",
+    "crmTitle": "Pipeline",
+    "crmLabel": "Oportunidades abiertas",
+    "crmCols": [
+      "Nuevo",
+      "Propuesta",
+      "Ganado"
+    ],
+    "crmToast": "Presupuesto enviado",
+    "crmToastSub": "PDF generado a partir de la ficha",
+    "flowTitle": "Flujo: nuevo contacto",
+    "flowSteps": [
+      "Formulario web",
+      "Ficha en el CRM",
+      "Correo de bienvenida",
+      "Aviso al equipo"
+    ],
+    "flowToast": "Flujo ejecutado",
+    "flowToastSub": "4 pasos, sin errores",
+    "aiName": "Asistente IA",
+    "chat1": "¿Tenéis hora el jueves por la tarde?",
+    "chat2": "Sí: a las 17 h o a las 18.30 h. ¿Cuál te va mejor?",
+    "chat3": "A las 18.30 h, ¡gracias!",
+    "typing": "escribiendo…",
+    "aiToast": "Cita propuesta",
+    "aiToastSub": "Pendiente de confirmación"
+  }
 }

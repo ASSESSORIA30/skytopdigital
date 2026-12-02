@@ -356,6 +356,17 @@ export function Configurator({ catalog, bookingUrl, preselect, solution }: { cat
             </button>
           </div>
         ) : null}
+        {items.length > 0 && step < 4 ? (
+          <div className="sticky bottom-3 z-20 mt-8 lg:hidden">
+          <a href="#quote-panel" className="glass glass-rim flex items-center justify-between gap-4 rounded-full py-2 pl-5 pr-2">
+            <span className="text-sm text-ink-soft">{t('summary.title')}</span>
+            <span className="tabular flex items-center gap-2 rounded-full bg-action px-4 py-2 text-white">
+              <span className="font-semibold">{quote.indicative ? `${tp('from')} ` : ''}{formatEuros(quote.netCents, locale)}</span>
+              <span className="text-sm text-white/85">{tp('perMonth')}</span>
+            </span>
+          </a>
+          </div>
+        ) : null}
         <p className="mt-6 text-xs text-ink-faint">
           {t('autosave')}{' '}
           <button type="button" className="underline underline-offset-2 hover:text-ink" onClick={() => { localStorage.removeItem(STORAGE_KEY); setState(initial); setNote(null); go(0); }}>
@@ -365,7 +376,7 @@ export function Configurator({ catalog, bookingUrl, preselect, solution }: { cat
       </div>
 
       {/* SENYAL: the live signal panel */}
-      <aside aria-label={t('summary.title')} className="lg:sticky lg:top-[calc(var(--header-h)+1.5rem)] lg:self-start">
+      <aside id="quote-panel" aria-label={t('summary.title')} className="scroll-mt-24 lg:sticky lg:top-[calc(var(--header-h)+1.5rem)] lg:self-start">
         <QuotePanel quote={quote} verifying={server.loading} verified={Boolean(server.quote)} hasItems={items.length > 0} stepLabel={stepTitle} />
         <button type="button" onClick={() => setAdvisorOpen((v) => !v)} aria-expanded={advisorOpen} aria-controls="advisor-panel" className="glass-soft mt-4 flex min-h-12 w-full items-center justify-center gap-2 rounded-full px-5 text-sm font-medium text-ink hover:bg-white">
           <span aria-hidden className="h-2 w-2 rounded-full bg-electric shadow-[0_0_0_4px_rgb(0_133_244/0.15)]" />

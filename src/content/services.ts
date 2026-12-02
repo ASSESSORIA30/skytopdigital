@@ -196,7 +196,7 @@ export const services: Service[] = [
   {
     key: 'ai',
     slug: { ca: 'agents-ia', es: 'agentes-ia' },
-    productIds: ['ai-web-agent', 'ai-whatsapp-agent'],
+    productIds: ['ai-web-agent', 'ai-whatsapp-agent', 'addon-receptionist', 'addon-doc-ai'],
     name: { ca: 'Agents d’intel·ligència artificial', es: 'Agentes de inteligencia artificial' },
     short: { ca: 'Agents IA', es: 'Agentes IA' },
     headline: { ca: 'Respondre, qualificar i agendar, també a les tres de la matinada.', es: 'Responder, cualificar y agendar, también a las tres de la madrugada.' },

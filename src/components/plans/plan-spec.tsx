@@ -6,7 +6,7 @@ import { formatEuros } from '@/lib/pricing/engine';
 import { cx } from '@/components/aero/mockups';
 import { ArrowIcon, CheckIcon } from '@/components/commerce/sky-stage';
 
-/** A plan as a glass spec sheet: price, term, limits, inclusions. The featured one gets a gradient rim. */
+/** A plan as a glass spec sheet (Aero): price, term, limits, inclusions. The featured one gets a gradient rim. */
 export async function PlanSpec({ product, locale, featured }: { product: Product; locale: Locale; featured?: boolean }) {
   const t = await getTranslations('common.price');
   const tp = await getTranslations('plans');

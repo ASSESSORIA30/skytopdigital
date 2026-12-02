@@ -94,7 +94,8 @@ export function AddonTray({ catalog }: { catalog: Catalog }) {
       </div>
 
       {/* Signal: the live total as an instrument. */}
-      <div className="glass glass-rim rounded-[1.75rem] p-6 lg:sticky lg:top-[calc(var(--header-h)+1.5rem)]">
+      <div className="lg:sticky lg:top-[calc(var(--header-h)+1.5rem)]">
+      <div className="glass glass-rim rounded-[1.75rem] p-6">
         <p className="text-sm text-ink-soft" id={`${uid}-total`}>{t('total')}</p>
         <p aria-hidden className="tabular mt-1 flex items-end gap-1 text-ink">
           {quote.indicative ? <span className="mb-2 mr-1 text-sm text-ink-soft">{tp('from')}</span> : null}
@@ -128,6 +129,7 @@ export function AddonTray({ catalog }: { catalog: Catalog }) {
           <ArrowIcon />
         </Link>
         <p className="mt-3 text-xs leading-relaxed text-ink-faint">{t('note')}</p>
+      </div>
       </div>
     </div>
   );

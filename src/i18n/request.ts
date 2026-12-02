@@ -9,17 +9,17 @@ const loaders = {
     import('../../messages/ca/common.json'), import('../../messages/ca/home.json'), import('../../messages/ca/services.json'),
     import('../../messages/ca/plans.json'), import('../../messages/ca/configurator.json'), import('../../messages/ca/work.json'),
     import('../../messages/ca/insights.json'), import('../../messages/ca/about.json'), import('../../messages/ca/contact.json'),
-    import('../../messages/ca/legal.json'), import('../../messages/ca/portal.json'), import('../../messages/ca/advisor.json'),
+    import('../../messages/ca/legal.json'), import('../../messages/ca/portal.json'), import('../../messages/ca/advisor.json'), import('../../messages/ca/lab.json'),
   ]),
   es: () => Promise.all([
     import('../../messages/es/common.json'), import('../../messages/es/home.json'), import('../../messages/es/services.json'),
     import('../../messages/es/plans.json'), import('../../messages/es/configurator.json'), import('../../messages/es/work.json'),
     import('../../messages/es/insights.json'), import('../../messages/es/about.json'), import('../../messages/es/contact.json'),
-    import('../../messages/es/legal.json'), import('../../messages/es/portal.json'), import('../../messages/es/advisor.json'),
+    import('../../messages/es/legal.json'), import('../../messages/es/portal.json'), import('../../messages/es/advisor.json'), import('../../messages/es/lab.json'),
   ]),
 } satisfies Record<Locale, () => Promise<{ default: unknown }[]>>;
 
-const NAMESPACES = ['common', 'home', 'services', 'plans', 'configurator', 'work', 'insights', 'about', 'contact', 'legal', 'portal', 'advisor'] as const;
+const NAMESPACES = ['common', 'home', 'services', 'plans', 'configurator', 'work', 'insights', 'about', 'contact', 'legal', 'portal', 'advisor', 'lab'] as const;
 
 export default getRequestConfig(async ({ requestLocale }) => {
   const requested = await requestLocale;

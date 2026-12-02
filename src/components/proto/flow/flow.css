@@ -14,7 +14,7 @@
     radial-gradient(90% 70% at -10% 60%, #e6f4ff 0%, transparent 65%),
     linear-gradient(#f8fbff, #eef6fd);
 }
-.flow-outline { color: transparent; -webkit-text-stroke: 1.5px currentColor; }
+.flow-outline { -webkit-text-fill-color: transparent; -webkit-text-stroke: 1.5px currentColor; }
 .flow-dot { animation: flow-dot 1.8s ease-in-out infinite; }
 @keyframes flow-dot { 50% { opacity: 0.25; transform: scale(0.7); } }
 .flow-hint { animation: flow-hint 2.2s cubic-bezier(0.6, 0, 0.3, 1) infinite; transform-origin: 50% 0; }

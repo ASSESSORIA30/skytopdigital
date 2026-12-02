@@ -125,7 +125,7 @@ export function FlowPrototype({ copy, plans, projects }: ProtoProps) {
         pose(0, 1, '.flow-manifesto', 'top 90%', 'center center');
 
         // Manifesto: words light up with the scroll.
-        const split = SplitText.create('.flow-manifesto-text', { type: 'words', aria: 'auto' });
+        const split = SplitText.create('.flow-manifesto-text', { type: 'words', aria: 'none' });
         gsap.fromTo(split.words, { opacity: 0.14 }, { opacity: 1, ease: 'none', stagger: 0.08, scrollTrigger: { trigger: '.flow-manifesto', start: 'top 62%', end: 'bottom 72%', scrub: 0.6 } });
         gsap.from('.flow-service', { y: 60, opacity: 0, duration: 1, ease: 'power3.out', stagger: 0.12, scrollTrigger: { trigger: '.flow-services', start: 'top 78%' } });
 
@@ -166,7 +166,7 @@ export function FlowPrototype({ copy, plans, projects }: ProtoProps) {
         gsap.fromTo('.flow-last-frame > div', { scale: 1.25 }, { scale: 1, duration: 1.8, ease: 'expo.out', scrollTrigger: { trigger: '.flow-last', start: 'top 70%' } });
         gsap.fromTo('.flow-last-phone', { yPercent: 28 }, { yPercent: -22, ease: 'none', scrollTrigger: { trigger: '.flow-last', start: 'top bottom', end: 'bottom top', scrub: true } });
         SplitText.create('.flow-last-title', {
-          type: 'words,chars', aria: 'auto',
+          type: 'words,chars', aria: 'none',
           onSplit: (self) => gsap.from(self.chars, { yPercent: 110, rotate: 6, duration: 1, ease: 'expo.out', stagger: 0.025, scrollTrigger: { trigger: '.flow-last', start: 'top 62%' } }),
         });
 
@@ -180,7 +180,7 @@ export function FlowPrototype({ copy, plans, projects }: ProtoProps) {
         }
         gsap.from('.flow-plan', { y: 50, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.1, scrollTrigger: { trigger: '.flow-plans', start: 'top 80%' } });
         SplitText.create('.flow-talk', {
-          type: 'words,chars', aria: 'auto',
+          type: 'words,chars', aria: 'none',
           onSplit: (self) => gsap.from(self.chars, { yPercent: 105, duration: 1.1, ease: 'expo.out', stagger: 0.04, scrollTrigger: { trigger: '.flow-talk', start: 'top 92%' } }),
         });
       });
@@ -306,7 +306,8 @@ export function FlowPrototype({ copy, plans, projects }: ProtoProps) {
             <div>
               <Tag>{last.index} — {last.kind}</Tag>
               <h3 id={`flow-${last.slug}`} className="mt-7 font-light tracking-[-0.05em] text-navy [font-size:clamp(2.6rem,1rem+4.2vw,5.4rem)] [line-height:0.94]">
-                <span className="flow-mask"><span className="flow-last-title block">{last.name}</span></span>
+                <span className="sr-only">{last.name}</span>
+                <span aria-hidden className="flow-mask"><span className="flow-last-title block">{last.name}</span></span>
               </h3>
               <p className="mt-7 max-w-[40ch] text-lg leading-snug text-ink-soft md:text-xl">{last.summary}</p>
               {last.url ? (
@@ -369,7 +370,8 @@ export function FlowPrototype({ copy, plans, projects }: ProtoProps) {
         </div>
         <div className="container-site mt-32 md:mt-48">
           <Link href="/configurador" className="group flex items-end justify-between gap-6 text-navy">
-            <span className="flow-mask"><span className={`flow-talk block whitespace-nowrap font-semibold tracking-[-0.06em] [font-size:clamp(4rem,21vw,22rem)] [line-height:0.86]`}>{copy.finalTitle}</span></span>
+            <span className="sr-only">{copy.finalTitle}</span>
+            <span aria-hidden className="flow-mask"><span className={`flow-talk block whitespace-nowrap font-semibold tracking-[-0.06em] [font-size:clamp(4rem,21vw,22rem)] [line-height:0.86]`}>{copy.finalTitle}</span></span>
             <span aria-hidden className="mb-[3vw] grid h-16 w-16 shrink-0 place-items-center rounded-full bg-navy text-2xl text-white transition-[transform,background-color] duration-500 group-hover:rotate-45 group-hover:bg-action md:h-28 md:w-28 md:text-4xl"><Arrow /></span>
           </Link>
         </div>

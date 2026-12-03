@@ -402,6 +402,18 @@
   .heroFoot { margin-top: 1.15rem; }
 }
 
+@media (max-width: 380px) and (max-height: 680px) {
+  .heroFoot { gap: .45rem .75rem; margin-top: .9rem; }
+  .heroFoot .pillGhost {
+    min-height: 1.75rem;
+    padding-inline: .4rem;
+    background: transparent;
+    box-shadow: none;
+    text-decoration: underline;
+    text-underline-offset: .15em;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .canvas, .art, .pill, .pill::before, .rail button::before { transition: none; }
   .hint i::after { animation: none; }

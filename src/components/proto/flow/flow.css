@@ -27,4 +27,7 @@
 @media (max-width: 380px) and (max-height: 680px) {
   .flow-hero h1 { font-size: clamp(2.45rem, 11vw, 3.05rem); }
   .flow-hero-inner > div { gap: 1rem; margin-top: 1.15rem; }
+  .flow-hero-inner .flow-fade-2 { gap: .5rem; }
+  .flow-hero-inner .flow-fade-2 a { padding: .5rem 1rem; font-size: .875rem; }
+  .flow-hero-inner .flow-fade-2 a span { width: 2rem; height: 2rem; }
 }

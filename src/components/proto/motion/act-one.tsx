@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from '@/i18n/navigation';
+import { useLocale } from 'next-intl';
 import { styleConfigurator } from '../styles';
 import { symbolPaths } from '@/components/brand/logo-data';
 import { Magnetic } from '../magnetic';
@@ -108,6 +109,7 @@ export function ActOne({ copy, projects, labels }: { copy: ProtoCopy; projects: 
   const b1 = bWords[0] ?? '';
   const bLast = bWords.length > 1 ? (bWords[bWords.length - 1] ?? '') : '';
   const bMid = bWords.slice(1, -1).join(' ');
+  const locale = useLocale();
   const pillProject = projects.find((p) => p.media.desktop);
 
   useEffect(() => {
@@ -416,9 +418,13 @@ export function ActOne({ copy, projects, labels }: { copy: ProtoCopy; projects: 
         </p>
         <div className={styles.cta}>
           <Magnetic strength={0.25}>
-            <Link href={styleConfigurator('motion')} className={styles.btn} data-cursor="">
-              <span className={styles.btnDot} aria-hidden />
-              {copy.cta}
+            <Link
+              href={styleConfigurator('motion')}
+              className={`${styles.btn} min-h-14! gap-3! border-2 border-[#161616] bg-[#ffce42]! px-4! font-bold shadow-[3px_3px_0_#161616] hover:shadow-none focus-visible:outline-offset-4`}
+              data-cursor=""
+            >
+              {locale === 'ca' ? 'Demana pressupost' : 'Pide presupuesto'}
+              <span aria-hidden className="shrink-0 rounded-full bg-[#161616] px-2.5 py-1.5 text-[#ffce42]">↗</span>
             </Link>
           </Magnetic>
           <a href="#projectes" className={styles.textLink} data-cursor="">

@@ -21,15 +21,6 @@ export interface StageCopy {
   cta: string;
   more: string;
   scroll: string;
-  open: string;
-}
-export interface StageProject {
-  slug: string;
-  name: string;
-  kind: string;
-  summary: string;
-  video?: { webm?: string; mp4?: string; poster: string };
-  poster?: string;
 }
 
 function Arrow() {
@@ -43,19 +34,18 @@ function Arrow() {
 /**
  * Home stage. The copy (title, claim, price, «Parlem») and a still of the first shot are in the
  * server HTML, so they paint first. The glass scene fades in over the still once it has rendered;
- * without WebGL the same journey is told with two stills and the real recording.
+ * without WebGL the same journey is told with two stills.
  */
-export function HomeStage({ copy, project }: { copy: StageCopy; project?: StageProject }) {
+export function HomeStage({ copy }: { copy: StageCopy }) {
   const root = useRef<HTMLElement>(null);
   const state = useRef<StageState>({ p: 0, px: 0, py: 0, born: 0 });
   const { tier } = useGLTier();
   const [layout, setLayout] = useState<Layout>('wide');
   const [loaded, setLoaded] = useState(false);
   const [live, setLive] = useState(false);
-  const [phase, setPhase] = useState({ gone: false, video: false, caption: false });
+  const [gone, setGone] = useState(false);
   const [capture, setCapture] = useState<{ p: number } | null>(null);
   const gl = tier === 'low' || tier === 'high';
-  const video = useRef<HTMLVideoElement>(null);
 
   // Wait for the page to finish loading (and an idle moment) before asking for the 3D chunk.
   useEffect(() => {
@@ -91,20 +81,12 @@ export function HomeStage({ copy, project }: { copy: StageCopy; project?: StageP
       frame = 0;
       const r = el.getBoundingClientRect();
       const span = Math.max(1, r.height - window.innerHeight);
-      const p = capture ? capture.p : Math.min(1, Math.max(0, -r.top / span));
+      const p = capture ? capture.p : Math.min(1, Math.max(0, -r.top / span)) * 0.54;
       state.current.p = p;
       const d = domAt(p);
       el.style.setProperty('--hero', d.hero.toFixed(4));
-      el.style.setProperty('--open', d.open.toFixed(4));
-      el.style.setProperty('--cap', d.caption.toFixed(4));
       el.style.setProperty('--art', d.art.toFixed(4));
-      const next = { gone: d.hero > 0.97, video: p > 0.3, caption: d.caption > 0.02 };
-      setPhase((prev) => (prev.gone === next.gone && prev.video === next.video && prev.caption === next.caption ? prev : { ...next, video: prev.video || next.video }));
-      const v = video.current;
-      if (v) {
-        if (d.open > 0.05) void v.play().catch(() => undefined);
-        else v.pause();
-      }
+      setGone(d.hero > 0.97);
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
     update();
@@ -125,22 +107,10 @@ export function HomeStage({ copy, project }: { copy: StageCopy; project?: StageP
   }, [capture]);
 
   const showScene = gl && (loaded || capture !== null);
-  const vid = project?.video;
 
   return (
-    <section ref={root} aria-labelledby="hero-title" className={`${s.stage} ${live ? s.live : ''} ${phase.gone ? s.gone : ''} ${phase.caption ? s.showCaption : ''}`}>
+    <section ref={root} aria-labelledby="hero-title" className={`${s.stage} ${live ? s.live : ''} ${gone ? s.gone : ''}`}>
       <div className={s.sticky}>
-        {project && vid ? (
-          <div className={s.reel} aria-hidden>
-            {phase.video ? (
-              <video ref={video} muted loop playsInline preload="metadata" poster={vid.poster} tabIndex={-1}>
-                {vid.webm ? <source src={vid.webm} type="video/webm" /> : null}
-                {vid.mp4 ? <source src={vid.mp4} type="video/mp4" /> : null}
-              </video>
-            ) : null}
-          </div>
-        ) : null}
-
         <div className={s.art} aria-hidden>
           <picture className={s.close}>
             <source media="(max-aspect-ratio: 4/5)" srcSet="/home/stage-close-tall.webp" />
@@ -195,20 +165,6 @@ export function HomeStage({ copy, project }: { copy: StageCopy; project?: StageP
         </div>
         <div aria-hidden className={s.hint}><i />{copy.scroll}</div>
 
-        {project ? (
-          <div className={s.caption} aria-hidden={!phase.caption}>
-            <div className="container-site">
-              <span className={s.tag}>01 — {project.kind}</span>
-              <p className={s.captionTitle}>{project.name}</p>
-              <div className={s.captionRow}>
-                <p>{project.summary}</p>
-                <Link href={{ pathname: '/projectes/[slug]', params: { slug: project.slug } }} className={s.captionLink} tabIndex={phase.caption ? 0 : -1}>
-                  {copy.open}<span className="sr-only">: {project.name}</span> <Arrow />
-                </Link>
-              </div>
-            </div>
-          </div>
-        ) : null}
       </div>
     </section>
   );

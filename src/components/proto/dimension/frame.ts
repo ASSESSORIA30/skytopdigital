@@ -71,7 +71,14 @@ export function setFov(camera: THREE.Camera, fov: number) {
 
 /** Real video only on the panel that is on stage, and never while motion is paused. */
 export function syncFocus(rig: Rig, frame: FrameState, active: number, paused: boolean) {
-  rig.panels.forEach((p, i) => p.focus?.(!paused && i === active - 2));
+  const currentPanel = active - 2;
+  const showingProject = currentPanel >= 0 && currentPanel < rig.panels.length;
+  rig.panels.forEach((panel, index) => {
+    const focused = index === currentPanel;
+    // Keep other projects' screens out of the active project's shot.
+    if (panel.outer && panel.focus) panel.outer.visible = !showingProject || focused;
+    panel.focus?.(!paused && focused);
+  });
   frame.lastActive = paused ? -2 : active;
 }
 

@@ -10,7 +10,6 @@ import { listPosts } from '@/lib/insights';
 import { pageMetadata } from '@/lib/seo';
 import { CreativeShowcase } from '@/components/proto/creative-showcase';
 import { HomeStage } from '@/components/home/stage';
-import { mediaFor } from '@/content/portfolio';
 import { ProjectStage } from '@/components/showcase/project-stage';
 import { PlanSheet } from '@/components/pricing/plan-sheet';
 
@@ -29,17 +28,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
   const posts = (await listPosts(locale)).slice(0, 2);
   const work = publishedProjects();
   const [web, ...custom] = services;
-  // The stage flies into the first real project that has a recording.
-  const stageProject = work.find((p) => mediaFor(p.slug).desktop?.webm || mediaFor(p.slug).desktop?.mp4);
-
   return (
     <>
       <HomeStage
         copy={{
           titleA: t('hero.titleA'), titleB: t('hero.titleB'), claim: t('hero.claim'), from: t('hero.from'), price: t('hero.price'), perMonth: t('hero.perMonth'),
-          note: t('hero.note'), cta: t('hero.cta'), more: t('hero.secondary'), scroll: t('hero.scroll'), open: t('hero.open'),
+          note: t('hero.note'), cta: t('hero.cta'), more: t('hero.secondary'), scroll: t('hero.scroll'),
         }}
-        project={stageProject ? { slug: stageProject.slug, name: stageProject.name, kind: stageProject.kind[locale], summary: stageProject.summary[locale], video: mediaFor(stageProject.slug).desktop } : undefined}
       />
       <CreativeShowcase locale={locale} />
 

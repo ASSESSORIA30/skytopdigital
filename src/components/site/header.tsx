@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useParams, usePathname as useCurrentPath } from 'next/navigation';
 import { CONCEPTS } from '@/components/proto/types';
+import { styleConfigurator } from '@/components/proto/styles';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link, usePathname } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
@@ -32,6 +33,13 @@ export function Header() {
   const concept = pathname === '/prototips/[concept]'
     ? CONCEPTS.find((item) => currentPath.split('/').filter(Boolean).at(-1) === item)
     : undefined;
+  const quoteHref = concept
+    ? styleConfigurator(concept)
+    : pathname === '/projectes/[slug]' && typeof params.slug === 'string'
+      ? { pathname: '/configurador' as const, query: { origen: params.slug } }
+      : '/configurador';
+  const quoteLabel = locale === 'ca' ? 'Demana pressupost' : 'Pide presupuesto';
+  const quoteClass = 'inline-flex min-h-10 shrink-0 items-center whitespace-nowrap rounded-full border border-[#161616] bg-[#ffce42] px-3 text-xs font-bold text-[#161616] shadow-[2px_2px_0_#161616] hover:bg-[#ffda68] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#161616] sm:px-5 sm:text-sm';
   const languageParams = concept ? { ...params, concept } : params;
   const alternates = useAlternates();
   const [open, setOpen] = useState(false);
@@ -131,9 +139,11 @@ export function Header() {
         <div className="relative flex items-center gap-1.5">
           <span className="mr-1 hidden whitespace-nowrap rounded-full bg-sky-100/80 px-3 py-1 text-xs font-medium text-electric-ink 2xl:inline">{t('priceChip')}</span>
           {languageLink}
-          <Link href="/configurador" className="hidden h-10 items-center whitespace-nowrap rounded-full bg-action px-5 text-sm font-medium text-white shadow-[0_8px_20px_-8px_rgb(0_112_224/0.8)] transition-colors hover:bg-action-hover sm:inline-flex">
-            {t('cta')}
-          </Link>
+          {pathname === '/configurador' ? (
+            <a href="#main" className={quoteClass} onClick={() => setOpen(false)}>{quoteLabel}</a>
+          ) : (
+            <Link href={quoteHref} className={quoteClass} onClick={() => setOpen(false)}>{quoteLabel}</Link>
+          )}
           <button
             ref={menuButton}
             type="button"

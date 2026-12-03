@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { useParams } from 'next/navigation';
+import { useParams, usePathname as useCurrentPath } from 'next/navigation';
+import { CONCEPTS } from '@/components/proto/types';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link, usePathname } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
@@ -27,6 +28,11 @@ export function Header() {
   const other: Locale = locale === 'ca' ? 'es' : 'ca';
   const pathname = usePathname();
   const params = useParams();
+  const currentPath = useCurrentPath();
+  const concept = pathname === '/prototips/[concept]'
+    ? CONCEPTS.find((item) => currentPath.split('/').filter(Boolean).at(-1) === item)
+    : undefined;
+  const languageParams = concept ? { ...params, concept } : params;
   const alternates = useAlternates();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -71,7 +77,7 @@ export function Header() {
     <a href={languageHref} hrefLang={other} lang={other} className={languageClass} aria-label={t('switchTo')}>{other.toUpperCase()}</a>
   ) : (
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    <Link href={{ pathname, params } as any} locale={other} hrefLang={other} lang={other} className={languageClass} aria-label={t('switchTo')}>
+    <Link href={{ pathname, params: languageParams } as any} locale={other} hrefLang={other} lang={other} className={languageClass} aria-label={t('switchTo')}>
       {other.toUpperCase()}
     </Link>
   );

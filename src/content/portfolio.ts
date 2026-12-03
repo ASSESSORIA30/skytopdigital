@@ -34,7 +34,7 @@ export interface Project {
 
 export interface CaseStudy {
   /** Date of the captures and recordings of the live site (ISO). */
-  capturedAt: string;
+  capturedAt?: string;
   /** What the project is and what we did, in two or three sentences. */
   intro: L;
   /** Parts of the live project the visitor can see; `gallery` points to a gallery image. */
@@ -125,6 +125,38 @@ export const projects: Project[] = [
       es: 'Una plataforma empresarial a medida que centraliza clientes, contratos, comisiones, comparativas energéticas y renovaciones automatizadas.',
     },
     scope: { ca: ['Mapa de processos', 'Disseny d’interfície', 'Desenvolupament a mida'], es: ['Mapa de procesos', 'Diseño de interfaz', 'Desarrollo a medida'] },
+    caseStudy: {
+      "intro": {
+        "ca": "Centralitzem la gestió de clients, contractes i renovacions en un mateix espai. Cada equip pot seguir les seves tasques i consultar l’historial del client.",
+        "es": "Centralizamos la gestión de clientes, contratos y renovaciones en un mismo espacio. Cada equipo puede seguir sus tareas y consultar el historial del cliente."
+      },
+      "visible": [
+        {
+          "title": {
+            "ca": "Contractes i renovacions",
+            "es": "Contratos y renovaciones"
+          },
+          "text": {
+            "ca": "Seguiment de venciments, assignació de responsables i revisió de les propostes.",
+            "es": "Seguimiento de vencimientos, asignación de responsables y revisión de las propuestas."
+          }
+        },
+        {
+          "title": {
+            "ca": "Comissions i liquidacions",
+            "es": "Comisiones y liquidaciones"
+          },
+          "text": {
+            "ca": "Càlcul de comissions i seguiment de les liquidacions dels col·laboradors.",
+            "es": "Cálculo de comisiones y seguimiento de las liquidaciones de los colaboradores."
+          }
+        }
+      ],
+      "notes": {
+        "ca": [],
+        "es": []
+      }
+    },
   },
   {
     slug: 'whatsapp-ia',
@@ -135,6 +167,28 @@ export const projects: Project[] = [
       es: 'Un asesor energético inteligente diseñado para analizar facturas y ofrecer alternativas de ahorro directamente desde WhatsApp.',
     },
     scope: { ca: ['Agent conversacional', 'Lectura de factures', 'Integració amb WhatsApp Business'], es: ['Agente conversacional', 'Lectura de facturas', 'Integración con WhatsApp Business'] },
+    caseStudy: {
+      "intro": {
+        "ca": "Hem integrat la lectura de factures amb WhatsApp Business perquè el client pugui iniciar una consulta energètica des del xat.",
+        "es": "Hemos integrado la lectura de facturas con WhatsApp Business para que el cliente pueda iniciar una consulta energética desde el chat."
+      },
+      "visible": [
+        {
+          "title": {
+            "ca": "Factura des del xat",
+            "es": "Factura desde el chat"
+          },
+          "text": {
+            "ca": "El client adjunta la factura a la conversa i l’assistent en recull les dades per a l’anàlisi.",
+            "es": "El cliente adjunta la factura a la conversación y el asistente recoge sus datos para el análisis."
+          }
+        }
+      ],
+      "notes": {
+        "ca": [],
+        "es": []
+      }
+    },
   },
   {
     slug: 'savenergy-ia',
@@ -145,6 +199,28 @@ export const projects: Project[] = [
       es: 'Inteligencia artificial aplicada a la energía. Analiza facturas, compara tarifas e identifica oportunidades de ahorro.',
     },
     scope: { ca: ['Disseny de producte', 'Integració d’IA', 'Comparador de tarifes'], es: ['Diseño de producto', 'Integración de IA', 'Comparador de tarifas'] },
+    caseStudy: {
+      "intro": {
+        "ca": "SavEnergy IA extreu les dades d’una factura energètica i les utilitza per calcular una comparativa de tarifes.",
+        "es": "SavEnergy IA extrae los datos de una factura energética y los utiliza para calcular una comparativa de tarifas."
+      },
+      "visible": [
+        {
+          "title": {
+            "ca": "Comparar amb les dades de la factura",
+            "es": "Comparar con los datos de la factura"
+          },
+          "text": {
+            "ca": "La comparativa utilitza les dades de la factura i les tarifes disponibles per estimar la diferència de cost.",
+            "es": "La comparativa utiliza los datos de la factura y las tarifas disponibles para estimar la diferencia de coste."
+          }
+        }
+      ],
+      "notes": {
+        "ca": [],
+        "es": []
+      }
+    },
   },
   {
     slug: 'assessoria-3-0',
@@ -156,6 +232,33 @@ export const projects: Project[] = [
     },
     scope: { ca: ['Disseny i desenvolupament web', 'Captació de clients', 'Eines intel·ligents'], es: ['Diseño y desarrollo web', 'Captación de clientes', 'Herramientas inteligentes'] },
     url: 'https://www.assessoria30.com',
+    caseStudy: {
+      "intro": {
+        "ca": "Vam dissenyar i desenvolupar una web bilingüe que presenta els serveis d’Assessoria 3.0 i guia els visitants cap a l’anàlisi de la factura i el contacte amb l’equip.",
+        "es": "Diseñamos y desarrollamos una web bilingüe que presenta los servicios de Assessoria 3.0 y guía a los visitantes hacia el análisis de la factura y el contacto con el equipo."
+      },
+      "visible": [
+        {
+          "title": {
+            "ca": "De la portada a l’anàlisi",
+            "es": "De la portada al análisis"
+          },
+          "text": {
+            "ca": "La gravació mostra com el scroll presenta el missatge principal i introdueix el pas de presentar la factura.",
+            "es": "La grabación muestra cómo el scroll presenta el mensaje principal e introduce el paso de presentar la factura."
+          },
+          "video": "desktop"
+        }
+      ],
+      "notes": {
+        "ca": [
+          "La fitxa mostra captures reals i una gravació d’escriptori de la web."
+        ],
+        "es": [
+          "La ficha muestra capturas reales y una grabación de escritorio de la web."
+        ]
+      }
+    },
   },
 ];
 

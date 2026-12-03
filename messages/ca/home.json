@@ -10,14 +10,11 @@
     "from": "Des de",
     "price": "39 €",
     "perMonth": "/mes",
-    "note": "39 €/mes són uns 1,28 € al dia. Sense quota d’alta i sense IVA.",
-    "cta": "Parlem del teu projecte",
-    "secondary": "Veure projectes",
-    "promises": [
-      "Disseny a mida",
-      "Allotjament i manteniment inclosos",
-      "Canvis cada mes"
-    ]
+    "note": "Sense quota d’alta i sense IVA.",
+    "cta": "Parlem",
+    "secondary": "Imagina la teva web",
+    "scroll": "Desplaça’t",
+    "open": "Veure el projecte"
   },
   "work": {
     "title": "Projectes",

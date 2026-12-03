@@ -25,7 +25,6 @@ export interface ProtoCopy {
   from: string;
   price: string;
   perMonth: string;
-  perDay: string;
   cta: string;
   ctaWork: string;
   scroll: string;

@@ -10,14 +10,11 @@
     "from": "Desde",
     "price": "39 €",
     "perMonth": "/mes",
-    "note": "39 €/mes son unos 1,28 € al día. Sin cuota de alta y sin IVA.",
-    "cta": "Hablemos de tu proyecto",
-    "secondary": "Ver proyectos",
-    "promises": [
-      "Diseño a medida",
-      "Alojamiento y mantenimiento incluidos",
-      "Cambios cada mes"
-    ]
+    "note": "Sin cuota de alta y sin IVA.",
+    "cta": "Hablemos",
+    "secondary": "Imagina tu web",
+    "scroll": "Desplázate",
+    "open": "Ver el proyecto"
   },
   "work": {
     "title": "Proyectos",

@@ -365,7 +365,6 @@ export function FlowPrototype({ copy, plans, projects }: ProtoProps) {
             <span className="tabular">{copy.price}</span>
             <span className="ml-[0.08em] font-light tracking-[-0.04em] [font-size:0.22em]">{copy.perMonth}</span>
           </p>
-          <p className="flow-final-meta tabular text-[0.78rem] font-medium uppercase tracking-[0.16em] text-ink-soft">{copy.perDay}</p>
         </div>
       </section>
 

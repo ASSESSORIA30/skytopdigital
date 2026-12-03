@@ -7,12 +7,6 @@ import type { ProtoCopy, ProtoPlan } from '../types';
 import { MQ, SplitText, eases, gsap, useGSAP } from './setup';
 import styles from './motion.module.css';
 
-/** "1,28 € al dia" → ["1,28 €", "al dia"]. */
-function splitAmount(text: string): [string, string] {
-  const at = text.indexOf('€');
-  return at < 0 ? [text, ''] : [text.slice(0, at + 1).trim(), text.slice(at + 1).trim()];
-}
-
 function Big({ id, amount, unit, full }: { id: string; amount: string; unit: string; full: string }) {
   return (
     <p className={styles.big} data-big={id}>
@@ -31,7 +25,6 @@ function Big({ id, amount, unit, full }: { id: string; amount: string; unit: str
 
 export function Price({ copy, plans }: { copy: ProtoCopy; plans: ProtoPlan[] }) {
   const scope = useRef<HTMLElement>(null);
-  const [dayAmount, dayUnit] = splitAmount(copy.perDay);
 
   useGSAP(
     () => {
@@ -65,7 +58,7 @@ export function Price({ copy, plans }: { copy: ProtoCopy; plans: ProtoPlan[] }) 
           return;
         }
 
-        /* Desktop: one pinned sequence — 1,28 € al dia → 39 €/mes → the three plans. */
+        /* Desktop: one pinned sequence — «Des de» → 39 €/mes → the three plans. */
         stage.dataset.pinned = '';
         const a = charsOf(numA);
         const b = charsOf(numB);
@@ -74,7 +67,7 @@ export function Price({ copy, plans }: { copy: ProtoCopy; plans: ProtoPlan[] }) 
         // 39 €/mes does not leave: it lands as the price of the first plan (same type, smaller size).
         gsap.set(firstPrice, { autoAlpha: 0 });
         const dock = () => firstPrice.offsetHeight / bigB.offsetHeight;
-        // The day price arrives wide and light, and gains weight until it is one dense block.
+        // «Des de» arrives wide and light, and gains weight until it is one dense block.
         gsap.fromTo(
           numA,
           { '--wdth': 125, '--wght': 180 },
@@ -120,7 +113,7 @@ export function Price({ copy, plans }: { copy: ProtoCopy; plans: ProtoPlan[] }) 
   return (
     <section ref={scope} className={styles.price}>
       <div className={styles.priceStage} data-price-stage>
-        <Big id="a" amount={dayAmount} unit={dayUnit} full={copy.perDay} />
+        <Big id="a" amount={copy.from} unit="" full={copy.from} />
         <Big id="b" amount={copy.price} unit={copy.perMonth} full={`${copy.price}${copy.perMonth}`} />
         <div className={styles.plansBlock}>
           <h2 className={styles.plansTitle} data-plans-title>

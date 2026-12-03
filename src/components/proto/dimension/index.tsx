@@ -243,7 +243,7 @@ export function DimensionPrototype({ locale, copy, plans, projects }: ProtoProps
             <h2 className={s.claim} id="dim-claim">
               <span data-split>{copy.claim}</span>
               <span className={`${s.mask} ${s.from}`}>
-                <span className={s.row}>{copy.from} {copy.price}{copy.perMonth}<small>{copy.perDay}</small></span>
+                <span className={s.row}>{copy.from} {copy.price}{copy.perMonth}</span>
               </span>
             </h2>
           </div>

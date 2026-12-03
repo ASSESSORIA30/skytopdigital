@@ -226,7 +226,7 @@
     .scene-parallax { animation: scene-parallax linear both; animation-timeline: view(); animation-range: cover; }
   }
 }
-@keyframes scene-rise { from { transform: translateY(70px) scale(0.96); opacity: 0.4; } }
+@keyframes scene-rise { from { transform: translateY(70px) scale(0.96); } }
 @keyframes scene-parallax { from { transform: translateY(40px); } to { transform: translateY(-40px); } }
 
 /* Page transitions (React <ViewTransition>): the new page rises like gaining altitude. */

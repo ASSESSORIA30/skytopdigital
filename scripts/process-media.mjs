@@ -47,8 +47,8 @@ function blur(input, tmp) {
 /** Silent, web-optimised loop: VP9 WebM + H.264 MP4 (faststart) + WebP poster. Max 30 s. */
 function video(input, outBase, maxW) {
   const vf = `scale='min(${maxW},iw)':-2:flags=lanczos,fps=30`;
-  ff(['-i', input, '-t', '30', '-an', '-vf', vf, '-c:v', 'libvpx-vp9', '-b:v', '0', '-crf', '36', '-row-mt', '1', '-deadline', 'good', '-cpu-used', '2', `${outBase}.webm`]);
-  ff(['-i', input, '-t', '30', '-an', '-vf', vf, '-c:v', 'libx264', '-preset', 'slow', '-crf', '26', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', `${outBase}.mp4`]);
+  ff(['-i', input, '-t', '30', '-an', '-vf', vf, '-c:v', 'libvpx-vp9', '-b:v', '0', '-crf', '41', '-row-mt', '1', '-deadline', 'good', '-cpu-used', '2', `${outBase}.webm`]);
+  ff(['-i', input, '-t', '30', '-an', '-vf', vf, '-c:v', 'libx264', '-preset', 'slow', '-crf', '29', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', `${outBase}.mp4`]);
   ff(['-ss', '0.4', '-i', input, '-frames:v', '1', '-vf', `scale='min(${maxW},iw)':-2:flags=lanczos`, '-c:v', 'libwebp', '-quality', '80', `${outBase}-poster.webp`]);
   const rel = (f) => '/' + path.relative('public', f).split(path.sep).join('/');
   return { webm: rel(`${outBase}.webm`), mp4: rel(`${outBase}.mp4`), poster: rel(`${outBase}-poster.webp`), ...probe(`${outBase}.mp4`) };
@@ -63,6 +63,7 @@ for (const slug of fs.readdirSync(SRC).filter((d) => fs.statSync(path.join(SRC, 
   if (only && slug !== only) continue;
   const dir = path.join(SRC, slug);
   const out = path.join(OUT, slug);
+  fs.rmSync(out, { recursive: true, force: true });
   fs.mkdirSync(out, { recursive: true });
   const entry = {};
   const cover = find(dir, 'cover', IMG);
@@ -74,13 +75,21 @@ for (const slug of fs.readdirSync(SRC).filter((d) => fs.statSync(path.join(SRC, 
   // The poster of the desktop video is the real cover (sharper than a video frame).
   if (desktop) entry.desktop = { ...video(desktop, path.join(out, 'desktop'), 1600), poster: entry.cover.src };
   const mobile = find(dir, 'mobile', VID);
-  if (mobile) entry.mobile = video(mobile, path.join(out, 'mobile'), 720);
+  if (mobile) {
+    entry.mobile = video(mobile, path.join(out, 'mobile'), 720);
+    // A real mobile screenshot is sharper than a video frame: use it as the poster when there is one.
+    if (mobileCover) {
+      fs.rmSync(path.join(out, 'mobile-poster.webp'), { force: true });
+      entry.mobile.poster = image(mobileCover, path.join(out, 'mobile.webp'), 720).src;
+    }
+  }
   else if (mobileCover) { const img = image(mobileCover, path.join(out, 'mobile.webp'), 720); entry.mobile = { poster: img.src, width: img.width, height: img.height }; }
   const gdir = path.join(dir, 'gallery');
   if (fs.existsSync(gdir)) {
     entry.gallery = fs.readdirSync(gdir).filter((f) => IMG.some((e) => f.toLowerCase().endsWith(e))).sort().map((f, i) => {
       const img = image(path.join(gdir, f), path.join(out, `gallery-${i + 1}.webp`), 1600);
-      return { ...img, alt: { ca: '', es: '' } };
+      // Alt texts are written by hand in the manifest; keep them when the media is rebuilt.
+      return { ...img, alt: manifest[slug]?.gallery?.[i]?.alt ?? { ca: '', es: '' } };
     });
   }
   manifest[slug] = entry;

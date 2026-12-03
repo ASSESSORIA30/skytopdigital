@@ -53,5 +53,9 @@
   "motion": {
     "pause": "Detener la animación",
     "play": "Reanudar la animación"
+  },
+  "video": {
+    "play": "Reproduce el vídeo",
+    "pause": "Pausa el vídeo"
   }
 }

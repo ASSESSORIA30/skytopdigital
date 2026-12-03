@@ -53,5 +53,9 @@
   "motion": {
     "pause": "Atura l’animació",
     "play": "Reprèn l’animació"
+  },
+  "video": {
+    "play": "Reprodueix el vídeo",
+    "pause": "Atura el vídeo"
   }
 }

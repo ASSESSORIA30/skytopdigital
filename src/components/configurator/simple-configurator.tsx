@@ -31,9 +31,19 @@ interface SimpleConfiguratorProps {
   initialStyles?: Concept[];
   initialWeb?: boolean;
   bookingUrl?: string;
+  /** How the visitor arrived: `case:<slug>`, `plan:<id>`, `styles` or `direct`. Sent with the request. */
+  entry?: string;
+  /** Portfolio case the visitor came from, shown as the reference of the request. */
+  reference?: { slug: string; name: string };
 }
 
-export function SimpleConfigurator({ catalog, preselect, initialStyles = [], initialWeb, bookingUrl }: SimpleConfiguratorProps) {
+interface Received {
+  answers: Record<string, unknown>;
+  items: { productId: string }[];
+  quote: { lines: { productId: string; monthlyCents: number; minTermMonths: number }[]; netCents: number };
+}
+
+export function SimpleConfigurator({ catalog, preselect, initialStyles = [], initialWeb, bookingUrl, entry = 'direct', reference }: SimpleConfiguratorProps) {
   const t = useTranslations('configurator');
   const locale = useLocale() as Locale;
   const formId = useId();
@@ -49,7 +59,7 @@ export function SimpleConfigurator({ catalog, preselect, initialStyles = [], ini
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [quote, setQuote] = useState<Quote | null>(null);
   const [status, setStatus] = useState<'idle' | 'sending' | 'error'>('idle');
-  const [done, setDone] = useState<{ demo?: boolean } | null>(null);
+  const [done, setDone] = useState<{ demo?: boolean; received?: Received } | null>(null);
   const [pdf, setPdf] = useState<'idle' | 'loading' | 'error'>('idle');
 
   const plan = recommendPlan(needs, level);
@@ -107,15 +117,17 @@ export function SimpleConfigurator({ catalog, preselect, initialStyles = [], ini
             message: f.message || undefined,
             customQuote: custom,
             creativeStyles: wantsWeb && styles.length ? styles : undefined,
+            entry,
+            referenceProject: reference?.slug,
           },
           items: plan ? [{ productId: plan }] : [],
           consents: { privacy: true, commercialEmail: consents.commercialEmail, whatsapp: consents.whatsapp },
           honeypot: honeypot.current?.value ?? '',
         }),
       });
-      const data = (await res.json()) as { ok?: boolean; demo?: boolean };
+      const data = (await res.json()) as { ok?: boolean; demo?: boolean; received?: Received };
       if (!res.ok || !data.ok) throw new Error();
-      setDone({ demo: data.demo });
+      setDone({ demo: data.demo, received: data.received });
       setStatus('idle');
     } catch {
       setStatus('error');
@@ -145,6 +157,21 @@ export function SimpleConfigurator({ catalog, preselect, initialStyles = [], ini
         <h2 className="text-4xl font-light tracking-tight text-ink">{t('done.title', { name: f.name.split(' ')[0] ?? f.name })}</h2>
         <p className="mt-3 text-lg text-ink-soft">{t('done.text')}</p>
         {done.demo ? <p className="mt-3 text-sm text-warning">{t('done.demo')}</p> : null}
+        {done.demo && done.received ? (
+          <details className="mt-6 rounded-2xl bg-white/80 p-5 text-sm text-ink shadow-[0_0_0_1px_rgb(10_26_58/0.08)]" data-testid="received">
+            <summary className="cursor-pointer font-medium">{t('done.received')}</summary>
+            <dl className="mt-4 grid gap-x-6 gap-y-2 sm:grid-cols-[auto_1fr]">
+              <dt className="text-ink-faint">{t('done.receivedPlan')}</dt>
+              <dd className="tabular">{done.received.quote.lines.map((l) => `${l.productId} · ${formatEuros(l.monthlyCents, locale)}${t('result.perMonth')}`).join(', ') || '—'}</dd>
+              <dt className="text-ink-faint">{t('done.receivedEntry')}</dt>
+              <dd>{String(done.received.answers.entry ?? '—')}{done.received.answers.referenceProject ? ` · ${String(done.received.answers.referenceProject)}` : ''}</dd>
+              <dt className="text-ink-faint">{t('done.receivedNeeds')}</dt>
+              <dd>{(done.received.answers.needs as string[] | undefined)?.join(', ') || '—'}</dd>
+              <dt className="text-ink-faint">{t('done.receivedStyles')}</dt>
+              <dd>{(done.received.answers.creativeStyles as string[] | undefined)?.join(', ') || '—'}</dd>
+            </dl>
+          </details>
+        ) : null}
         <div className="mt-8 flex flex-wrap gap-3">
           {bookingUrl ? <a href={bookingUrl} target="_blank" rel="noopener noreferrer" className="rounded-full bg-action px-6 py-3.5 font-medium text-white hover:bg-action-hover">{t('done.book')}</a> : null}
           {plan ? (
@@ -181,6 +208,11 @@ export function SimpleConfigurator({ catalog, preselect, initialStyles = [], ini
         ))}
       </ol>
 
+      {reference ? (
+        <p className="mb-5 inline-flex items-center gap-2 rounded-full bg-white/80 px-4 py-2 text-sm text-ink shadow-[0_0_0_1px_rgb(10_26_58/0.08)]">
+          <span className="text-ink-faint">{t('reference')}</span> <span className="font-medium">{reference.name}</span>
+        </p>
+      ) : null}
       <h2 ref={heading} tabIndex={-1} className="text-3xl font-light tracking-tight text-ink focus:outline-none md:text-4xl">
         <span className="sr-only">{t('stepOf', { current: step + 1, total: 3 })}: </span>
         {step === 0 ? t('needs.title') : step === 1 ? t('business.title') : t('result.title')}

@@ -28,6 +28,19 @@ export interface Project {
   /** What we did, for the case page. */
   scope: L<string[]>;
   url?: string;
+  /** Full case study, when the project has one. Describes what can be seen; never unmeasured results. */
+  caseStudy?: CaseStudy;
+}
+
+export interface CaseStudy {
+  /** Date of the captures and recordings of the live site (ISO). */
+  capturedAt: string;
+  /** What the project is and what we did, in two or three sentences. */
+  intro: L;
+  /** Parts of the live project the visitor can see; `gallery` points to a gallery image. */
+  visible: { title: L; text: L; gallery?: number; video?: 'desktop' | 'mobile' }[];
+  /** Honest notes about the material (e.g. conceptual images on the client's site). */
+  notes: L<string[]>;
 }
 
 export const projects: Project[] = [
@@ -41,6 +54,67 @@ export const projects: Project[] = [
     },
     scope: { ca: ['Direcció d’art', 'Disseny i desenvolupament web', 'Configurador i pressupost'], es: ['Dirección de arte', 'Diseño y desarrollo web', 'Configurador y presupuesto'] },
     url: 'https://www.modulardom.com',
+    caseStudy: {
+      capturedAt: '2026-12-03',
+      intro: {
+        ca: 'ModularDom construeix cases industrialitzades a mida. Vam fer la direcció d’art, el disseny i el desenvolupament d’una web que funciona com una visita: entres a la casa amb el scroll, tries com la vols i en veus el pressupost orientatiu al moment, sense registrar-te.',
+        es: 'ModularDom construye casas industrializadas a medida. Hicimos la dirección de arte, el diseño y el desarrollo de una web que funciona como una visita: entras en la casa con el scroll, eliges cómo la quieres y ves su presupuesto orientativo al momento, sin registrarte.',
+      },
+      visible: [
+        {
+          title: { ca: 'Entrar a la casa', es: 'Entrar en la casa' },
+          text: {
+            ca: 'La portada és un recorregut amb el scroll: de l’exterior a l’entrada, l’interior i la cuina. El text canvia a cada espai i una guia lateral indica on ets.',
+            es: 'La portada es un recorrido con el scroll: del exterior a la entrada, el interior y la cocina. El texto cambia en cada espacio y una guía lateral indica dónde estás.',
+          },
+          video: 'desktop',
+        },
+        {
+          title: { ca: 'Configurador amb pressupost', es: 'Configurador con presupuesto' },
+          text: {
+            ca: 'Superfície, plantes, volumetria, coberta, interior i equipament. El total orientatiu s’actualitza amb cada tria i es pot descarregar.',
+            es: 'Superficie, plantas, volumetría, cubierta, interior y equipamiento. El total orientativo se actualiza con cada elección y se puede descargar.',
+          },
+          gallery: 0,
+        },
+        {
+          title: { ca: 'Una casa, capa a capa', es: 'Una casa, capa a capa' },
+          text: {
+            ca: 'Els dos sistemes constructius es desmunten en 3D capa per capa: acabats, coberta, aïllaments, tancaments, instal·lacions, estructura i fonamentació.',
+            es: 'Los dos sistemas constructivos se desmontan en 3D capa a capa: acabados, cubierta, aislamientos, cerramientos, instalaciones, estructura y cimentación.',
+          },
+          gallery: 1,
+        },
+        {
+          title: { ca: 'Qualitats i acabats', es: 'Calidades y acabados' },
+          text: {
+            ca: 'Fustes, pedra, paviments, revestiments, fusteria i acabats interiors, presentats amb mostres.',
+            es: 'Maderas, piedra, pavimentos, revestimientos, carpintería y acabados interiores, presentados con muestras.',
+          },
+          gallery: 2,
+        },
+        {
+          title: { ca: 'El procés, pas a pas', es: 'El proceso, paso a paso' },
+          text: {
+            ca: 'Sis passos, de la primera conversa a les claus, explicats amb dibuix tècnic.',
+            es: 'Seis pasos, de la primera conversación a las llaves, explicados con dibujo técnico.',
+          },
+          gallery: 3,
+        },
+        {
+          title: { ca: 'En el mòbil', es: 'En el móvil' },
+          text: {
+            ca: 'El recorregut s’adapta a la pantalla vertical i les dues accions principals, «Configura la teva casa» i «Contacte», queden sempre a mà a la part inferior.',
+            es: 'El recorrido se adapta a la pantalla vertical y las dos acciones principales, «Configura tu casa» y «Contacto», quedan siempre a mano en la parte inferior.',
+          },
+          video: 'mobile',
+        },
+      ],
+      notes: {
+        ca: ['Captures i gravacions de www.modulardom.com fetes el 3 de desembre de 2026.', 'Les cases que mostra la web són visualitzacions conceptuals, tal com indica el mateix lloc.'],
+        es: ['Capturas y grabaciones de www.modulardom.com realizadas el 3 de diciembre de 2026.', 'Las casas que muestra la web son visualizaciones conceptuales, tal como indica el propio sitio.'],
+      },
+    },
   },
   {
     slug: 'crm-assessoria',

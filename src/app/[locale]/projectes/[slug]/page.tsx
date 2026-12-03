@@ -9,6 +9,7 @@ import { pageMetadata } from '@/lib/seo';
 import { ProjectStage } from '@/components/showcase/project-stage';
 import { PhoneFrame } from '@/components/showcase/devices';
 import { ProjectVideo } from '@/components/showcase/project-video';
+import { CaseStudyView } from '@/components/showcase/case-study';
 
 type Params = Promise<{ locale: Locale; slug: string }>;
 
@@ -31,6 +32,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
   const p = projectBySlug(slug);
   const m = p ? mediaFor(p.slug) : {};
   if (!p || !m.cover) notFound();
+  if (p.caseStudy) return <CaseStudyView project={p} study={p.caseStudy} locale={locale} />;
   const t = await getTranslations('work');
   return (
     <article>
@@ -51,7 +53,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
       {m.mobile && (m.mobile.webm || m.mobile.mp4) ? (
         <section aria-label={locale === 'ca' ? 'Versió mòbil' : 'Versión móvil'} className="container-site flex justify-center py-24">
           <div className="w-[min(78vw,22rem)]">
-            <PhoneFrame><ProjectVideo video={m.mobile} alt={`${p.name}: ${locale === 'ca' ? 'versió mòbil' : 'versión móvil'}`} /></PhoneFrame>
+            <PhoneFrame screen={`${m.mobile.width} / ${m.mobile.height}`}><ProjectVideo video={m.mobile} alt={`${p.name}: ${locale === 'ca' ? 'versió mòbil' : 'versión móvil'}`} /></PhoneFrame>
           </div>
         </section>
       ) : null}
@@ -74,7 +76,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
       <section className="container-site pb-28">
         <div className="flex flex-wrap items-center justify-between gap-6 rounded-[2.5rem] bg-navy p-10 text-white md:p-14">
           <h2 className="text-3xl font-light tracking-tight md:text-4xl">{t('similar')}</h2>
-          <Link href="/configurador" className="rounded-full bg-white px-7 py-4 font-medium text-navy hover:bg-sky-50">{t('cta')}</Link>
+          <Link href={{ pathname: '/configurador', query: { origen: p.slug } }} className="rounded-full bg-white px-7 py-4 font-medium text-navy hover:bg-sky-50">{t('cta')}</Link>
         </div>
       </section>
     </article>

@@ -8,10 +8,10 @@
   "stepOf": "Pas {current} de {total}",
   "steps": {
     "styles": {
-    "title": "Estils que t’inspiren",
-    "hint": "Pots triar-ne diversos i explicar quins detalls vols combinar al missatge següent."
-  },
-  "needs": "Què necessites",
+      "title": "Estils que t’inspiren",
+      "hint": "Pots triar-ne diversos i explicar quins detalls vols combinar al missatge següent."
+    },
+    "needs": "Què necessites",
     "business": "El teu negoci",
     "result": "Recomanació"
   },
@@ -83,6 +83,12 @@
     "pdfLoading": "Preparant el PDF…",
     "pdfError": "No hem pogut generar el PDF ara mateix.",
     "book": "Reserva una videotrucada",
-    "again": "Torna a començar"
-  }
+    "again": "Torna a començar",
+    "received": "Entorn de prova: dades que ha rebut el servidor",
+    "receivedPlan": "Pla i quota recalculats",
+    "receivedEntry": "Accés",
+    "receivedNeeds": "Necessitats",
+    "receivedStyles": "Estils"
+  },
+  "reference": "Referència:"
 }

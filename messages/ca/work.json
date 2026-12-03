@@ -10,5 +10,20 @@
   "visit": "Visita la web",
   "similar": "Vols alguna cosa semblant?",
   "cta": "Parlem del teu projecte",
-  "empty": "Estem preparant la presentació dels projectes amb el material original. Mentrestant, parlem del teu."
+  "empty": "Estem preparant la presentació dels projectes amb el material original. Mentrestant, parlem del teu.",
+  "caseLabel": "Cas d’estudi",
+  "talk": "Parlem d’una web així",
+  "project": "El projecte",
+  "done": "Què vam fer",
+  "journey": "El recorregut",
+  "journeyLead": "Gravacions reals de la web publicada, sense retocs: el scroll i les transicions tal com les veu un visitant.",
+  "desktop": "Escriptori",
+  "mobile": "Mòbil",
+  "visible": "Què hi pots veure",
+  "closingTitle": "Vols una web que es visiti així?",
+  "closingLead": "Explica’ns el teu projecte. Et proposem el pla i l’abast, amb el preu calculat a partir de les tarifes vigents.",
+  "comparePlans": "Compara els plans",
+  "videoAlt": "{name}: gravació del recorregut en {device}",
+  "coverAlt": "{name}: portada de la web publicada",
+  "seeJourney": "Mira-ho a la gravació en {device}"
 }

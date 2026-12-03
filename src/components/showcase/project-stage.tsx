@@ -33,7 +33,7 @@ export function ProjectStage({ project, locale, priority = false }: { project: P
       </LaptopFrame>
       {m.mobile ? (
         <div className="absolute bottom-0 right-0 w-[24%] min-w-24">
-          <PhoneFrame>
+          <PhoneFrame screen={`${m.mobile.width} / ${m.mobile.height}`}>
             <ProjectVideo video={m.mobile} alt={locale === 'ca' ? `${project.name}: versió mòbil` : `${project.name}: versión móvil`} />
           </PhoneFrame>
         </div>

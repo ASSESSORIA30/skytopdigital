@@ -18,5 +18,20 @@
   "customCta": "Demana pressupost",
   "termsTitle": "Condicions principals",
   "fullTerms": "Llegeix les condicions de subscripció",
-  "extraHour": "Hores addicionals: {price}/h sense IVA"
+  "extraHour": "Hores addicionals: {price}/h sense IVA",
+  "rows": {
+    "pages": "Pàgines",
+    "languages": "Idiomes",
+    "design": "Disseny",
+    "seo": "SEO",
+    "changes": "Canvis cada mes",
+    "reports": "Informes",
+    "revisions": "Revisions inicials"
+  },
+  "also": "També inclou",
+  "none": "No inclòs en aquest pla",
+  "conditions": "Preus {vat} · {term} · {setup}.",
+  "eyebrow": "Des de 39 €/mes",
+  "claim": "La teva web per menys d’un cafè al dia.",
+  "compareTitle": "Compara els tres plans"
 }

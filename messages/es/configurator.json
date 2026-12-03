@@ -8,10 +8,10 @@
   "stepOf": "Paso {current} de {total}",
   "steps": {
     "styles": {
-    "title": "Estilos que te inspiran",
-    "hint": "Puedes elegir varios y contar qué detalles quieres combinar en el siguiente paso."
-  },
-  "needs": "Qué necesitas",
+      "title": "Estilos que te inspiran",
+      "hint": "Puedes elegir varios y contar qué detalles quieres combinar en el siguiente paso."
+    },
+    "needs": "Qué necesitas",
     "business": "Tu negocio",
     "result": "Recomendación"
   },
@@ -83,6 +83,12 @@
     "pdfLoading": "Preparando el PDF…",
     "pdfError": "No hemos podido generar el PDF ahora mismo.",
     "book": "Reserva una videollamada",
-    "again": "Vuelve a empezar"
-  }
+    "again": "Vuelve a empezar",
+    "received": "Entorno de prueba: datos que ha recibido el servidor",
+    "receivedPlan": "Plan y cuota recalculados",
+    "receivedEntry": "Acceso",
+    "receivedNeeds": "Necesidades",
+    "receivedStyles": "Estilos"
+  },
+  "reference": "Referencia:"
 }

@@ -18,5 +18,20 @@
   "customCta": "Pide presupuesto",
   "termsTitle": "Condiciones principales",
   "fullTerms": "Lee las condiciones de suscripción",
-  "extraHour": "Horas adicionales: {price}/h sin IVA"
+  "extraHour": "Horas adicionales: {price}/h sin IVA",
+  "rows": {
+    "pages": "Páginas",
+    "languages": "Idiomas",
+    "design": "Diseño",
+    "seo": "SEO",
+    "changes": "Cambios cada mes",
+    "reports": "Informes",
+    "revisions": "Revisiones iniciales"
+  },
+  "also": "También incluye",
+  "none": "No incluido en este plan",
+  "conditions": "Precios {vat} · {term} · {setup}.",
+  "eyebrow": "Desde 39 €/mes",
+  "claim": "Tu web por menos de un café al día.",
+  "compareTitle": "Compara los tres planes"
 }

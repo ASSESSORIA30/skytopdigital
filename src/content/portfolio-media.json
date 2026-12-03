@@ -24,19 +24,59 @@
       "src": "/projects/modulardom/cover.webp",
       "width": 1600,
       "height": 1000,
-      "blur": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAAAQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JYwC+SdwA2uYKo9HwuMAlOAD+3a2WrLpP+dxQSHHGZnDrZoslq1GHXv/j24POIq0lmVjrAN2ik35ik+SzcWO4cmJRQCjr+RQj27Gq1YguAbB1qsQ7TLPYUG/y4OufzWne656nXl83HBzz/+jiaCoNgSj0pyNAAAA="
+      "blur": "data:image/webp;base64,UklGRsIAAABXRUJQVlA4ILYAAAAQBQCdASoYABAAPu1iqU2ppaOiMAgBMB2JZgCdMoMYJn/EmAG3yZbkZmCZwSO7f8QAAP7c4/FR4QOP0G3rR3xjLlsJiXKNu+S6f/D04CyS86IXN6XmXv4oEcCeom+PH7t9rvdo/Epdt4YGHs9MvVFvXbu0u3wny4lBjcCys6hFf94UIz8tvDc+l7AZB9U/abUi/HiO/XokT43xBd89mTvK1zIHW1LGlR4euVlI4kZiddOHoAAAAA=="
     },
     "desktop": {
       "webm": "/projects/modulardom/desktop.webm",
       "mp4": "/projects/modulardom/desktop.mp4",
       "poster": "/projects/modulardom/cover.webp",
-      "width": 1600,
-      "height": 1000
+      "width": 1440,
+      "height": 900
     },
     "mobile": {
+      "webm": "/projects/modulardom/mobile.webm",
+      "mp4": "/projects/modulardom/mobile.mp4",
       "poster": "/projects/modulardom/mobile.webp",
-      "width": 720,
-      "height": 1226
-    }
+      "width": 390,
+      "height": 664
+    },
+    "gallery": [
+      {
+        "src": "/projects/modulardom/gallery-1.webp",
+        "width": 1600,
+        "height": 1000,
+        "alt": {
+          "ca": "ModularDom: configurador amb pressupost orientatiu al moment i maqueta 3D de la casa",
+          "es": "ModularDom: configurador con presupuesto orientativo al momento y maqueta 3D de la casa"
+        }
+      },
+      {
+        "src": "/projects/modulardom/gallery-2.webp",
+        "width": 1600,
+        "height": 1000,
+        "alt": {
+          "ca": "ModularDom: secció «Una casa, capa a capa» amb els sistemes constructius desmuntables en 3D",
+          "es": "ModularDom: sección «Una casa, capa a capa» con los sistemas constructivos desmontables en 3D"
+        }
+      },
+      {
+        "src": "/projects/modulardom/gallery-3.webp",
+        "width": 1600,
+        "height": 1000,
+        "alt": {
+          "ca": "ModularDom: secció de qualitats i acabats amb mostres de materials",
+          "es": "ModularDom: sección de calidades y acabados con muestras de materiales"
+        }
+      },
+      {
+        "src": "/projects/modulardom/gallery-4.webp",
+        "width": 1600,
+        "height": 1000,
+        "alt": {
+          "ca": "ModularDom: procés constructiu en sis passos, de la primera conversa a les claus",
+          "es": "ModularDom: proceso constructivo en seis pasos, de la primera conversación a las llaves"
+        }
+      }
+    ]
   }
 }

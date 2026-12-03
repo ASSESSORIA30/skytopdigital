@@ -5,6 +5,7 @@ import { loadPublicCatalog } from '@/lib/catalog/load';
 import { pageMetadata } from '@/lib/seo';
 import { selectedStyles } from '@/components/proto/styles';
 import { SimpleConfigurator } from '@/components/configurator/simple-configurator';
+import { publishedProjects } from '@/content/portfolio';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -13,11 +14,15 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
 }
 
 /** "Parlem": the simple commercial configurator (3 steps) is the contact page. */
-export default async function TalkPage({ params, searchParams }: { params: Promise<{ locale: Locale }>; searchParams: Promise<{ p?: string | string[]; estil?: string | string[] }> }) {
+export default async function TalkPage({ params, searchParams }: { params: Promise<{ locale: Locale }>; searchParams: Promise<{ p?: string | string[]; estil?: string | string[]; origen?: string | string[] }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const { p, estil } = await searchParams;
+  const { p, estil, origen } = await searchParams;
   const styles = selectedStyles(estil);
+  // Only known portfolio cases are accepted as a reference.
+  const ref = typeof origen === 'string' ? publishedProjects().find((x) => x.slug === origen) : undefined;
+  const plan = typeof p === 'string' ? p : undefined;
+  const entry = ref ? `case:${ref.slug}` : plan ? `plan:${plan}` : estil ? 'styles' : 'direct';
   const t = await getTranslations('configurator');
   const catalog = await loadPublicCatalog();
   return (
@@ -29,11 +34,13 @@ export default async function TalkPage({ params, searchParams }: { params: Promi
           <p className="mt-5 max-w-[56ch] text-lg text-ink-soft">{t('lead')}</p>
         </header>
         <SimpleConfigurator
-          key={JSON.stringify([p, estil])}
+          key={JSON.stringify([p, estil, origen])}
           catalog={catalog}
-          preselect={typeof p === 'string' ? p : undefined}
+          preselect={plan}
           initialStyles={styles}
-          initialWeb={estil === 'combina' || styles.length > 0}
+          initialWeb={estil === 'combina' || styles.length > 0 || Boolean(ref)}
+          entry={entry}
+          reference={ref ? { slug: ref.slug, name: ref.name } : undefined}
           bookingUrl={process.env.NEXT_PUBLIC_BOOKING_URL || undefined}
         />
       </div>

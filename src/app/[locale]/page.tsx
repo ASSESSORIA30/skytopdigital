@@ -12,7 +12,7 @@ import { CreativeShowcase } from '@/components/proto/creative-showcase';
 import { HomeStage } from '@/components/home/stage';
 import { mediaFor } from '@/content/portfolio';
 import { ProjectStage } from '@/components/showcase/project-stage';
-import { PricingTrio } from '@/components/pricing/pricing-trio';
+import { PlanSheet } from '@/components/pricing/plan-sheet';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -24,6 +24,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('home');
+  const tPlans = await getTranslations('plans');
   const catalog = await loadPublicCatalog();
   const posts = (await listPosts(locale)).slice(0, 2);
   const work = publishedProjects();
@@ -106,24 +107,27 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         </div>
       </section>
 
-      {/* Pricing */}
-      <section aria-labelledby="pricing-title" className="relative py-24 md:py-32">
+      {/* Pricing: the three plans as one sheet; each choice opens «Parlem» with the plan selected. */}
+      <section id="tarifes" aria-labelledby="pricing-title" className="relative py-24 md:py-32">
         <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-b from-canvas via-sky-50 to-canvas" />
         <div className="container-site">
-          <div className="mx-auto mb-16 max-w-3xl text-center">
-            <h2 id="pricing-title" className="font-light tracking-[-0.04em] text-ink [font-size:var(--text-headline)] [line-height:var(--text-headline--line-height)]">{t('pricing.title')}</h2>
-            <p className="mt-5 text-lg text-ink-soft">{t('pricing.lead')}</p>
-          </div>
-          <PricingTrio products={catalog.products} locale={locale} compact />
-          <div className="mt-12 flex flex-col items-start justify-between gap-6 rounded-[2rem] bg-white p-8 shadow-[0_0_0_1px_rgb(10_26_58/0.06)] md:flex-row md:items-center md:p-10">
+          <div className="mb-12 grid gap-6 md:mb-16 lg:grid-cols-[1.1fr_1fr] lg:items-end">
             <div>
-              <h3 className="text-2xl font-semibold tracking-tight text-ink">{t('pricing.customTitle')}</h3>
-              <p className="mt-2 max-w-[60ch] text-ink-soft">{t('pricing.customText')}</p>
+              <p className="text-sm font-medium text-electric-ink">{tPlans('eyebrow')}</p>
+              <h2 id="pricing-title" className="mt-4 font-light tracking-[-0.04em] text-ink [font-size:var(--text-headline)] [line-height:var(--text-headline--line-height)]">{t('pricing.title')}</h2>
             </div>
-            <div className="flex shrink-0 flex-wrap gap-3">
-              <Link href="/configurador" className="rounded-full bg-action px-6 py-3.5 font-medium text-white hover:bg-action-hover">{t('pricing.customCta')}</Link>
-              <Link href="/plans" className="rounded-full px-6 py-3.5 font-medium text-ink hover:bg-sky-50">{t('pricing.all')}</Link>
+            <div className="max-w-[52ch] lg:justify-self-end">
+              <p className="text-2xl font-light tracking-[-0.02em] text-ink">{tPlans('claim')}</p>
+              <p className="mt-3 text-lg text-ink-soft">{t('pricing.lead')}</p>
             </div>
+          </div>
+          <PlanSheet products={catalog.products} locale={locale} />
+          <div className="mt-8 flex flex-col gap-6 border-t border-line pt-8 md:flex-row md:items-center md:justify-between">
+            <Link href="/plans" className="inline-flex items-center gap-2 font-medium text-action underline-offset-4 hover:underline">{t('pricing.all')} <span aria-hidden>→</span></Link>
+            <p className="max-w-[60ch] text-ink-soft">
+              <span className="font-medium text-ink">{t('pricing.customTitle')}.</span> {t('pricing.customText')}{' '}
+              <Link href="/configurador" className="font-medium text-action underline underline-offset-4">{t('pricing.customCta')}</Link>
+            </p>
           </div>
         </div>
       </section>

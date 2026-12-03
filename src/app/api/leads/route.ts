@@ -64,7 +64,22 @@ export async function POST(req: Request) {
   // Always recompute on the server; the browser total is only a preview.
   const quote = await recomputeQuote(data.items);
 
-  if (!features.supabaseAdmin) return NextResponse.json({ ok: true, demo: true });
+  // Test environment (no database): nothing is stored or sent. The response says what the server
+  // received and recomputed, so the request can be checked end to end from the preview.
+  if (!features.supabaseAdmin) {
+    return NextResponse.json({
+      ok: true,
+      demo: true,
+      received: {
+        locale: data.locale,
+        contact: { name: data.contact.name, email: data.contact.email, company: data.contact.company || null },
+        answers: data.answers,
+        items: data.items,
+        consents: data.consents,
+        quote: { lines: quote.lines.map((l) => ({ productId: l.productId, monthlyCents: l.monthlyCents, minTermMonths: l.minTermMonths })), netCents: quote.netCents },
+      },
+    });
+  }
 
   const db = adminDb();
   // DB-backed sliding window (works across serverless instances): privacy consents per IP hash.

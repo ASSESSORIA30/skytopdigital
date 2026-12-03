@@ -7,7 +7,7 @@ import { loadPublicCatalog } from '@/lib/catalog/load';
 import { formatEuros } from '@/lib/pricing/engine';
 import { pageMetadata, JsonLd } from '@/lib/seo';
 import { PageIntro } from '@/components/site/page-intro';
-import { PricingTrio } from '@/components/pricing/pricing-trio';
+import { PlanSheet } from '@/components/pricing/plan-sheet';
 
 const PUBLIC = ['web-essential', 'web-premium', 'web-signature'];
 
@@ -25,9 +25,10 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
   const items = t.raw('customItems') as string[];
   return (
     <>
-      <PageIntro title={t('title')} lead={t('lead')} />
-      <section aria-label={t('title')} className="container-site -mt-4 pb-20">
-        <PricingTrio products={catalog.products} locale={locale} />
+      <PageIntro eyebrow={t('eyebrow')} title={t('title')} lead={<><span className="text-ink">{t('claim')}</span> {t('lead')}</>} />
+      <section aria-labelledby="compare-title" className="container-site -mt-4 pb-20">
+        <h2 id="compare-title" className="sr-only">{t('compareTitle')}</h2>
+        <PlanSheet products={catalog.products} locale={locale} variant="full" />
       </section>
 
       <section aria-labelledby="custom-title" className="container-site pb-24">

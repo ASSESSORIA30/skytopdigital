@@ -10,5 +10,20 @@
   "visit": "Visita la web",
   "similar": "¿Quieres algo parecido?",
   "cta": "Hablemos de tu proyecto",
-  "empty": "Estamos preparando la presentación de los proyectos con el material original. Mientras tanto, hablemos del tuyo."
+  "empty": "Estamos preparando la presentación de los proyectos con el material original. Mientras tanto, hablemos del tuyo.",
+  "caseLabel": "Caso de estudio",
+  "talk": "Hablemos de una web así",
+  "project": "El proyecto",
+  "done": "Qué hicimos",
+  "journey": "El recorrido",
+  "journeyLead": "Grabaciones reales de la web publicada, sin retoques: el scroll y las transiciones tal como las ve un visitante.",
+  "desktop": "Escritorio",
+  "mobile": "Móvil",
+  "visible": "Qué puedes ver",
+  "closingTitle": "¿Quieres una web que se visite así?",
+  "closingLead": "Cuéntanos tu proyecto. Te proponemos el plan y el alcance, con el precio calculado a partir de las tarifas vigentes.",
+  "comparePlans": "Compara los planes",
+  "videoAlt": "{name}: grabación del recorrido en {device}",
+  "coverAlt": "{name}: portada de la web publicada",
+  "seeJourney": "Míralo en la grabación en {device}"
 }

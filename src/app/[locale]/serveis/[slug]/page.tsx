@@ -9,7 +9,7 @@ import { mediaFor, projectBySlug } from '@/content/portfolio';
 import { loadPublicCatalog } from '@/lib/catalog/load';
 import { pageMetadata, JsonLd, breadcrumbJsonLd } from '@/lib/seo';
 import { PageIntro } from '@/components/site/page-intro';
-import { PricingTrio } from '@/components/pricing/pricing-trio';
+import { PlanSheet } from '@/components/pricing/plan-sheet';
 import { ProjectStage } from '@/components/showcase/project-stage';
 import { SetAlternates } from '@/components/site/alternates';
 
@@ -99,7 +99,7 @@ export default async function ServicePage({ params }: { params: Params }) {
       ) : (
         <section aria-labelledby="plans" className="container-site py-16">
           <h2 id="plans" className="mb-12 text-3xl font-light tracking-tight text-ink">{t('plans')}</h2>
-          <PricingTrio products={catalog.products} locale={locale} />
+          <PlanSheet products={catalog.products} locale={locale} variant="full" />
         </section>
       )}
 

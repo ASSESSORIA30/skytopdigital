@@ -277,62 +277,6 @@
   background-position: 100% calc(100% - 0.45rem);
 }
 
-/* Intro: pure CSS so it starts with the first paint, before hydration. */
-@keyframes rise {
-  from { transform: translateY(150%); }
-}
-@keyframes settleNarrow {
-  from { --wdth: 125; }
-}
-@keyframes settleWide {
-  from { --wdth: 62; }
-}
-@keyframes pop {
-  from { transform: scale(0) rotate(-50deg); }
-}
-@keyframes unroll {
-  from { clip-path: inset(0 100% 0 0 round 99em); }
-  to { clip-path: inset(0 0 0 0 round 99em); }
-}
-@keyframes stick {
-  from { transform: rotate(18deg) scale(0); }
-}
-@keyframes wipe {
-  from { clip-path: inset(0 0 100% 0); }
-  to { clip-path: inset(-10% -10% -10% -10%); }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .lineIn {
-    animation: rise 1.05s var(--ease-flight) backwards;
-    animation-delay: calc(var(--i, 0) * 85ms);
-  }
-  .condBlack,
-  .condThin {
-    animation: settleNarrow 1.5s var(--ease-flight) backwards;
-    animation-delay: calc(var(--i, 0) * 85ms);
-  }
-  .extThin,
-  .extBlack {
-    animation: settleWide 1.5s var(--ease-flight) backwards;
-    animation-delay: calc(var(--i, 0) * 85ms);
-  }
-  .seed svg {
-    animation: pop 0.9s cubic-bezier(0.34, 1.4, 0.64, 1) 0.5s backwards;
-  }
-  .pill {
-    animation: unroll 0.9s var(--ease-lift) 0.55s backwards;
-  }
-  .tag {
-    animation: stick 0.7s cubic-bezier(0.34, 1.5, 0.64, 1) 0.95s backwards;
-  }
-  .claim {
-    animation: wipe 0.9s var(--ease-flight) 0.55s backwards;
-  }
-  .cta {
-    animation: wipe 0.9s var(--ease-flight) 0.75s backwards;
-  }
-}
-
 /* ───────────────────────────── Act 1 · portal + blue ───────────────────────────── */
 
 .defs {

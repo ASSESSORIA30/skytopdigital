@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from '@/i18n/navigation';
 import { styleConfigurator } from '../styles';
 import { symbolPaths } from '@/components/brand/logo-data';
@@ -18,7 +18,6 @@ const CENTER = { x: 475, y: 485 };
 const SOLID = { x: 552, y: 515, r: 212 };
 const PIECES = ['peak', 'base', 'core', 'ribbon'] as const;
 
-const i = (n: number) => ({ '--i': n }) as CSSProperties;
 
 /** The real ModularDom capture inside a line of the headline. Click toggles playback. */
 function PillVideo({ project, labels }: { project: ProtoProject; labels: Labels }) {
@@ -200,6 +199,9 @@ export function ActOne({ copy, projects, labels }: { copy: ProtoCopy; projects: 
         const render = () => {
           const p = state.p;
           if (p <= 0.0005) {
+            covered = false;
+            hero.style.visibility = '';
+            blue.style.clipPath = '';
             blue.style.visibility = 'hidden';
             facets.style.visibility = 'hidden';
             seed.style.visibility = '';
@@ -359,8 +361,8 @@ export function ActOne({ copy, projects, labels }: { copy: ProtoCopy; projects: 
             {copy.titleA} {copy.titleB}
           </span>
           <span className={`${styles.line} ${styles.l1}`} data-line>
-            <span className={styles.lineIn} style={i(0)}>
-              <span aria-hidden className={`${styles.frag} ${styles.condBlack}`} data-frag data-rest="62,900" data-peak="116,900" style={i(0)}>
+            <span className={styles.lineIn}>
+              <span aria-hidden className={`${styles.frag} ${styles.condBlack}`} data-frag data-rest="62,900" data-peak="116,900">
                 {a1}
               </span>
               <span className={styles.seed} data-seed>
@@ -374,28 +376,28 @@ export function ActOne({ copy, projects, labels }: { copy: ProtoCopy; projects: 
             </span>
           </span>
           <span className={`${styles.line} ${styles.l2}`} data-line>
-            <span className={styles.lineIn} style={i(1)}>
-              <span aria-hidden className={`${styles.frag} ${styles.extThin}`} data-frag data-rest="125,230" data-peak="74,820" style={i(1)}>
+            <span className={styles.lineIn}>
+              <span aria-hidden className={`${styles.frag} ${styles.extThin}`} data-frag data-rest="125,230" data-peak="74,820">
                 {aRest.join(' ')}
               </span>
             </span>
           </span>
           <span className={`${styles.line} ${styles.l3}`} data-line>
-            <span className={styles.lineIn} style={i(2)}>
-              <span aria-hidden className={`${styles.frag} ${styles.extBlack}`} data-frag data-rest="125,900" data-peak="70,900" style={i(2)}>
+            <span className={styles.lineIn}>
+              <span aria-hidden className={`${styles.frag} ${styles.extBlack}`} data-frag data-rest="125,900" data-peak="70,900">
                 {b1}
               </span>
               {pillProject ? <PillVideo project={pillProject} labels={labels} /> : null}
               {bMid ? (
-                <span aria-hidden className={`${styles.frag} ${styles.condThin}`} data-frag data-rest="62,230" data-peak="118,760" style={i(2)}>
+                <span aria-hidden className={`${styles.frag} ${styles.condThin}`} data-frag data-rest="62,230" data-peak="118,760">
                   {bMid}
                 </span>
               ) : null}
             </span>
           </span>
           <span className={`${styles.line} ${styles.l4}`} data-line>
-            <span className={styles.lineIn} style={i(3)}>
-              <span aria-hidden className={`${styles.frag} ${styles.condBlack}`} data-frag data-rest="62,900" data-peak="116,900" style={i(3)}>
+            <span className={styles.lineIn}>
+              <span aria-hidden className={`${styles.frag} ${styles.condBlack}`} data-frag data-rest="62,900" data-peak="116,900">
                 {bLast}
               </span>
               <Link href="/plans" className={styles.tag} data-cursor="">

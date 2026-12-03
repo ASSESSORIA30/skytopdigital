@@ -23,6 +23,8 @@ export async function CaseStudyView({ project: p, study, locale }: { project: Pr
   const t = await getTranslations('work');
   const m = mediaFor(p.slug);
   const talk = { pathname: '/configurador' as const, query: { origen: p.slug } };
+  // Software cases (not a public website) use their own wording: no "published website" claims.
+  const tx = (key: 'talk' | 'journeyLead' | 'closingTitle') => (study.medium === 'app' ? t(`app.${key}`) : t(key));
 
   return (
     <article>
@@ -41,7 +43,7 @@ export async function CaseStudyView({ project: p, study, locale }: { project: Pr
               <p className="max-w-[46ch] text-lg text-ink-soft md:text-xl">{p.summary[locale]}</p>
               <div className="mt-6 flex flex-wrap items-center gap-3">
                 <Link href={talk} className="group inline-flex min-h-12 items-center gap-3 rounded-full bg-navy py-2 pl-6 pr-2 font-medium text-white hover:bg-action">
-                  {t('talk')}
+                  {tx('talk')}
                   <span className="grid h-9 w-9 place-items-center rounded-full bg-white text-navy transition-transform duration-500 group-hover:rotate-45"><Arrow /></span>
                 </Link>
                 {p.url ? (
@@ -57,7 +59,7 @@ export async function CaseStudyView({ project: p, study, locale }: { project: Pr
           <div className="container-site mt-12 md:mt-16">
             <Image
               src={m.cover.src}
-              alt={t('coverAlt', { name: p.name })}
+              alt={study.medium === 'app' ? t('app.coverAlt', { name: p.name }) : t('coverAlt', { name: p.name })}
               width={m.cover.width}
               height={m.cover.height}
               priority
@@ -93,7 +95,7 @@ export async function CaseStudyView({ project: p, study, locale }: { project: Pr
           <div className="container-site">
             <div className="grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-end">
               <h2 id="case-journey" className="font-light tracking-[-0.04em] [font-size:var(--text-headline)] [line-height:var(--text-headline--line-height)]">{t('journey')}</h2>
-              <p className="max-w-[48ch] text-lg text-sky-100 lg:justify-self-end">{t('journeyLead')}</p>
+              <p className="max-w-[48ch] text-lg text-sky-100 lg:justify-self-end">{tx('journeyLead')}</p>
             </div>
             <div className="mt-14 grid items-end gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.3fr)] lg:gap-14">
               {m.desktop ? (
@@ -148,12 +150,12 @@ export async function CaseStudyView({ project: p, study, locale }: { project: Pr
           <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(60%_80%_at_100%_0%,rgb(46_155_255/0.35),transparent_70%)]" />
           <div className="grid gap-8 lg:grid-cols-[minmax(0,1.3fr)_auto] lg:items-end">
             <div>
-              <h2 id="case-closing" className="font-light tracking-[-0.04em] [font-size:clamp(2.2rem,1.4rem+2.8vw,4rem)] [line-height:1]">{t('closingTitle')}</h2>
+              <h2 id="case-closing" className="font-light tracking-[-0.04em] [font-size:clamp(2.2rem,1.4rem+2.8vw,4rem)] [line-height:1]">{tx('closingTitle')}</h2>
               <p className="mt-5 max-w-[52ch] text-lg text-sky-100">{t('closingLead')}</p>
             </div>
             <div className="flex flex-wrap items-center gap-3">
               <Link href={talk} className="group inline-flex min-h-12 items-center gap-3 rounded-full bg-white py-2 pl-6 pr-2 font-medium text-navy hover:bg-sky-50">
-                {t('talk')}
+                {tx('talk')}
                 <span className="grid h-9 w-9 place-items-center rounded-full bg-navy text-white transition-transform duration-500 group-hover:rotate-45"><Arrow /></span>
               </Link>
               <Link href="/plans" className="inline-flex min-h-12 items-center rounded-full px-5 font-medium text-white underline-offset-4 hover:underline">{t('comparePlans')}</Link>

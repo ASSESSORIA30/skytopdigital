@@ -25,5 +25,11 @@
   "comparePlans": "Compara els plans",
   "videoAlt": "{name}: gravació del recorregut en {device}",
   "coverAlt": "{name}: portada de la web publicada",
-  "seeJourney": "Mira-ho a la gravació en {device}"
+  "seeJourney": "Mira-ho a la gravació en {device}",
+  "app": {
+    "talk": "Parlem d’un projecte així",
+    "journeyLead": "Gravació real de la interfície en mode local, amb dades inventades: cap client, CUPS ni NIF és real.",
+    "closingTitle": "Vols una eina feta a mida per al teu equip?",
+    "coverAlt": "{name}: interfície real amb dades inventades"
+  }
 }

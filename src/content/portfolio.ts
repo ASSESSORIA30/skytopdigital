@@ -35,6 +35,8 @@ export interface Project {
 export interface CaseStudy {
   /** Date of the captures and recordings of the live site (ISO). */
   capturedAt?: string;
+  /** 'app' for software shown from its own interface (not a public website); changes the page wording. */
+  medium?: 'web' | 'app';
   /** What the project is and what we did, in two or three sentences. */
   intro: L;
   /** Parts of the live project the visitor can see; `gallery` points to a gallery image. */
@@ -126,36 +128,56 @@ export const projects: Project[] = [
     },
     scope: { ca: ['Mapa de processos', 'Disseny d’interfície', 'Desenvolupament a mida'], es: ['Mapa de procesos', 'Diseño de interfaz', 'Desarrollo a medida'] },
     caseStudy: {
-      "intro": {
-        "ca": "Centralitzem la gestió de clients, contractes i renovacions en un mateix espai. Cada equip pot seguir les seves tasques i consultar l’historial del client.",
-        "es": "Centralizamos la gestión de clientes, contratos y renovaciones en un mismo espacio. Cada equipo puede seguir sus tareas y consultar el historial del cliente."
+      capturedAt: '2026-12-03',
+      medium: 'app',
+      intro: {
+        ca: 'Centralitzem la gestió de clients, contractes i renovacions en un mateix espai. Cada equip pot seguir les seves tasques i consultar l’historial del client.',
+        es: 'Centralizamos la gestión de clientes, contratos y renovaciones en un mismo espacio. Cada equipo puede seguir sus tareas y consultar el historial del cliente.',
       },
-      "visible": [
+      visible: [
         {
-          "title": {
-            "ca": "Contractes i renovacions",
-            "es": "Contratos y renovaciones"
+          title: { ca: 'Contractes i renovacions', es: 'Contratos y renovaciones' },
+          text: {
+            ca: 'Seguiment de venciments, assignació de responsables i revisió de les propostes. A la gravació, un contracte passa a «Renovats» amb el nou venciment.',
+            es: 'Seguimiento de vencimientos, asignación de responsables y revisión de las propuestas. En la grabación, un contrato pasa a «Renovados» con el nuevo vencimiento.',
           },
-          "text": {
-            "ca": "Seguiment de venciments, assignació de responsables i revisió de les propostes.",
-            "es": "Seguimiento de vencimientos, asignación de responsables y revisión de las propuestas."
-          }
+          video: 'desktop',
         },
         {
-          "title": {
-            "ca": "Comissions i liquidacions",
-            "es": "Comisiones y liquidaciones"
+          title: { ca: 'Calendari de venciments', es: 'Calendario de vencimientos' },
+          text: {
+            ca: 'Els venciments del mes en un calendari, amb les renovacions previstes i els contractes vençuts.',
+            es: 'Los vencimientos del mes en un calendario, con las renovaciones previstas y los contratos vencidos.',
           },
-          "text": {
-            "ca": "Càlcul de comissions i seguiment de les liquidacions dels col·laboradors.",
-            "es": "Cálculo de comisiones y seguimiento de las liquidaciones de los colaboradores."
-          }
-        }
+          gallery: 0,
+        },
+        {
+          title: { ca: 'Pla del dia', es: 'Plan del día' },
+          text: {
+            ca: 'Les renovacions més properes ordenades per prioritat, amb accés directe per trucar o escriure al client.',
+            es: 'Las renovaciones más próximas ordenadas por prioridad, con acceso directo para llamar o escribir al cliente.',
+          },
+          gallery: 1,
+        },
+        {
+          title: { ca: 'Estadístiques de renovacions', es: 'Estadísticas de renovaciones' },
+          text: {
+            ca: 'Renovacions, pendents i perdudes per comercial, amb els motius de rebuig.',
+            es: 'Renovaciones, pendientes y perdidas por comercial, con los motivos de rechazo.',
+          },
+          gallery: 2,
+        },
       ],
-      "notes": {
-        "ca": [],
-        "es": []
-      }
+      notes: {
+        ca: [
+          'Captures i gravació del 3 de desembre de 2026, fetes amb la interfície real del CRM en mode local i amb dades inventades.',
+          'Les xifres que s’hi veuen surten d’aquestes dades de prova; no són resultats de l’assessoria.',
+        ],
+        es: [
+          'Capturas y grabación del 3 de diciembre de 2026, hechas con la interfaz real del CRM en modo local y con datos inventados.',
+          'Las cifras que se ven salen de estos datos de prueba; no son resultados de la asesoría.',
+        ],
+      },
     },
   },
   {

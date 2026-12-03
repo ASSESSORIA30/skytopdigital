@@ -4,7 +4,7 @@ import AxeBuilder from '@axe-core/playwright';
 const PAGES = [
   '/', '/serveis', '/serveis/webs-premium', '/serveis/software-i-automatitzacio', '/tarifes', '/parlem', '/projectes',
   '/blog', '/blog/web-per-subscripcio-o-pagament-unic', '/nosaltres', '/avis-legal', '/privadesa', '/cookies', '/condicions-subscripcio',
-  '/es', '/es/servicios/inteligencia-artificial', '/es/tarifas', '/es/hablemos', '/es/proyectos', '/es/blog',
+  '/projectes/crm-assessoria', '/es', '/es/proyectos/crm-assessoria', '/es/servicios/inteligencia-artificial', '/es/tarifas', '/es/hablemos', '/es/proyectos', '/es/blog',
 ];
 
 test.describe('public pages', () => {

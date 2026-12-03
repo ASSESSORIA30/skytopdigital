@@ -8,15 +8,15 @@ import { expect, test, type Page } from '@playwright/test';
 
 const L = {
   ca: {
-    home: '/', plans: '/tarifes', case: '/projectes/modulardom', talk: /\/parlem\?/,
-    caseCta: 'Parlem d’una web així', choose: (n: string) => `Vull el pla ${n}`, reference: 'Referència:',
+    home: '/', plans: '/tarifes', talk: /\/parlem\?/,
+    choose: (n: string) => `Vull el pla ${n}`, reference: 'Referència:',
     styles: 'Imagina la teva web', withStyle: 'Vull una web amb aquest estil', combine: 'Combina idees d’estils diferents',
     next: 'Continua', name: 'Nom i cognoms', email: 'Correu electrònic', company: 'Nom del negoci', privacy: /política de privadesa/,
     send: 'Envia la sol·licitud', thanks: 'Gràcies, Persona.', received: 'Entorn de prova: dades que ha rebut el servidor',
   },
   es: {
-    home: '/es', plans: '/es/tarifas', case: '/es/proyectos/modulardom', talk: /\/es\/hablemos\?/,
-    caseCta: 'Hablemos de una web así', choose: (n: string) => `Quiero el plan ${n}`, reference: 'Referencia:',
+    home: '/es', plans: '/es/tarifas', talk: /\/es\/hablemos\?/,
+    choose: (n: string) => `Quiero el plan ${n}`, reference: 'Referencia:',
     styles: 'Imagina tu web', withStyle: 'Quiero una web con este estilo', combine: 'Combina ideas de distintos estilos',
     next: 'Continuar', name: 'Nombre y apellidos', email: 'Correo electrónico', company: 'Nombre del negocio', privacy: /política de privacidad/,
     send: 'Envía la solicitud', thanks: 'Gracias, Persona.', received: 'Entorno de prueba: datos que ha recibido el servidor',
@@ -28,6 +28,11 @@ const PLANS = [
   { id: 'web-essential', name: 'Essential', cents: 3900 },
   { id: 'web-premium', name: 'Premium', cents: 7900 },
   { id: 'web-signature', name: 'Signature', cents: 14900 },
+] as const;
+
+const CASES = [
+  { slug: 'modulardom', name: 'ModularDom', cta: { ca: 'Parlem d’una web així', es: 'Hablemos de una web así' } },
+  { slug: 'crm-assessoria', name: 'CRM Assessoria', cta: { ca: 'Parlem d’un projecte així', es: 'Hablemos de un proyecto así' } },
 ] as const;
 
 interface Received {
@@ -66,22 +71,24 @@ async function finish(page: Page, lang: Lang) {
 for (const lang of ['ca', 'es'] as const) {
   const t = L[lang];
 
-  test(`${lang}: from the ModularDom case to «Parlem» with the case as reference`, async ({ page }) => {
-    await page.goto(t.case);
-    await expect(page.getByRole('heading', { level: 1, name: 'ModularDom' })).toBeVisible();
-    await page.getByRole('link', { name: t.caseCta }).first().click();
-    await expect(page).toHaveURL(new RegExp(`${t.talk.source}origen=modulardom$`));
-    await expect(page.getByText(t.reference)).toBeVisible();
-    await expect(page.getByText('ModularDom', { exact: true })).toBeVisible();
-    const { sent, received } = await finish(page, lang);
-    expect(sent.answers.entry).toBe('case:modulardom');
-    expect(sent.answers.referenceProject).toBe('modulardom');
-    if (received) {
-      expect(received.locale).toBe(lang);
-      expect(received.answers.entry).toBe('case:modulardom');
-      expect(received.answers.referenceProject).toBe('modulardom');
-    }
-  });
+  for (const c of CASES) {
+    test(`${lang}: from the ${c.name} case to «Parlem» with the case as reference`, async ({ page }) => {
+      await page.goto(lang === 'ca' ? `/projectes/${c.slug}` : `/es/proyectos/${c.slug}`);
+      await expect(page.getByRole('heading', { level: 1, name: c.name })).toBeVisible();
+      await page.getByRole('link', { name: c.cta[lang] }).first().click();
+      await expect(page).toHaveURL(new RegExp(`${t.talk.source}origen=${c.slug}$`));
+      await expect(page.getByText(t.reference)).toBeVisible();
+      await expect(page.getByText(c.name, { exact: true })).toBeVisible();
+      const { sent, received } = await finish(page, lang);
+      expect(sent.answers.entry).toBe(`case:${c.slug}`);
+      expect(sent.answers.referenceProject).toBe(c.slug);
+      if (received) {
+        expect(received.locale).toBe(lang);
+        expect(received.answers.entry).toBe(`case:${c.slug}`);
+        expect(received.answers.referenceProject).toBe(c.slug);
+      }
+    });
+  }
 
   for (const plan of PLANS) {
     test(`${lang}: from «${plan.name}» in Tarifes to «Parlem» with the plan selected`, async ({ page }) => {

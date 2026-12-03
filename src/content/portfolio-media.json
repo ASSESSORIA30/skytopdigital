@@ -78,5 +78,49 @@
         }
       }
     ]
+  },
+  "crm-assessoria": {
+    "cover": {
+      "src": "/projects/crm-assessoria/cover.webp",
+      "width": 1600,
+      "height": 1000,
+      "blur": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAABQAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JaQAAetEz7uVQAAD+8E3aMepOqEAJymGM7ftMqAZxA3gAAAA="
+    },
+    "desktop": {
+      "webm": "/projects/crm-assessoria/desktop.webm",
+      "mp4": "/projects/crm-assessoria/desktop.mp4",
+      "poster": "/projects/crm-assessoria/cover.webp",
+      "width": 1440,
+      "height": 900
+    },
+    "gallery": [
+      {
+        "src": "/projects/crm-assessoria/gallery-1.webp",
+        "width": 1600,
+        "height": 1000,
+        "alt": {
+          "ca": "CRM Assessoria: calendari de venciments del mes amb els contractes que cal renovar (dades inventades)",
+          "es": "CRM Assessoria: calendario de vencimientos del mes con los contratos que hay que renovar (datos inventados)"
+        }
+      },
+      {
+        "src": "/projects/crm-assessoria/gallery-2.webp",
+        "width": 1600,
+        "height": 1000,
+        "alt": {
+          "ca": "CRM Assessoria: pla del dia amb les renovacions prioritàries i accions de contacte (dades inventades)",
+          "es": "CRM Assessoria: plan del día con las renovaciones prioritarias y acciones de contacto (datos inventados)"
+        }
+      },
+      {
+        "src": "/projects/crm-assessoria/gallery-3.webp",
+        "width": 1600,
+        "height": 1000,
+        "alt": {
+          "ca": "CRM Assessoria: estadístiques de renovacions per comercial i motius de rebuig (dades inventades)",
+          "es": "CRM Assessoria: estadísticas de renovaciones por comercial y motivos de rechazo (datos inventados)"
+        }
+      }
+    ]
   }
 }

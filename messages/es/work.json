@@ -25,5 +25,11 @@
   "comparePlans": "Compara los planes",
   "videoAlt": "{name}: grabación del recorrido en {device}",
   "coverAlt": "{name}: portada de la web publicada",
-  "seeJourney": "Míralo en la grabación en {device}"
+  "seeJourney": "Míralo en la grabación en {device}",
+  "app": {
+    "talk": "Hablemos de un proyecto así",
+    "journeyLead": "Grabación real de la interfaz en modo local, con datos inventados: ningún cliente, CUPS ni NIF es real.",
+    "closingTitle": "¿Quieres una herramienta a medida para tu equipo?",
+    "coverAlt": "{name}: interfaz real con datos inventados"
+  }
 }

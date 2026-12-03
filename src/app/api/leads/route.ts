@@ -64,6 +64,36 @@ export async function POST(req: Request) {
   // Always recompute on the server; the browser total is only a preview.
   const quote = await recomputeQuote(data.items);
 
+  const formspreeUrl = process.env.LEADS_FORMSPREE_URL;
+  if (!features.supabaseAdmin && formspreeUrl) {
+    try {
+      const delivery = await fetch(formspreeUrl, {
+        method: 'POST',
+        headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+        signal: AbortSignal.timeout(10_000),
+        redirect: 'error',
+        body: JSON.stringify({
+          ...data.contact,
+          locale: data.locale,
+          entry: data.answers.entry,
+          referenceProject: data.answers.referenceProject,
+          creativeStyles: Array.isArray(data.answers.creativeStyles) ? data.answers.creativeStyles.join(', ') : undefined,
+          plans: quote.lines.map((line) => line.name[data.locale]).join(', '),
+          monthlyNetEuros: (quote.netCents / 100).toFixed(2),
+          answers: JSON.stringify(data.answers),
+          privacyConsent: data.consents.privacy,
+          commercialEmailConsent: data.consents.commercialEmail,
+          whatsappConsent: data.consents.whatsapp,
+        }),
+      });
+      if (delivery.ok) return NextResponse.json({ ok: true });
+      console.error('[leads] Formspree rejected the request', delivery.status);
+    } catch {
+      console.error('[leads] Formspree delivery failed');
+    }
+    return NextResponse.json({ ok: false, error: 'delivery_failed' }, { status: 502 });
+  }
+
   // Test environment (no database): nothing is stored or sent. The response says what the server
   // received and recomputed, so the request can be checked end to end from the preview.
   if (!features.supabaseAdmin) {

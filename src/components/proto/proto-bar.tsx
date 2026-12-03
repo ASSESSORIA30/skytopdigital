@@ -1,28 +1,40 @@
 'use client';
+
+import { useLocale } from 'next-intl';
+import { usePathname } from 'next/navigation';
 import { Link } from '@/i18n/navigation';
-import type { Concept } from './types';
+import { AudioDock } from './audio-dock';
+import { creativeStyles, selectedStyles } from './styles';
+import { CONCEPTS } from './types';
+import s from './proto-dock.module.css';
 
-const ITEMS: { id: Concept; letter: string; name: string }[] = [
-  { id: 'flow', letter: 'A', name: 'Flow' },
-  { id: 'dimension', letter: 'B', name: 'Dimension' },
-  { id: 'motion', letter: 'C', name: 'Motion' },
-];
+export function ProtoBar() {
+  const pathname = usePathname();
+  const ca = useLocale() === 'ca';
+  const [current] = selectedStyles(pathname.split('/').filter(Boolean).at(-1));
 
-/** Small floating switcher shown only on prototypes, to jump between the three concepts. */
-export function ProtoBar({ current }: { current: Concept }) {
+  if (!current) return null;
   return (
-    <nav aria-label="Prototips" className="fixed bottom-4 left-1/2 z-[60] flex -translate-x-1/2 items-center gap-1 rounded-full bg-navy/90 p-1 text-xs text-white shadow-[0_12px_30px_-10px_rgb(0_24_82/0.6)] backdrop-blur">
-      <Link href="/prototips" className="rounded-full px-3 py-2 text-white/70 hover:text-white">Prototips</Link>
-      {ITEMS.map((i) => (
-        <Link
-          key={i.id}
-          href={{ pathname: '/prototips/[concept]', params: { concept: i.id } }}
-          aria-current={i.id === current ? 'page' : undefined}
-          className={`rounded-full px-3 py-2 font-medium ${i.id === current ? 'bg-white text-navy' : 'text-white/80 hover:text-white'}`}
-        >
-          {i.letter}<span className="hidden sm:inline"> · {i.name}</span>
+    <div className={s.dock} data-style={current}>
+      <nav className={s.links} aria-label={ca ? 'Estils creatius' : 'Estilos creativos'}>
+        <Link href="/prototips" className={s.control}>
+          {ca ? 'Estils' : 'Estilos'}
         </Link>
-      ))}
-    </nav>
+        {CONCEPTS.map((concept, index) => (
+          <Link
+            key={concept}
+            prefetch={false}
+            href={{ pathname: '/prototips/[concept]', params: { concept } }}
+            aria-current={concept === current ? 'page' : undefined}
+            aria-label={creativeStyles[concept].name}
+            className={s.control}
+          >
+            <span className={s.short}>{'ABC'[index]}</span>
+            <span className={s.long}>{creativeStyles[concept].name}</span>
+          </Link>
+        ))}
+      </nav>
+      <AudioDock concept={current} ca={ca} />
+    </div>
   );
 }

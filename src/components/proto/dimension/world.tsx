@@ -10,19 +10,19 @@ import { jointFragment, jointVertex, skyFragment, skyVertex } from './shaders';
 export const SUN = new THREE.Vector3(-0.5, 0.78, 0.38).normalize();
 
 /** The haze every distance dissolves into: fog colour and sky horizon are the same value, so there is no horizon seam. */
-export const HAZE = '#eaf2fb';
+export const HAZE = '#efe7d9';
 
 function skyUniforms(sun: number) {
   return {
     uHorizon: { value: new THREE.Color(HAZE) },
-    uMid: { value: new THREE.Color('#c4e0fa') },
-    uZenith: { value: new THREE.Color('#6fb4f0') },
+    uMid: { value: new THREE.Color('#d9c9b5') },
+    uZenith: { value: new THREE.Color('#c9b29a') },
     uSunDir: { value: SUN.clone() },
     uSun: { value: sun },
   };
 }
 
-/** Gradient dome that travels with the camera: the sky-blue haze every slab stands against. */
+/** Gradient dome that travels with the camera: the warm haze every slab stands against. */
 export function Sky() {
   const mesh = useRef<THREE.Mesh>(null);
   const uniforms = useMemo(() => skyUniforms(1), []);
@@ -39,7 +39,7 @@ export function Sky() {
 
 /**
  * Image-based light built in the page (no HDR download): the same sky gradient, a broad overcast
- * softbox, the sun as a small hot card and two blue cards so glossy slabs pick up brand colour.
+ * softbox, the sun as a small hot card and two warm cards so glossy slabs pick up brand colour.
  * Rendered once into a cube map.
  */
 export function Daylight({ quality }: { quality: Quality }) {
@@ -53,31 +53,31 @@ export function Daylight({ quality }: { quality: Quality }) {
       {/* floor bounce: the white ground lights the underside of the slabs */}
       <mesh rotation-x={Math.PI / 2} position-y={-6} scale={90}>
         <circleGeometry args={[1, 24]} />
-        <meshBasicMaterial color="#f3f7fc" side={THREE.DoubleSide} toneMapped={false} />
+        <meshBasicMaterial color="#f4f0e8" side={THREE.DoubleSide} toneMapped={false} />
       </mesh>
       <Lightformer form="rect" intensity={3.2} color="#ffffff" position={[0, 14, 2]} rotation-x={Math.PI / 2} scale={[26, 14, 1]} />
       <Lightformer form="circle" intensity={14} color="#fff4e2" position={[SUN.x * 20, SUN.y * 20, SUN.z * 20]} target={[0, 0, 0]} scale={3.2} />
-      <Lightformer form="rect" intensity={2.4} color="#8fd4ff" position={[-16, 3, -4]} rotation-y={Math.PI / 2} scale={[18, 5, 1]} />
-      <Lightformer form="rect" intensity={1.5} color="#0085f4" position={[16, 2, 6]} rotation-y={-Math.PI / 2} scale={[12, 3, 1]} />
+      <Lightformer form="rect" intensity={2.4} color="#fff0d9" position={[-16, 3, -4]} rotation-y={Math.PI / 2} scale={[18, 5, 1]} />
+      <Lightformer form="rect" intensity={1.5} color="#a16d36" position={[16, 2, 6]} rotation-y={-Math.PI / 2} scale={[12, 3, 1]} />
       <Lightformer form="rect" intensity={1.8} color="#ffffff" position={[0, 4, -18]} scale={[30, 3, 1]} />
     </Environment>
   );
 }
 
 /**
- * Polished ice-white ground. Desktop: a planar reflection (blurred with roughness) so every slab
+ * Polished limestone floor. Desktop: a planar reflection (blurred with roughness) so every slab
  * stands on its own image; phones: plain glossy floor. Both receive the soft sun shadows and carry
  * the hairline joints.
  */
 export function Floor({ quality }: { quality: Quality }) {
-  const joints = useMemo(() => ({ uCell: { value: 6 }, uJoint: { value: new THREE.Color('#b9cbe0') }, uOpacity: { value: 0.6 } }), []);
+  const joints = useMemo(() => ({ uCell: { value: 6 }, uJoint: { value: new THREE.Color('#b9a891') }, uOpacity: { value: 0.6 } }), []);
   return (
     <group position={[0, 0, -20]}>
       <mesh rotation-x={-Math.PI / 2} receiveShadow>
         <circleGeometry args={[260, 48]} />
         {quality === 'high' ? (
           <MeshReflectorMaterial
-            resolution={1024}
+            resolution={512}
             blur={[420, 140]}
             mixBlur={1}
             mixStrength={0.62}
@@ -86,11 +86,11 @@ export function Floor({ quality }: { quality: Quality }) {
             depthScale={0}
             roughness={0.62}
             metalness={0}
-            color="#f6f9fc"
+            color="#f4f0e8"
             envMapIntensity={0.35}
           />
         ) : (
-          <meshStandardMaterial color="#f1f5fa" roughness={0.4} envMapIntensity={0.5} />
+          <meshStandardMaterial color="#eee6d9" roughness={0.4} envMapIntensity={0.5} />
         )}
       </mesh>
       <mesh rotation-x={-Math.PI / 2} position-y={0.004} renderOrder={1}>
@@ -126,7 +126,7 @@ export function Sun({ quality, frameRef }: { quality: Quality; frameRef: React.R
   });
   return (
     <>
-      <hemisphereLight args={['#dcefff', '#f4f7fb', 0.4]} />
+      <hemisphereLight args={['#fff0dc', '#d9c9b5', 0.4]} />
       <directionalLight
         ref={light}
         castShadow

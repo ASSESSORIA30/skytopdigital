@@ -5,6 +5,8 @@ import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
 import type { Catalog } from '@/lib/catalog/types';
+import { CONCEPTS, type Concept } from '@/components/proto/types';
+import { creativeStyles } from '@/components/proto/styles';
 import { formatEuros, type Quote } from '@/lib/pricing/engine';
 
 const NEEDS = ['web-new', 'web-redesign', 'shop', 'software', 'automation', 'ai'] as const;
@@ -23,7 +25,15 @@ export function recommendPlan(needs: Need[], level: Level): string | null {
 
 const input = 'mt-2 w-full rounded-2xl border border-line-strong bg-white px-4 py-3.5 text-ink placeholder:text-ink-faint focus:border-action focus:outline-none focus:ring-4 focus:ring-sky-100 aria-[invalid=true]:border-danger';
 
-export function SimpleConfigurator({ catalog, preselect, bookingUrl }: { catalog: Catalog; preselect?: string; bookingUrl?: string }) {
+interface SimpleConfiguratorProps {
+  catalog: Catalog;
+  preselect?: string;
+  initialStyles?: Concept[];
+  initialWeb?: boolean;
+  bookingUrl?: string;
+}
+
+export function SimpleConfigurator({ catalog, preselect, initialStyles = [], initialWeb, bookingUrl }: SimpleConfiguratorProps) {
   const t = useTranslations('configurator');
   const locale = useLocale() as Locale;
   const formId = useId();
@@ -31,7 +41,8 @@ export function SimpleConfigurator({ catalog, preselect, bookingUrl }: { catalog
   const honeypot = useRef<HTMLInputElement>(null);
   const preLevel = (LEVELS as readonly string[]).includes(preselect ?? '') ? (preselect as Level) : 'auto';
   const [step, setStep] = useState(0);
-  const [needs, setNeeds] = useState<Need[]>(preLevel !== 'auto' ? ['web-new'] : []);
+  const [needs, setNeeds] = useState<Need[]>(preLevel !== 'auto' || initialWeb ? ['web-new'] : []);
+  const [styles, setStyles] = useState(initialStyles);
   const [level, setLevel] = useState<Level>(preLevel);
   const [f, setF] = useState({ name: '', email: '', phone: '', company: '', sector: '', website: '', message: '' });
   const [consents, setConsents] = useState({ privacy: false, commercialEmail: false, whatsapp: false });
@@ -88,7 +99,15 @@ export function SimpleConfigurator({ catalog, preselect, bookingUrl }: { catalog
         body: JSON.stringify({
           locale,
           contact: { name: f.name, email: f.email, phone: f.phone, company: f.company, website: f.website },
-          answers: { source: 'configurator', needs, level, sector: f.sector || undefined, message: f.message || undefined, customQuote: custom },
+          answers: {
+            source: 'configurator',
+            needs,
+            level,
+            sector: f.sector || undefined,
+            message: f.message || undefined,
+            customQuote: custom,
+            creativeStyles: wantsWeb && styles.length ? styles : undefined,
+          },
           items: plan ? [{ productId: plan }] : [],
           consents: { privacy: true, commercialEmail: consents.commercialEmail, whatsapp: consents.whatsapp },
           honeypot: honeypot.current?.value ?? '',
@@ -186,6 +205,31 @@ export function SimpleConfigurator({ catalog, preselect, bookingUrl }: { catalog
             </div>
           </fieldset>
           {errors.needs ? <p id={`${formId}-needs`} className="mt-3 text-sm text-danger" role="alert">{errors.needs}</p> : null}
+          {wantsWeb ? (
+            <fieldset className="mt-8">
+              <legend className="text-lg font-semibold text-ink">{t('styles.title')}</legend>
+              <p className="mt-2 text-ink-soft">{t('styles.hint')}</p>
+              <div className="mt-4 flex flex-wrap gap-3">
+                {CONCEPTS.map((concept) => (
+                  <label key={concept} className="cursor-pointer">
+                    <input
+                      type="checkbox"
+                      className="peer sr-only"
+                      checked={styles.includes(concept)}
+                      onChange={(event) => {
+                        const checked = event.currentTarget.checked;
+                        setStyles((current) => checked ? [...current, concept] : current.filter((value) => value !== concept));
+                      }}
+                    />
+                    <span className="flex items-center gap-2 rounded-full border border-line-strong bg-white px-5 py-3 text-sm font-semibold text-ink peer-checked:border-action peer-checked:bg-sky-100 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-action">
+                      <span className="h-3 w-3 rounded-full border border-black/10" style={{ backgroundColor: creativeStyles[concept].palette[2] }} aria-hidden />
+                      {creativeStyles[concept].name}
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          ) : null}
           {wantsWeb ? (
             <fieldset className="mt-10">
               <legend className="text-lg font-semibold text-ink">{t('needs.levelTitle')}</legend>

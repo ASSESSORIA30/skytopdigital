@@ -147,11 +147,11 @@ interface StrandDef {
 
 const STRANDS: StrandDef[] = [
   // main: sky-blue liquid glass
-  { width: 1.3, bulge: 0.55, offsetR: 0, phase: 0, turns: 0, twist: 0, u0: 0, tint: '#bfe6ff', deep: '#0a56e0', iri: 0.22, absorb: 0.62, blur: 0, segU: 360, segV: 18 },
+  { width: 1.3, bulge: 0.55, offsetR: 0, phase: 0, turns: 0, twist: 0, u0: 0, tint: '#bce9ff', deep: '#0864d7', iri: 0.22, absorb: 0.62, blur: 0, segU: 360, segV: 18 },
   // pearl: frosted white band, the "S" of the logo
   { width: 0.55, bulge: 0.35, offsetR: 0.5, phase: 1.2, turns: 2, twist: 1.1, u0: 0, tint: '#ffffff', deep: '#9fd2ff', iri: 0.12, absorb: 0.3, blur: 0.12, segU: 300, segV: 8 },
   // accent: a thin electric line
-  { width: 0.1, bulge: 0.9, offsetR: 0.78, phase: 3.6, turns: 3, twist: 2.4, u0: 0, tint: '#2f8dff', deep: '#001e9c', iri: 0.05, absorb: 0.85, blur: 0.02, segU: 300, segV: 4 },
+  { width: 0.1, bulge: 0.9, offsetR: 0.78, phase: 3.6, turns: 3, twist: 2.4, u0: 0, tint: '#00c8ee', deep: '#092c69', iri: 0.05, absorb: 0.85, blur: 0.02, segU: 300, segV: 4 },
 ];
 
 function Strand({ def, shared, low }: { def: StrandDef; shared: Record<string, THREE.IUniform>; low: boolean }) {
@@ -216,7 +216,7 @@ function Ribbons({ stateRef, still, low }: { stateRef: React.RefObject<FlowState
 export default function RibbonScene({ stateRef, tier, still, onReady }: { stateRef: React.RefObject<FlowState>; tier: 'low' | 'high'; still: boolean; onReady?: () => void }) {
   return (
     <Canvas
-      dpr={tier === 'high' ? [1, 1.75] : [1, 1.3]}
+      dpr={tier === 'high' ? [1, 1.55] : [1, 1.15]}
       camera={{ position: [0, 0, 8], fov: 35, near: 0.1, far: 40 }}
       gl={{ antialias: true, alpha: true, powerPreference: 'high-performance', preserveDrawingBuffer: still }}
       frameloop={still ? 'demand' : 'always'}

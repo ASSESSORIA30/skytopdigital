@@ -8,6 +8,7 @@ import { categoryLabels } from '@/content/insights';
 import { loadPublicCatalog } from '@/lib/catalog/load';
 import { listPosts } from '@/lib/insights';
 import { pageMetadata } from '@/lib/seo';
+import { CreativeShowcase } from '@/components/proto/creative-showcase';
 import { Hero } from '@/components/home/hero';
 import { ProjectStage } from '@/components/showcase/project-stage';
 import { PricingTrio } from '@/components/pricing/pricing-trio';
@@ -30,6 +31,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
   return (
     <>
       <Hero />
+      <CreativeShowcase locale={locale} />
 
       {/* Projects: one cinematic scene per real project (shown only when its real media exists). */}
       {work.length ? (

@@ -31,13 +31,13 @@ export interface SlabDef {
 
 export const SLABS: readonly SlabDef[] = [
   { id: 'base', d: symbolPaths.base, depth: 0.55, thickness: 0.085, introYaw: -64, phase: 0.0,
-    gradient: { a: [40, 930], b: [860, 680], stops: [[0, '#0a3690'], [1, '#1557c4']] } },
+    gradient: { a: [40, 930], b: [860, 680], stops: [[0, '#332c25'], [1, '#776b5d']] } },
   { id: 'ribbon', d: symbolPaths.ribbon, depth: 1, thickness: 0.06, introYaw: 48, phase: 1.7,
-    gradient: { a: [300, 520], b: [780, 770], stops: [[0, '#ffffff'], [0.55, '#eef8ff'], [1, '#b9e4ff']] } },
+    gradient: { a: [300, 520], b: [780, 770], stops: [[0, '#ffffff'], [0.55, '#f4f0e8'], [1, '#d9c9b5']] } },
   { id: 'core', d: symbolPaths.core, depth: 1.5, thickness: 0.07, introYaw: -38, phase: 3.1,
-    gradient: { a: [640, 400], b: [850, 700], stops: [[0, '#0f63d8'], [1, '#02348f']] } },
+    gradient: { a: [640, 400], b: [850, 700], stops: [[0, '#a16d36'], [1, '#514337']] } },
   { id: 'peak', d: symbolPaths.peak, depth: 2.1, thickness: 0.05, introYaw: 30, phase: 4.6,
-    gradient: { a: [620, 60], b: [200, 620], stops: [[0, '#5ad9ff'], [1, '#0b86f6']] } },
+    gradient: { a: [620, 60], b: [200, 620], stops: [[0, '#f4f0e8'], [1, '#a16d36']] } },
 ];
 
 const PX = 910; // the brand viewBox is "20 30 910 910"
@@ -125,14 +125,14 @@ export interface SlabNodes { outer: THREE.Group | null; inner: THREE.Group | nul
 function SlabMaterial({ id, quality }: { id: SlabId; quality: Quality }) {
   if (id === 'peak') {
     return quality === 'high' ? (
-      // Cyan architectural glass: the only clear transmissive piece of the symbol.
+      // Warm architectural glass: the only clear transmissive piece of the symbol.
       <meshPhysicalMaterial
         vertexColors
         transmission={1}
         thickness={0.07}
         ior={1.45}
         roughness={0.05}
-        attenuationColor="#3aa8ff"
+        attenuationColor="#c6a37b"
         attenuationDistance={2.4}
         clearcoat={1}
         clearcoatRoughness={0.03}
@@ -158,19 +158,19 @@ function SlabMaterial({ id, quality }: { id: SlabId; quality: Quality }) {
         iridescenceThicknessRange={[180, 420]}
         sheen={0.6}
         sheenRoughness={0.4}
-        sheenColor="#cfeaff"
+        sheenColor="#f4f0e8"
         envMapIntensity={1.05}
       />
     );
   }
-  // Electric / deep blue lacquer under a clear coat.
+  // Stone and brushed bronze with a satin response.
   return (
     <meshPhysicalMaterial
       vertexColors
-      roughness={id === 'core' ? 0.2 : 0.26}
-      metalness={id === 'core' ? 0.12 : 0.2}
-      clearcoat={1}
-      clearcoatRoughness={0.06}
+      roughness={id === 'core' ? 0.34 : 0.78}
+      metalness={id === 'core' ? 0.68 : 0.04}
+      clearcoat={id === 'core' ? 0.28 : 0.06}
+      clearcoatRoughness={0.26}
       envMapIntensity={1.15}
     />
   );

@@ -7,6 +7,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import { useGSAP } from '@gsap/react';
 import { Link } from '@/i18n/navigation';
+import { styleConfigurator } from '../styles';
 import { ProjectVideo } from '@/components/showcase/project-video';
 import type { ProtoProject, ProtoProps } from '../types';
 import { useGLTier } from '../use-gl-tier';
@@ -82,7 +83,7 @@ function Plate({ project, soon, variant, onEnergy }: { project: ProtoProject; so
 export function FlowPrototype({ copy, plans, projects }: ProtoProps) {
   const root = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
-  const flow = useRef<FlowState>({ pose: 0, grow: 0, energy: 0, px: 0.45, py: 0.1 });
+  const flow = useRef<FlowState>({ pose: 0, grow: 1, energy: 0, px: 0.45, py: 0.1 });
   const { tier, reduced } = useGLTier();
   const [ready, setReady] = useState(false);
   const gl = tier === 'low' || tier === 'high';
@@ -96,7 +97,6 @@ export function FlowPrototype({ copy, plans, projects }: ProtoProps) {
   // The ribbon draws itself once the first frame exists.
   const onReady = useCallback(() => {
     setReady(true);
-    gsap.to(flow.current, { grow: 1, duration: 2.6, ease: 'power2.out' });
   }, []);
 
   useEffect(() => {
@@ -106,6 +106,7 @@ export function FlowPrototype({ copy, plans, projects }: ProtoProps) {
       flow.current.px = (e.clientX / window.innerWidth) * 2 - 1;
       flow.current.py = -((e.clientY / window.innerHeight) * 2 - 1);
     };
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
     window.addEventListener('pointermove', move, { passive: true });
     return () => window.removeEventListener('pointermove', move);
   }, []);
@@ -211,7 +212,7 @@ export function FlowPrototype({ copy, plans, projects }: ProtoProps) {
   );
 
   return (
-    <div ref={root} className="flow-sky relative overflow-x-clip text-ink">
+    <div ref={root} className="flow-sky relative overflow-x-clip text-ink [--color-navy:#092c69] [--color-action:#0864d7]">
       <ProtoSmoothScroll />
 
       {/* The ribbon lives behind the whole page. With reduced motion it is a single still in the hero. */}
@@ -221,7 +222,7 @@ export function FlowPrototype({ copy, plans, projects }: ProtoProps) {
       {tier === 'none' ? (
         // No GPU / data saver: a still of the same ribbon, rendered from the same shader.
         // eslint-disable-next-line @next/next/no-img-element
-        <img src="/proto/flow-ribbon.webp" alt="" aria-hidden width={1440} height={900} className="pointer-events-none absolute left-0 top-0 z-0 h-[100lvh] w-full object-cover object-right" />
+        <img src="/proto/flow-ribbon.webp" alt="" aria-hidden width={1440} height={900} className="pointer-events-none absolute left-0 top-0 z-0 h-[100lvh] w-full object-cover object-right max-sm:h-[62svh] max-sm:object-center max-sm:opacity-65" />
       ) : null}
 
       {/* ───────── Hero ───────── */}
@@ -231,7 +232,7 @@ export function FlowPrototype({ copy, plans, projects }: ProtoProps) {
             <span className="flow-mask"><span className="flow-line font-light">{copy.titleA}</span></span>
             <span className="flow-mask"><span className="flow-line flow-line-2 font-semibold text-navy">{copy.titleB}</span></span>
           </h1>
-          <div className="mt-10 grid gap-8 md:mt-14 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
+          <div className="mt-6 grid gap-6 md:mt-14 md:gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
             <div className="flow-fade">
               <p className="max-w-[22ch] text-2xl font-light leading-[1.15] tracking-[-0.02em] md:text-[2rem]">{copy.claim}</p>
               <p className="mt-4 flex items-baseline gap-2">
@@ -242,7 +243,7 @@ export function FlowPrototype({ copy, plans, projects }: ProtoProps) {
             </div>
             <div className="flow-fade flow-fade-2 flex flex-wrap items-center gap-3">
               <Magnetic>
-                <Link href="/configurador" className="group inline-flex items-center gap-3 rounded-full bg-navy py-2 pl-7 pr-2 font-medium text-white transition-colors hover:bg-action">
+                <Link href={styleConfigurator('flow')} className="group inline-flex items-center gap-3 rounded-full bg-navy py-2 pl-7 pr-2 font-medium text-white transition-colors hover:bg-action">
                   {copy.cta}
                   <span className="grid h-11 w-11 place-items-center rounded-full bg-white text-navy transition-transform duration-500 group-hover:rotate-45"><Arrow /></span>
                 </Link>
@@ -391,7 +392,7 @@ export function FlowPrototype({ copy, plans, projects }: ProtoProps) {
           </div>
         </div>
         <div className="container-site mt-32 md:mt-48">
-          <Link href="/configurador" className="group flex items-end justify-between gap-6 text-navy">
+          <Link href={styleConfigurator('flow')} className="group flex items-end justify-between gap-6 text-navy">
             <span className="sr-only">{copy.finalTitle}</span>
             <span aria-hidden className="flow-mask"><span className={`flow-talk block whitespace-nowrap font-semibold tracking-[-0.06em] [font-size:clamp(4rem,21vw,22rem)] [line-height:0.86]`}>{copy.finalTitle}</span></span>
             <span aria-hidden className="mb-[3vw] grid h-16 w-16 shrink-0 place-items-center rounded-full bg-navy text-2xl text-white transition-[transform,background-color] duration-500 group-hover:rotate-45 group-hover:bg-action md:h-28 md:w-28 md:text-4xl"><Arrow /></span>

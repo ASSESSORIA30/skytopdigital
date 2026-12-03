@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import type { Locale } from '@/i18n/routing';
 import { loadPublicCatalog } from '@/lib/catalog/load';
 import { pageMetadata } from '@/lib/seo';
+import { selectedStyles } from '@/components/proto/styles';
 import { SimpleConfigurator } from '@/components/configurator/simple-configurator';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
@@ -12,10 +13,11 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
 }
 
 /** "Parlem": the simple commercial configurator (3 steps) is the contact page. */
-export default async function TalkPage({ params, searchParams }: { params: Promise<{ locale: Locale }>; searchParams: Promise<{ p?: string | string[] }> }) {
+export default async function TalkPage({ params, searchParams }: { params: Promise<{ locale: Locale }>; searchParams: Promise<{ p?: string | string[]; estil?: string | string[] }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const { p } = await searchParams;
+  const { p, estil } = await searchParams;
+  const styles = selectedStyles(estil);
   const t = await getTranslations('configurator');
   const catalog = await loadPublicCatalog();
   return (
@@ -26,7 +28,14 @@ export default async function TalkPage({ params, searchParams }: { params: Promi
           <h1 className="font-light tracking-[-0.045em] text-ink [font-size:var(--text-headline)] [line-height:var(--text-headline--line-height)]">{t('title')}</h1>
           <p className="mt-5 max-w-[56ch] text-lg text-ink-soft">{t('lead')}</p>
         </header>
-        <SimpleConfigurator catalog={catalog} preselect={typeof p === 'string' ? p : undefined} bookingUrl={process.env.NEXT_PUBLIC_BOOKING_URL || undefined} />
+        <SimpleConfigurator
+          key={JSON.stringify([p, estil])}
+          catalog={catalog}
+          preselect={typeof p === 'string' ? p : undefined}
+          initialStyles={styles}
+          initialWeb={estil === 'combina' || styles.length > 0}
+          bookingUrl={process.env.NEXT_PUBLIC_BOOKING_URL || undefined}
+        />
       </div>
     </div>
   );

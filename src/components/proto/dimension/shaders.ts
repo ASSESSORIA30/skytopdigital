@@ -86,7 +86,7 @@ void main() {
   float shown = (1.0 - smoothstep(front - 0.12, front, axis)) * uHasMap;
   float edge = smoothstep(front - 0.2, front, axis) * (1.0 - smoothstep(front, front + 0.02, axis)) * uHasMap;
   vec3 col = mix(uVeil, tex.rgb, shown);
-  col += vec3(0.55, 0.8, 1.0) * edge * 0.35;
+  col += vec3(1.0, 0.8, 0.56) * edge * 0.35;
 
   gl_FragColor = vec4(col, mask);
   #include <tonemapping_fragment>

@@ -15,15 +15,15 @@
 }
 
 .root {
-  --c-canvas: #f5f9fd;
-  --c-ink: #0a1a3a;
-  --c-soft: #3e4e6c;
-  --c-electric: #0085f4;
-  --c-action: #0070e0;
-  --c-navy: #001852;
-  --c-cyan: #31c8ff;
-  --c-sky: #dcefff;
-  --c-line: rgb(10 26 58 / 0.16);
+  --c-canvas: #f7f7f2;
+  --c-ink: #161616;
+  --c-soft: #525252;
+  --c-electric: #ff5122;
+  --c-action: #ff5122;
+  --c-navy: #161616;
+  --c-cyan: #ffce42;
+  --c-sky: #ffce42;
+  --c-line: rgb(22 22 22 / 0.16);
   --pad: clamp(1rem, 2.2vw, 2.75rem);
   --ease-flight: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-lift: cubic-bezier(0.7, 0, 0.2, 1);
@@ -157,7 +157,7 @@
   padding: 0.62em 1em 0.6em;
   border-radius: 99em;
   background: var(--c-action);
-  color: #fff;
+  color: var(--c-ink);
   font-size: max(0.118em, 1rem);
   line-height: 1;
   letter-spacing: 0;
@@ -169,7 +169,7 @@
   transition: background-color 0.3s linear;
 }
 .tag:hover {
-  background: var(--c-navy);
+  background: var(--c-cyan);
 }
 .tag small {
   font-size: 0.8em;
@@ -193,6 +193,7 @@
   --wght: 560;
   text-wrap: balance;
 }
+.mobilePrice { display: none; }
 .cta {
   grid-column: 1;
   grid-row: 4;
@@ -216,7 +217,7 @@
   border-radius: 99em;
   overflow: hidden;
   background: var(--c-action);
-  color: #fff;
+  color: var(--c-ink);
   font-size: 1.0625rem;
   line-height: 1.1;
   --wdth: 102;
@@ -229,7 +230,7 @@
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  background: var(--c-navy);
+  background: var(--c-cyan);
   transform: translateY(102%);
   transition: transform 0.55s var(--ease-flight);
 }
@@ -360,7 +361,7 @@
   padding: calc(var(--header-h, 4.5rem) + 1.4rem) 0 4.6rem;
   overflow: clip;
   background: var(--c-electric);
-  color: #fff;
+  color: var(--c-ink);
 }
 .stage[data-pinned] {
   height: 100svh;
@@ -419,11 +420,11 @@
   --wght: 300;
   /* Outline type: the fill hides the inner half of the stroke and any overlapping contours. */
   color: var(--c-electric);
-  -webkit-text-stroke: 2px #fff;
+  -webkit-text-stroke: 2px var(--c-ink);
   paint-order: stroke fill;
 }
 .mqTop .glyph {
-  fill: #fff;
+  fill: var(--c-ink);
 }
 .mqBottom {
   font-size: clamp(2.5rem, 7.2vw, 6.6rem);
@@ -855,7 +856,7 @@
   will-change: transform;
 }
 .cursorLabel {
-  color: #fff;
+  color: var(--c-ink);
   font-size: 0.8125rem;
   line-height: 1.05;
   text-align: center;
@@ -914,15 +915,19 @@
   }
   .l1 { font-size: 0.86em; }
   .l2 { font-size: 0.49em; text-align: left; padding: 0.2em 0 0.26em 0.03em; }
-  .l3 { font-size: 0.56em; }
+  .l3 { font-size: 0.52em; }
   .l4 { font-size: 0.93em; text-align: left; }
   .pill {
     width: 1.12em;
   }
-  .tag {
-    margin-left: -0.05em;
-    font-size: 0.875rem;
-    vertical-align: 4.4em;
+  .tag { display: none; }
+  .mobilePrice {
+    display: block;
+    margin-top: .55rem;
+    color: var(--c-ink);
+    font-size: .9rem;
+    text-decoration: underline;
+    text-underline-offset: .2em;
   }
   .claim {
     grid-row: 5;
@@ -933,6 +938,7 @@
     font-size: 1.5rem;
   }
   .cta {
+    width: 100%;
     grid-row: 6;
     padding: 1.25rem 0 0;
   }
@@ -1030,7 +1036,7 @@
 
 @media (max-width: 900px) and (max-height: 720px) {
   .hero {
-    --fs: min(27.4vw, 16.5svh);
+    --fs: min(25.5vw, 15.5svh);
     padding-top: calc(var(--header-h, 4.5rem) + 1.6rem);
   }
   .claim {

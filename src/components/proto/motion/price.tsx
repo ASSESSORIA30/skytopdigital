@@ -1,6 +1,7 @@
 'use client';
 import { useRef } from 'react';
 import { Link } from '@/i18n/navigation';
+import { styleConfigurator } from '../styles';
 import { Magnetic } from '../magnetic';
 import type { ProtoCopy, ProtoPlan } from '../types';
 import { MQ, SplitText, eases, gsap, useGSAP } from './setup';
@@ -146,7 +147,7 @@ export function Price({ copy, plans }: { copy: ProtoCopy; plans: ProtoPlan[] }) 
             <p className={styles.note}>{copy.plansNote}</p>
             <p className={styles.custom}>{copy.custom}</p>
             <Magnetic strength={0.3}>
-              <Link href="/configurador" className={`${styles.btn} ${styles.btnBig}`} data-cursor="">
+              <Link href={styleConfigurator('motion')} className={`${styles.btn} ${styles.btnBig}`} data-cursor="">
                 <span className={styles.btnDot} aria-hidden />
                 {copy.cta}
               </Link>

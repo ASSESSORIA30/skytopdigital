@@ -118,8 +118,8 @@ export default function DimensionCanvas(props: DimensionCanvasProps) {
   const { quality, mode, paused } = props;
   const wrap = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(true);
-  const maxDpr = quality === 'high' ? 1.75 : 1.3;
-  const [dpr, setDpr] = useState(quality === 'high' ? 1.5 : 1.15);
+  const maxDpr = quality === 'high' ? 1.55 : 1.15;
+  const [dpr, setDpr] = useState(quality === 'high' ? 1.35 : 1);
 
   // Stop rendering when the stage is off screen or the tab is hidden.
   useEffect(() => {
@@ -139,7 +139,7 @@ export default function DimensionCanvas(props: DimensionCanvasProps) {
     };
   }, []);
 
-  const frameloop = mode === 'still' || paused ? 'demand' : visible ? 'always' : 'never';
+  const frameloop = !visible ? 'never' : mode === 'still' || paused ? 'demand' : 'always';
 
   return (
     <div ref={wrap} style={{ position: 'absolute', inset: 0 }}>

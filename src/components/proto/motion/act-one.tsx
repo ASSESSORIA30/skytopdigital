@@ -1,8 +1,8 @@
 'use client';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Link } from '@/i18n/navigation';
+import { styleConfigurator } from '../styles';
 import { symbolPaths } from '@/components/brand/logo-data';
-import { SkySymbol } from '@/components/brand/symbol';
 import { Magnetic } from '../magnetic';
 import type { ProtoCopy, ProtoProject } from '../types';
 import { MQ, ScrollTrigger, SplitText, eases, gsap, useGSAP } from './setup';
@@ -364,7 +364,12 @@ export function ActOne({ copy, projects, labels }: { copy: ProtoCopy; projects: 
                 {a1}
               </span>
               <span className={styles.seed} data-seed>
-                <SkySymbol />
+                <svg viewBox="20 30 910 910" aria-hidden>
+                  <path fill="#FF5122" d={symbolPaths.peak} />
+                  <path fill="#161616" d={symbolPaths.base} />
+                  <path fill="#FF5122" d={symbolPaths.core} />
+                  <path fill="#FFCE42" d={symbolPaths.ribbon} />
+                </svg>
               </span>
             </span>
           </span>
@@ -403,10 +408,13 @@ export function ActOne({ copy, projects, labels }: { copy: ProtoCopy; projects: 
             </span>
           </span>
         </h1>
-        <p className={styles.claim}>{copy.claim}</p>
+        <p className={styles.claim}>
+          {copy.claim}
+          <Link href="/plans" className={styles.mobilePrice}>{copy.from} {copy.price}{copy.perMonth}</Link>
+        </p>
         <div className={styles.cta}>
           <Magnetic strength={0.25}>
-            <Link href="/configurador" className={styles.btn} data-cursor="">
+            <Link href={styleConfigurator('motion')} className={styles.btn} data-cursor="">
               <span className={styles.btnDot} aria-hidden />
               {copy.cta}
             </Link>
@@ -458,27 +466,27 @@ export function ActOne({ copy, projects, labels }: { copy: ProtoCopy; projects: 
       <svg className={styles.facets} data-facets aria-hidden focusable="false">
         <defs>
           <linearGradient id="flight-p" x1="620" y1="60" x2="200" y2="620" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stopColor="#3CD2FF" />
-            <stop offset="1" stopColor="#0784F8" />
+            <stop offset="0" stopColor="#FFCE42" />
+            <stop offset="1" stopColor="#FF5122" />
           </linearGradient>
           <linearGradient id="flight-r" x1="300" y1="520" x2="780" y2="770" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stopColor="#F6FDFF" />
-            <stop offset=".55" stopColor="#E3F7FF" />
-            <stop offset="1" stopColor="#93DBFE" />
+            <stop offset="0" stopColor="#F7F7F2" />
+            <stop offset=".55" stopColor="#FFCE42" />
+            <stop offset="1" stopColor="#FF5122" />
           </linearGradient>
           <linearGradient id="flight-c" x1="640" y1="400" x2="850" y2="700" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stopColor="#0A4FA3" />
-            <stop offset="1" stopColor="#022A6E" />
+            <stop offset="0" stopColor="#B7B7B7" />
+            <stop offset="1" stopColor="#161616" />
           </linearGradient>
           <linearGradient id="flight-b" x1="40" y1="930" x2="860" y2="680" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stopColor="#0B3A8F" />
-            <stop offset="1" stopColor="#1150B0" />
+            <stop offset="0" stopColor="#161616" />
+            <stop offset="1" stopColor="#FF5122" />
           </linearGradient>
         </defs>
         <g data-facet-group>
           <path fill="url(#flight-p)" d={symbolPaths.peak} />
           <path fill="url(#flight-b)" d={symbolPaths.base} />
-          <path fill="#001A55" opacity=".45" d={symbolPaths.crease} />
+          <path fill="#161616" opacity=".45" d={symbolPaths.crease} />
           <path fill="url(#flight-c)" d={symbolPaths.core} />
           <path fill="url(#flight-r)" d={symbolPaths.ribbon} />
         </g>

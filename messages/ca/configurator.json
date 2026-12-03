@@ -7,7 +7,11 @@
   "lead": "Tres passos, un minut. Et recomanem el pla que millor encaixa i et responem amb una proposta.",
   "stepOf": "Pas {current} de {total}",
   "steps": {
-    "needs": "Què necessites",
+    "styles": {
+    "title": "Estils que t’inspiren",
+    "hint": "Pots triar-ne diversos i explicar quins detalls vols combinar al missatge següent."
+  },
+  "needs": "Què necessites",
     "business": "El teu negoci",
     "result": "Recomanació"
   },

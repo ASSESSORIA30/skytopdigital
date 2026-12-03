@@ -7,7 +7,11 @@
   "lead": "Tres pasos, un minuto. Te recomendamos el plan que mejor encaja y te respondemos con una propuesta.",
   "stepOf": "Paso {current} de {total}",
   "steps": {
-    "needs": "Qué necesitas",
+    "styles": {
+    "title": "Estilos que te inspiran",
+    "hint": "Puedes elegir varios y contar qué detalles quieres combinar en el siguiente paso."
+  },
+  "needs": "Qué necesitas",
     "business": "Tu negocio",
     "result": "Recomendación"
   },

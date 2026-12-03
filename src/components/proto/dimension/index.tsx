@@ -6,6 +6,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import { useGSAP } from '@gsap/react';
 import { Link } from '@/i18n/navigation';
+import { styleConfigurator } from '../styles';
 import type { ProtoProps } from '../types';
 import { useGLTier } from '../use-gl-tier';
 import { ProtoSmoothScroll } from '../smooth';
@@ -27,7 +28,7 @@ const DimensionCanvas = dynamic(() => import('./scene'), { ssr: false });
  * panels, up to the price.
  */
 export function DimensionPrototype({ locale, copy, plans, projects }: ProtoProps) {
-  const { tier, reduced } = useGLTier();
+  const { tier, reduced } = useGLTier(700);
   const t = labels[locale];
   const root = useRef<HTMLDivElement>(null);
   const journey = useRef<JourneyState>(null);
@@ -151,7 +152,7 @@ export function DimensionPrototype({ locale, copy, plans, projects }: ProtoProps
   };
 
   return (
-    <div ref={root} className={s.root} data-mode={mode} data-ready={ready} data-paused={paused} onFocus={onFocus}>
+    <div ref={root} className={s.root} data-mode={mode} data-ready={gl && ready} data-paused={paused} onFocus={onFocus}>
       {mode === 'journey' ? <ProtoSmoothScroll /> : null}
       <div className={s.stage}>
         <div className={s.backdrop} aria-hidden />
@@ -180,7 +181,7 @@ export function DimensionPrototype({ locale, copy, plans, projects }: ProtoProps
           </h1>
           <div className={s.heroFoot}>
             <Magnetic strength={0.25}>
-              <Link href="/configurador" className={`${s.pill} ${s.pillPrimary}`}>{copy.cta}</Link>
+              <Link href={styleConfigurator('dimension')} className={`${s.pill} ${s.pillPrimary}`}>{copy.cta}</Link>
             </Magnetic>
             <a href="#dim-work" onClick={toWork} className={`${s.pill} ${s.pillGhost}`}>{copy.ctaWork}</a>
             <p className={s.heroNote}>
@@ -260,7 +261,7 @@ export function DimensionPrototype({ locale, copy, plans, projects }: ProtoProps
             <p className={s.note}>{copy.plansNote}</p>
             <p className={s.plansFoot}>
               <Magnetic strength={0.2}>
-                <Link href="/configurador" className={`${s.pill} ${s.pillPrimary} ${s.pillLarge}`}>{copy.cta}</Link>
+                <Link href={styleConfigurator('dimension')} className={`${s.pill} ${s.pillPrimary} ${s.pillLarge}`}>{copy.cta}</Link>
               </Magnetic>
             </p>
           </div>

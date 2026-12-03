@@ -1,0 +1,38 @@
+.card {
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+  border-radius: 1.65rem;
+  color: var(--ink);
+  background: var(--paper);
+}
+.card[data-style='flow'] { --paper: #f0f7ff; --ink: #092c69; }
+.card[data-style='dimension'] { --paper: #f4f0e8; --ink: #332c25; }
+.card[data-style='motion'] { --paper: #f7f7f2; --ink: #161616; }
+.art { position: relative; isolation: isolate; height: clamp(9rem, 19vw, 15rem); overflow: clip; }
+.art span { position: absolute; }
+.body { padding: clamp(1.2rem, 2vw, 1.8rem); }
+.swatches { display: flex; gap: .3rem; margin-top: 1.2rem; }
+.swatches span { width: .875rem; height: .875rem; border: 1px solid #16161630; border-radius: 50%; }
+.explore {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: .95rem;
+  border-radius: 999px;
+  color: var(--paper);
+  background: var(--ink);
+  font-weight: 600;
+}
+.explore:hover { outline: 1px solid currentColor; outline-offset: -4px; }
+.card[data-style='flow'] .art { background: radial-gradient(at 15% 35%, #f0f7ff, transparent 56%), linear-gradient(130deg, #bce9ff, #0864d7 70%, #092c69); }
+.card[data-style='flow'] .art span { inset: -65% -65% -42% 14%; border-radius: 50%; transform: rotate(-25deg); border: 1.35rem solid #f0f7ff91; box-shadow: inset 0 0 24px #00c8ee, 0 0 18px #092c6970; }
+.card[data-style='flow'] .art span:nth-child(2) { transform: translate(-13%, 8%) rotate(-31deg); border-color: #bce9ff95; }
+.card[data-style='flow'] .art span:nth-child(3) { transform: translate(-27%, 19%) rotate(-36deg); border-color: #00c8ee73; }
+.card[data-style='dimension'] .art { background: linear-gradient(144deg, #f4f0e8 0%, #d9c9b5 63%, #776b5d); }
+.card[data-style='dimension'] .art span { width: 26%; height: 74%; left: 23%; bottom: -3%; background: linear-gradient(110deg, #f4f0e8, #d9c9b5 75%, #776b5d 76%); transform: skewY(-21deg); box-shadow: 1rem 1rem 1.3rem #332c2550; }
+.card[data-style='dimension'] .art span:nth-child(2) { left: 47%; width: 23%; height: 56%; background: linear-gradient(110deg, #d9c9b5, #a16d36 72%, #332c25 73%); }
+.card[data-style='dimension'] .art span:nth-child(3) { left: 65%; width: 16%; height: 42%; background: linear-gradient(110deg, #d9c9b5, #776b5d 72%, #332c25 73%); }
+.card[data-style='motion'] .art { background: #161616; }
+.card[data-style='motion'] .art span { width: 120%; height: 27%; left: -10%; top: 17%; background: #ff5122; transform: rotate(-16deg); }
+.card[data-style='motion'] .art span:nth-child(2) { top: 53%; width: 94%; left: 20%; height: 19%; background: #ffce42; }
+.card[data-style='motion'] .art span:nth-child(3) { width: 35%; left: 48%; top: -30%; height: 160%; background: transparent; border-inline: 1px solid #b7b7b7; transform: skewX(-38deg); }

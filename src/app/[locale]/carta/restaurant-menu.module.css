@@ -195,3 +195,12 @@
   text-decoration-thickness: 1px;
   text-underline-offset: .23em;
 }
+
+.scene[data-scene='crimson'] { --field: #461465; --light: #9238bd; --shade: #230931; }
+.scene[data-scene='crimson'] .wordmark { color: #622384; }
+.scene[data-scene='crimson'] .ingredients li { line-height: 1.18; }
+@media (max-width: 480px) {
+  .selector { flex-wrap: nowrap; gap: .3rem; }
+  .selector :is(.arrow, .thumb) { flex-shrink: 0; width: clamp(2.35rem, 11vw, 2.85rem); height: clamp(2.35rem, 11vw, 2.85rem); }
+  .scene[data-scene='crimson'] .ingredients li { margin-block: .1rem; }
+}

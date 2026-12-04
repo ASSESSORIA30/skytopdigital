@@ -20,4 +20,14 @@ export const dishes = [
     ingredients: { ca: ['Pa torrat', 'Portobello a la brasa', 'Formatge fumat', 'Ruca'], es: ['Pan tostado', 'Portobello a la brasa', 'Queso ahumado', 'Rúcula'] },
     allergens: { ca: 'Gluten, llet', es: 'Gluten, leche' },
   },
+  {
+    name: ['Brasa', 'vermella'], cents: 1590, theme: 'crimson',
+    cut: { ca: 'Smash de vaca vella', es: 'Smash de vaca vieja' },
+    description: { ca: 'Smash de vaca vella amb galta de vaca melosa, brie fos i Maioracha japonesa en pa vermell Juanito Baker.', es: 'Smash de vaca vieja con carrillera melosa, brie fundido y Maioracha japonesa en pan rojo Juanito Baker.' },
+    ingredients: {
+      ca: ['Pa vermell Juanito Baker', 'Ceba caramel·litzada', 'Smash de vaca vella', 'Bacon', 'Formatge brie', 'Pulled de galta de vaca', 'Maioracha japonesa'],
+      es: ['Pan rojo Juanito Baker', 'Cebolla caramelizada', 'Smash de vaca vieja', 'Bacon', 'Queso brie', 'Carrillera de vaca desmechada', 'Maioracha japonesa'],
+    },
+    allergens: { ca: 'Gluten, llet, ou', es: 'Gluten, leche, huevo' },
+  },
 ] as const;

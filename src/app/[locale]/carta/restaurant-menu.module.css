@@ -71,7 +71,6 @@
 .purchase strong { font-size: clamp(1.75rem, 2.7vw, 3rem); font-weight: 600; letter-spacing: -.055em; font-variant-numeric: tabular-nums; }
 .purchase button { display: inline-flex; gap: 1.1rem; align-items: center; min-height: 3rem; padding: .65rem 1.15rem; border-radius: 2rem; background: var(--paper); color: #28170e; font-weight: 700; font-size: .94rem; box-shadow: 0 2px 0 #0002; }
 .purchase button span { font-size: 1.15rem; line-height: 1; }
-.scene[data-scene='lime'] .purchase button { background: var(--ink); color: var(--paper); }
 .menu button:hover { filter: brightness(.93); }
 .controls { min-height: clamp(4.75rem, 12svh, 7.5rem); gap: 1rem; }
 .controls > :is(.counter, .detailLink) { flex: 1; }

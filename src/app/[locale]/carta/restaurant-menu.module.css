@@ -24,7 +24,7 @@
 .orderButton span { min-width: 1.7rem; border-radius: 2rem; background: var(--paper); color: var(--coal); text-align: center; }
 .stage { flex: 1; display: grid; position: relative; isolation: isolate; overflow: clip; touch-action: pan-y pinch-zoom; background: #762419; }
 .scene {
-  --ink: #fff3da; --field: #8d291b; --light: #e85a32; --shade: #701e17;
+  --ink: #fff3da; --field: #aa251a; --light: #ff6a3d; --shade: #811911;
   grid-area: 1/1; position: relative; isolation: isolate; min-width: 0;
   display: grid; grid-template-columns: 44% 56%; align-content: center;
   min-height: clamp(26rem, 66svh, 51rem);
@@ -44,7 +44,7 @@
 .scene:not(:first-child) { opacity: 0; }
 .scene[inert] { pointer-events: none; }
 .scene[data-scene='lime'] { --ink: #29250e; --field: #ded745; --light: #ffed8b; --shade: #c4be3c; }
-.scene[data-scene='forest'] { --field: #204b39; --light: #668258; --shade: #173a2b; }
+.scene[data-scene='forest'] { --field: #15583b; --light: #449a55; --shade: #10412d; }
 .art { position: absolute; z-index: -1; inset: 0 2% 0 40%; pointer-events: none; }
 .halo {
   position: absolute; inset: 5% 1% 4%; opacity: .31;
@@ -129,7 +129,7 @@
 .thumb, .thumb[aria-current] { background: transparent; }
 .stage { position: absolute; inset: 0; touch-action: pinch-zoom; }
 .scene { min-height: 0; grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr) minmax(0, .66fr); padding: 5rem var(--gutter) 6rem; }
-.scene[data-scene='lime'] { --ink:#fff3da; --field:#554300; --light:#807221; --shade:#3a310b; }
+.scene[data-scene='lime'] { --ink:#fff3da; --field:#735c00; --light:#b39b0c; --shade:#453300; }
 .art { inset: 12% 18% 12% 27%; }
 .halo { display: none; }
 .wordmark { position: absolute; z-index: -2; inset: 0; display: grid; place-items: center; overflow: hidden; white-space: nowrap; color: transparent; -webkit-text-stroke: 1.5px currentColor; -webkit-text-stroke-color: #fff3da68; text-transform: uppercase; font-size: clamp(4rem, 11vw, 14rem); font-weight: 850; letter-spacing: -.07em; pointer-events: none; }
@@ -174,7 +174,7 @@
 .accent, .mist { position: absolute; object-fit: contain; pointer-events: none; }
 .accent { left: 18%; top: 8%; width: 11%; rotate: -32deg; filter: drop-shadow(2px 6px 6px #16090370); }
 .accentEnd { top: auto; left: auto; right: 12%; bottom: 4%; width: 12%; rotate: 36deg; }
-.mist { width: 28%; z-index: -1; filter: blur(clamp(7px, 1.2vw, 18px)); }
+.mist { width: 28%; z-index: -1; filter: blur(clamp(2px, .34vw, 5px)); }
 .mistStart { left: -15%; bottom: 9%; rotate: 28deg; }
 .mistEnd { right: -13%; top: 4%; rotate: -26deg; }
 @media (prefers-reduced-motion: no-preference) {

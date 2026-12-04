@@ -9,6 +9,7 @@ import { loadPublicCatalog } from '@/lib/catalog/load';
 import { listPosts } from '@/lib/insights';
 import { pageMetadata } from '@/lib/seo';
 import { CreativeShowcase } from '@/components/proto/creative-showcase';
+import { AudioDock } from '@/components/proto/audio-dock';
 import { HomeStage } from '@/components/home/stage';
 import { ProjectStage } from '@/components/showcase/project-stage';
 import { PlanSheet } from '@/components/pricing/plan-sheet';
@@ -30,6 +31,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
   const [web, ...custom] = services;
   return (
     <div className="agency-home">
+      <AudioDock concept="home" ca={locale === 'ca'} />
       <HomeStage
         copy={{
           titleA: t('hero.titleA'), titleB: t('hero.titleB'), claim: t('hero.claim'), from: t('hero.from'), price: t('hero.price'), perMonth: t('hero.perMonth'),
@@ -82,7 +84,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
       ) : null}
 
       {/* Services: websites first, then the two custom services. */}
-      <section aria-labelledby="services-title" className="py-24 md:py-32">
+      <section aria-labelledby="services-title" className="agency-lime py-24 md:py-32">
         <div className="container-site">
           <div className="mb-14 grid gap-6 lg:grid-cols-[1.1fr_1fr] lg:items-end">
             <h2 id="services-title" className="font-light tracking-[-0.04em] text-ink [font-size:var(--text-headline)] [line-height:var(--text-headline--line-height)]">{t('services.title')}</h2>
@@ -163,9 +165,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         </section>
       ) : null}
 
-      <section aria-labelledby="final-title" className="relative isolate overflow-hidden py-32 md:py-40">
+      <section aria-labelledby="final-title" className="agency-lime relative isolate overflow-hidden py-32 md:py-40">
 
-        <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-b from-canvas via-[#151815] to-canvas" />
         <div className="container-site text-center">
           <h2 id="final-title" className="font-light tracking-[-0.05em] text-navy [font-size:clamp(3.5rem,2rem+6vw,8rem)] [line-height:0.9]">{t('final.title')}</h2>
           <p className="mx-auto mt-7 max-w-[46ch] text-lg text-ink-soft">{t('final.lead')}</p>

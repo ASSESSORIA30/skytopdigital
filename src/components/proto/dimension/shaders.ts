@@ -25,7 +25,7 @@ void main() {
   vec3 col = mix(uHorizon, uMid, smoothstep(0.0, 0.2, h));
   col = mix(col, uZenith, smoothstep(0.14, 0.85, h));
   float s = max(dot(d, uSunDir), 0.0);
-  col += vec3(1.0, 0.96, 0.9) * (pow(s, 10.0) * 0.1 + pow(s, 90.0) * 0.35) * uSun;
+  col += vec3(0.95, 0.92, 0.86) * (pow(s, 8.0) * 0.05 + pow(s, 90.0) * 0.12) * uSun;
   gl_FragColor = vec4(col, 1.0);
   #include <colorspace_fragment>
 }`;
@@ -86,7 +86,7 @@ void main() {
   float shown = (1.0 - smoothstep(front - 0.12, front, axis)) * uHasMap;
   float edge = smoothstep(front - 0.2, front, axis) * (1.0 - smoothstep(front, front + 0.02, axis)) * uHasMap;
   vec3 col = mix(uVeil, tex.rgb, shown);
-  col += vec3(1.0, 0.8, 0.56) * edge * 0.35;
+  col += vec3(0.85, 0.55, 0.38) * edge * 0.4;
 
   gl_FragColor = vec4(col, mask);
   #include <tonemapping_fragment>

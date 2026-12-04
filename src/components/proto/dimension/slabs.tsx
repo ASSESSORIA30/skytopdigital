@@ -31,13 +31,13 @@ export interface SlabDef {
 
 export const SLABS: readonly SlabDef[] = [
   { id: 'base', d: symbolPaths.base, depth: 0.55, thickness: 0.085, introYaw: -64, phase: 0.0,
-    gradient: { a: [40, 930], b: [860, 680], stops: [[0, '#332c25'], [1, '#776b5d']] } },
+    gradient: { a: [40, 930], b: [860, 680], stops: [[0, '#2f135b'], [1, '#7134d7']] } },
   { id: 'ribbon', d: symbolPaths.ribbon, depth: 1, thickness: 0.06, introYaw: 48, phase: 1.7,
-    gradient: { a: [300, 520], b: [780, 770], stops: [[0, '#ffffff'], [0.55, '#f4f0e8'], [1, '#d9c9b5']] } },
+    gradient: { a: [300, 520], b: [780, 770], stops: [[0, '#93a9a8'], [0.55, '#813fff'], [1, '#5926a9']] } },
   { id: 'core', d: symbolPaths.core, depth: 1.5, thickness: 0.07, introYaw: -38, phase: 3.1,
-    gradient: { a: [640, 400], b: [850, 700], stops: [[0, '#a16d36'], [1, '#514337']] } },
+    gradient: { a: [640, 400], b: [850, 700], stops: [[0, '#ff88dd'], [0.5, '#ff43c4'], [1, '#84005e']] } },
   { id: 'peak', d: symbolPaths.peak, depth: 2.1, thickness: 0.05, introYaw: 30, phase: 4.6,
-    gradient: { a: [620, 60], b: [200, 620], stops: [[0, '#f4f0e8'], [1, '#a16d36']] } },
+    gradient: { a: [620, 60], b: [200, 620], stops: [[0, '#8ffff9'], [1, '#00efdf']] } },
 ];
 
 const PX = 910; // the brand viewBox is "20 30 910 910"
@@ -125,28 +125,28 @@ export interface SlabNodes { outer: THREE.Group | null; inner: THREE.Group | nul
 function SlabMaterial({ id, quality }: { id: SlabId; quality: Quality }) {
   if (id === 'peak') {
     return quality === 'high' ? (
-      // Warm architectural glass: the only clear transmissive piece of the symbol.
+      // Mineral glass: the only clear transmissive piece of the symbol.
       <meshPhysicalMaterial
         vertexColors
-        transmission={1}
+        transmission={0.55}
         thickness={0.07}
         ior={1.45}
-        roughness={0.05}
-        attenuationColor="#c6a37b"
-        attenuationDistance={2.4}
+        roughness={0.1}
+        attenuationColor="#00efdf"
+        attenuationDistance={4}
         clearcoat={1}
         clearcoatRoughness={0.03}
         iridescence={0.35}
         iridescenceIOR={1.3}
         specularIntensity={1}
-        envMapIntensity={1.25}
+        envMapIntensity={1.7}
       />
     ) : (
       <meshPhysicalMaterial vertexColors transparent opacity={0.88} roughness={0.08} clearcoat={1} clearcoatRoughness={0.05} envMapIntensity={1.3} />
     );
   }
   if (id === 'ribbon') {
-    // Pearl white: soft lacquer with a thin iridescent film.
+    // Lacquered slate: a lighter slate under a clear coat that carries the copper reflections.
     return (
       <meshPhysicalMaterial
         vertexColors
@@ -158,20 +158,20 @@ function SlabMaterial({ id, quality }: { id: SlabId; quality: Quality }) {
         iridescenceThicknessRange={[180, 420]}
         sheen={0.6}
         sheenRoughness={0.4}
-        sheenColor="#f4f0e8"
-        envMapIntensity={1.05}
+        sheenColor="#00efdf"
+        envMapIntensity={1.35}
       />
     );
   }
-  // Stone and brushed bronze with a satin response.
+  // Honed slate and polished copper.
   return (
     <meshPhysicalMaterial
       vertexColors
-      roughness={id === 'core' ? 0.34 : 0.78}
-      metalness={id === 'core' ? 0.68 : 0.04}
+      roughness={id === 'core' ? 0.28 : 0.82}
+      metalness={id === 'core' ? 0.86 : 0.02}
       clearcoat={id === 'core' ? 0.28 : 0.06}
       clearcoatRoughness={0.26}
-      envMapIntensity={1.15}
+      envMapIntensity={id === 'core' ? 1.8 : 1.15}
     />
   );
 }

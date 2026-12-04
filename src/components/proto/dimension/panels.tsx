@@ -47,8 +47,8 @@ export interface PanelNodes {
   focus: ((on: boolean) => void) | null;
 }
 
-const INK = '#332c25';
-const BLUE = '#76512f';
+const INK = '#f2ebe1';
+const BLUE = '#d99a70';
 const PX_PER_UNIT = 300;
 
 const drawGlassType = (project: ProtoProject, kind: PanelStage['type']): TypeDraw => (ctx, w, h, t) => {
@@ -126,9 +126,9 @@ function GlassPanel({ project, stage, quality, invalidate }: { project: ProtoPro
     <>
       <RoundedBox args={[w, h, 0.16]} radius={0.06} smoothness={quality === 'high' ? 4 : 2} castShadow receiveShadow>
         {quality === 'high' ? (
-          <meshPhysicalMaterial color="#f4f0e8" transmission={1} roughness={0.38} thickness={0.6} ior={1.3} attenuationColor="#d9c9b5" attenuationDistance={2.5} clearcoat={0.6} clearcoatRoughness={0.25} envMapIntensity={1} />
+          <meshPhysicalMaterial color="#8ca9a3" transmission={1} roughness={0.38} thickness={0.6} ior={1.3} attenuationColor="#293638" attenuationDistance={1.6} clearcoat={0.6} clearcoatRoughness={0.25} envMapIntensity={1} />
         ) : (
-          <meshPhysicalMaterial color="#f4f0e8" transparent opacity={0.82} roughness={0.35} clearcoat={0.5} envMapIntensity={1} />
+          <meshPhysicalMaterial color="#2f3f41" transparent opacity={0.86} roughness={0.35} clearcoat={0.5} envMapIntensity={1} />
         )}
       </RoundedBox>
       <mesh position-z={0.09} renderOrder={2}>
@@ -175,7 +175,7 @@ function MediaPanel({
       uSize: { value: new THREE.Vector2(w, h) },
       uRadius: { value: 0.09 },
       uImageAspect: { value: cover.width / cover.height },
-      uVeil: { value: new THREE.Color('#e6d9c6') },
+      uVeil: { value: new THREE.Color('#293638') },
     }),
     [w, h, cover.width, cover.height],
   );
@@ -262,9 +262,9 @@ function MediaPanel({
 
   return (
     <>
-      {/* pearl mount, like a print on a gallery board */}
+      {/* slate mount, like a print on a gallery board */}
       <RoundedBox args={[frameW, frameH, 0.18]} radius={0.07} smoothness={quality === 'high' ? 4 : 2} castShadow receiveShadow>
-        <meshPhysicalMaterial color="#f4f0e8" roughness={0.3} clearcoat={0.8} clearcoatRoughness={0.2} envMapIntensity={0.9} />
+        <meshPhysicalMaterial color="#293638" roughness={0.42} clearcoat={0.8} clearcoatRoughness={0.2} envMapIntensity={0.9} />
       </RoundedBox>
       <mesh position={[0, (caption - margin) / 2, 0.095]}>
         <planeGeometry args={[w, h]} />
@@ -321,7 +321,7 @@ export const FINALE_TYPE: V3 = [-8.5, 0.012, 17.5];
 export function FloorPrice({ price, perMonth, invalidate, register }: { price: string; perMonth: string; invalidate: () => void; register: (m: THREE.MeshStandardMaterial | null) => void }) {
   const draw = useMemo<TypeDraw>(
     () => (ctx, w, h, t) => {
-      ctx.fillStyle = '#a16d36';
+      ctx.fillStyle = '#bf8058';
       const s = h * 0.96;
       t.font(600, s, -0.06);
       ctx.fillText(price, 0, h * 0.84);

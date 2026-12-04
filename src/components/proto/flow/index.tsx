@@ -59,6 +59,7 @@ function Plate({ project, soon, variant, onEnergy }: { project: ProtoProject; so
   return (
     <article
       aria-labelledby={`flow-${project.slug}`}
+      data-sfx="card"
       onPointerEnter={() => onEnergy(1)}
       onPointerLeave={() => onEnergy(0)}
       className={`flow-plate relative flex min-h-[26rem] w-full shrink-0 flex-col justify-between overflow-hidden rounded-[2rem] p-7 md:p-12 lg:h-[70vh] lg:w-[68vw] lg:rounded-[2.75rem] ${shell}`}
@@ -271,7 +272,7 @@ export function FlowPrototype({ copy, plans, projects }: ProtoProps) {
           <h2 id="flow-services" className="mb-10 text-[0.72rem] font-medium uppercase tracking-[0.16em] text-ink-soft">{copy.servicesTitle}</h2>
           <ol className="grid gap-4 md:grid-cols-3">
             {copy.services.map((s, i) => (
-              <li key={s.name} className="flow-service rounded-[1.75rem] bg-white/70 p-7 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.85),0_40px_80px_-60px_rgb(0_60_160/0.5)] md:bg-white/45 md:backdrop-blur-xl md:backdrop-saturate-150 md:p-9">
+              <li key={s.name} data-sfx="card" className="flow-service rounded-[1.75rem] bg-white/70 p-7 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.85),0_40px_80px_-60px_rgb(0_60_160/0.5)] md:bg-white/45 md:backdrop-blur-xl md:backdrop-saturate-150 md:p-9">
                 <span className="tabular text-sm font-medium text-electric-ink">0{i + 1}</span>
                 <h3 className="mt-16 text-[1.7rem] font-medium leading-[1.05] tracking-[-0.03em] text-navy md:mt-28 md:text-[2rem]">{s.name}</h3>
                 <p className="mt-4 text-ink-soft">{s.text}</p>
@@ -373,7 +374,7 @@ export function FlowPrototype({ copy, plans, projects }: ProtoProps) {
           <h2 id="flow-plans" className="font-light tracking-[-0.05em] text-navy [font-size:clamp(2.4rem,1rem+4.6vw,6rem)] [line-height:0.95]">{copy.plansTitle}</h2>
           <ul className="mt-12 border-t border-ink/15">
             {plans.map((plan, i) => (
-              <li key={plan.id} className="flow-plan">
+              <li key={plan.id} className="flow-plan" data-sfx="card">
                 <Link href="/plans" className="group grid grid-cols-[2.5rem_minmax(0,1fr)_auto] items-baseline gap-4 border-b border-ink/15 py-7 transition-[padding] duration-500 hover:px-4 md:py-9">
                   <span className="tabular text-sm text-ink-faint">0{i + 1}</span>
                   <span className="font-light tracking-[-0.04em] text-ink transition-colors group-hover:text-action [font-size:clamp(2rem,1rem+3.4vw,4.6rem)] [line-height:1]">{plan.name}</span>

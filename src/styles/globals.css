@@ -283,7 +283,7 @@ body:has(.agency-home) {
 }
 .caliu-card-copy { align-self: center; padding: clamp(1.5rem, 5vw, 5rem); }
 .caliu-card-copy h2 { font-size: clamp(4.5rem, 7vw, 8rem); line-height: 1; letter-spacing: -.085em; margin: .55rem 0 1rem; font-weight: 750; }
-.caliu-card-copy h2 span { color: #ff744d; }
+.caliu-card-copy h2 span { color: var(--color-action); }
 .caliu-open { display: inline-flex; align-items: center; gap: 1.1rem; margin-top: 1.75rem; background: var(--color-action); color: #080909; padding: .65rem 1.1rem; border-radius: 2rem; font-weight: 650; }
 @media (max-width: 700px) {
   .agency-home .caliu-card { grid-template-columns: 1fr; }
@@ -302,3 +302,24 @@ body:has(.agency-home) > footer > [aria-hidden]:not(:last-child) { display: none
 body:has(.agency-home) > footer .glass { background: #151715; box-shadow: inset 0 0 0 1px #f5f6ef22; }
 body:has(.agency-home) > :is(header,footer) .bg-action { color: #080909; }
 .agency-home #tarifes .bg-navy { background: #c8ff38; }
+
+/* Full lime fields give the accent its own space between the black chapters. */
+.agency-home .agency-lime {
+  --color-ink: #080909;
+  --color-ink-soft: #252916;
+  --color-navy: #080909;
+  --color-electric-ink: #334400;
+  background: #c8ff38;
+  color: var(--color-ink);
+}
+.agency-home .agency-lime a.group {
+  --color-ink: #fff;
+  --color-ink-soft: #e6e9e0;
+  --color-navy: #c8ff38;
+  --color-electric-ink: #c8ff38;
+  background: #080909;
+}
+.agency-home .agency-lime a.group > [aria-hidden] { background: none; }
+.agency-home .agency-lime a.group span.bg-white { background: #c8ff38; color: #080909; }
+.agency-home .agency-lime > div > a.bg-action { background: #080909; color: #fff; }
+.agency-home .agency-lime > div > a.bg-action:hover { background: #262b18; }

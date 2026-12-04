@@ -271,20 +271,24 @@ body:has(.agency-home) {
 .agency-home .caliu-card {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  border: 1px solid var(--color-line);
-  background: #141615;
+  border: 1px solid #fff;
+  background: var(--color-action);
+  color: #080909;
+  --color-ink: #080909;
+  --color-ink-soft: #253016;
+  --color-electric-ink: #253016;
   overflow: hidden;
   border-radius: 1.15rem;
 }
-.caliu-card:hover { outline: 1px solid var(--color-action); }
+.caliu-card:hover { outline: 1px solid #fff; }
 .caliu-photo {
   min-height: 23rem;
   background: #271a12 url('/projects/caliu/dish-0.webp') center 53% / cover no-repeat;
 }
 .caliu-card-copy { align-self: center; padding: clamp(1.5rem, 5vw, 5rem); }
 .caliu-card-copy h2 { font-size: clamp(4.5rem, 7vw, 8rem); line-height: 1; letter-spacing: -.085em; margin: .55rem 0 1rem; font-weight: 750; }
-.caliu-card-copy h2 span { color: var(--color-action); }
-.caliu-open { display: inline-flex; align-items: center; gap: 1.1rem; margin-top: 1.75rem; background: var(--color-action); color: #080909; padding: .65rem 1.1rem; border-radius: 2rem; font-weight: 650; }
+.caliu-card-copy h2 span { color: #fff; }
+.caliu-open { display: inline-flex; align-items: center; gap: 1.1rem; margin-top: 1.75rem; background: #080909; color: #fff; padding: .65rem 1.1rem; border-radius: 2rem; font-weight: 650; }
 @media (max-width: 700px) {
   .agency-home .caliu-card { grid-template-columns: 1fr; }
   .caliu-photo { min-height: 12rem; aspect-ratio: 1.6; }

@@ -47,8 +47,39 @@ export function RestaurantMenu({ locale }: { locale: Locale }) {
         step(event.key === 'ArrowRight' ? 1 : -1);
       }
     };
+    let wheelTotal = 0;
+    let wheelHandled = false;
+    let lastWheelAt = -Infinity;
+
+    const onWheel = (event: WheelEvent) => {
+      if (order.current?.open || event.ctrlKey || event.metaKey) return;
+      if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+      if (event.cancelable) event.preventDefault();
+
+      // Trackpads emit a burst of events, including momentum after the fingers lift.
+      const now = performance.now();
+      if (now - lastWheelAt > 180) {
+        wheelTotal = 0;
+        wheelHandled = false;
+      }
+      lastWheelAt = now;
+      if (wheelHandled) return;
+
+      const unit = event.deltaMode === WheelEvent.DOM_DELTA_LINE ? 16
+        : event.deltaMode === WheelEvent.DOM_DELTA_PAGE ? window.innerHeight
+        : 1;
+      wheelTotal += event.deltaY * unit;
+      if (Math.abs(wheelTotal) < 24) return;
+      wheelHandled = true;
+      step(Math.sign(wheelTotal));
+    };
+
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    window.addEventListener('wheel', onWheel, { passive: false });
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('wheel', onWheel);
+    };
   }, []);
 
   useGSAP(() => {
@@ -113,9 +144,11 @@ export function RestaurantMenu({ locale }: { locale: Locale }) {
             const start = touch.current;
             touch.current = null;
             if (!start) return;
+            if (e.touches.length || e.changedTouches.length !== 1) return;
             const dx = e.changedTouches[0]!.clientX - start.x;
             const dy = e.changedTouches[0]!.clientY - start.y;
-            if (Math.abs(dx) > 42 && Math.abs(dx) > 1.4 * Math.abs(dy)) step(dx < 0 ? 1 : -1);
+            const distance = Math.abs(dx) > Math.abs(dy) ? dx : dy;
+            if (Math.abs(distance) > 42) step(distance < 0 ? 1 : -1);
           }}
         >
           {dishes.map((item, i) => (

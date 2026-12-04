@@ -64,9 +64,11 @@ export function RestaurantMenu({ locale }: { locale: Locale }) {
     const outgoing = panels.filter((panel) => panel !== incoming && Number(gsap.getProperty(panel, 'opacity')) > 0);
     const fresh = Number(gsap.getProperty(incoming, 'opacity')) === 0;
     const photo = incoming.querySelector('[data-food]');
+    const wordmark = incoming.querySelector('[data-wordmark]');
     const floating = incoming.querySelectorAll('[data-float]');
     if (fresh) {
       tl.set(incoming, { '--field-opacity': 0 }, 0)
+        .set(wordmark, { xPercent: 21 * sign, opacity: 0 }, 0)
         .set(photo, { xPercent: 88 * sign, rotation: 9 * sign, scale: 0.92 }, 0)
         .set(floating, { xPercent: 70 * sign, yPercent: -18, rotation: 18 * sign }, 0)
         .set(incoming.querySelector('[data-copy]'), { y: 16, opacity: 0 }, 0);
@@ -75,11 +77,13 @@ export function RestaurantMenu({ locale }: { locale: Locale }) {
     // The background dissolves on top of the old scene while the two photographs travel independently.
     for (const panel of outgoing) {
       tl.to(panel.querySelector('[data-food]'), { xPercent: -98 * sign, rotation: -7 * sign, scale: 0.94, duration: 0.86 }, 0)
+        .to(panel.querySelector('[data-wordmark]'), { xPercent: -19 * sign, opacity: 0, duration: 0.53 }, 0)
         .to(panel.querySelector('[data-copy]'), { y: -8, opacity: 0, duration: 0.25 }, 0)
         .to(panel.querySelectorAll('[data-float]'), { xPercent: -53 * sign, duration: 0.62 }, 0)
         .to(panel, { opacity: 0, duration: 0.2 }, 0.68);
     }
     tl.to(incoming, { '--field-opacity': 1, duration: 0.44 }, 0.36)
+      .to(wordmark, { xPercent: 0, opacity: 1, duration: 0.75 }, 0.08)
       .to(photo, { xPercent: 0, rotation: 0, scale: 1, duration: 0.86 }, 0)
       .to(floating, { xPercent: 0, yPercent: 0, rotation: 0, duration: 0.82, stagger: 0.035 }, 0)
       .to(incoming.querySelector('[data-copy]'), { y: 0, opacity: 1, duration: 0.48 }, 0.08);
@@ -114,7 +118,7 @@ export function RestaurantMenu({ locale }: { locale: Locale }) {
         >
           {dishes.map((item, i) => (
             <article key={item.theme} data-scene={item.theme} className={s.scene} inert={i !== selected} aria-hidden={i !== selected}>
-              <div className={s.wordmark} aria-hidden>{item.name.join(" ")}</div>
+              <div className={s.wordmark} data-wordmark aria-hidden>{item.name.join(" ")}</div>
               <div className={s.art} aria-hidden>
                 <div className={s.halo} />
                 <img className={`${s.mist} ${s.mistStart}`} alt="" src={imagePath('ingredient', i)} />

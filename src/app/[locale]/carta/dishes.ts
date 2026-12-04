@@ -9,8 +9,8 @@ export const dishes = [
   {
     name: ['Lima', 'cruixent'], cents: 1250, theme: 'lime',
     cut: { ca: 'Pollastre cruixent', es: 'Pollo crujiente' },
-    description: { ca: 'El pollastre cruix al primer mos. La col tallada ben fina, els cogombrets i la maionesa de llima hi aporten frescor.', es: 'El pollo cruje al primer bocado. La col cortada muy fina, los pepinillos y la mayonesa de lima le aportan frescura.' },
-    ingredients: { ca: ['Pa tendre', 'Pollastre cruixent', 'Amanida de col', 'Cogombrets', 'Maionesa de llima'], es: ['Pan tierno', 'Pollo crujiente', 'Ensalada de col', 'Pepinillos', 'Mayonesa de lima'] },
+    description: { ca: 'El pollastre cruix al primer mos. La ceba morada, els cogombrets i la maionesa de llima hi aporten frescor.', es: 'El pollo cruje al primer bocado. La cebolla morada, los pepinillos y la mayonesa de lima le aportan frescura.' },
+    ingredients: { ca: ['Pa tendre', 'Pollastre cruixent', 'Ceba morada', 'Cogombrets', 'Maionesa de llima'], es: ['Pan tierno', 'Pollo crujiente', 'Cebolla morada', 'Pepinillos', 'Mayonesa de lima'] },
     allergens: { ca: 'Gluten, ou', es: 'Gluten, huevo' },
   },
   {

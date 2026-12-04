@@ -188,3 +188,10 @@
   .accent { left: 14%; }
   .accentEnd { left: auto; right: 9%; }
 }
+
+.ingredients li {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 42%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .23em;
+}

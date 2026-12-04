@@ -9,7 +9,7 @@ export const creativeStyles = {
   },
   dimension: {
     name: 'DIMENSION',
-    palette: ['#100922', '#311759', '#00efdf', '#ff43c4', '#fff4ff'],
+    palette: ['#FBF8FF', '#E6DCF6', '#7134D7', '#00EFDF', '#FF43C4'],
     ca: 'Un recorregut cinematogràfic entre volums violetes, metall fúcsia i vidre turquesa.',
     es: 'Un recorrido cinematográfico entre volúmenes violetas, metal fucsia y vidrio turquesa.',
   },

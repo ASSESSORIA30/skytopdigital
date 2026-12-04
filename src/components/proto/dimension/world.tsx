@@ -13,19 +13,19 @@ export const SUN = new THREE.Vector3(-0.86, 0.46, 0.26).normalize();
  * Palette: violet structures, fuchsia metal and turquoise glass.
  * The haze every distance dissolves into: fog colour and sky horizon are the same value, so there is no horizon seam.
  */
-export const HAZE = '#20103f';
+export const HAZE = '#e6dcf6';
 
 function skyUniforms(sun: number) {
   return {
     uHorizon: { value: new THREE.Color(HAZE) },
-    uMid: { value: new THREE.Color('#170c31') },
-    uZenith: { value: new THREE.Color('#0a0616') },
+    uMid: { value: new THREE.Color('#f5edff') },
+    uZenith: { value: new THREE.Color('#fbf8ff') },
     uSunDir: { value: SUN.clone() },
     uSun: { value: sun },
   };
 }
 
-/** Gradient dome that travels with the camera: the graphite haze every slab stands against. */
+/** Gradient dome that travels with the camera: the lilac haze every slab stands against. */
 export function Sky() {
   const mesh = useRef<THREE.Mesh>(null);
   const uniforms = useMemo(() => skyUniforms(1), []);
@@ -73,7 +73,7 @@ export function Daylight({ quality }: { quality: Quality }) {
  * the hairline joints.
  */
 export function Floor({ quality }: { quality: Quality }) {
-  const joints = useMemo(() => ({ uCell: { value: 6 }, uJoint: { value: new THREE.Color('#56308a') }, uOpacity: { value: 0.55 } }), []);
+  const joints = useMemo(() => ({ uCell: { value: 6 }, uJoint: { value: new THREE.Color('#56308a') }, uOpacity: { value: 0.17 } }), []);
   return (
     <group position={[0, 0, -20]}>
       <mesh rotation-x={-Math.PI / 2} receiveShadow>
@@ -89,11 +89,11 @@ export function Floor({ quality }: { quality: Quality }) {
             depthScale={0}
             roughness={0.55}
             metalness={0}
-            color="#241341"
+            color="#e8dff1"
             envMapIntensity={0.2}
           />
         ) : (
-          <meshStandardMaterial color="#190e31" roughness={0.42} envMapIntensity={0.6} />
+          <meshStandardMaterial color="#eee5f7" roughness={0.42} envMapIntensity={0.6} />
         )}
       </mesh>
       <mesh rotation-x={-Math.PI / 2} position-y={0.004} renderOrder={1}>

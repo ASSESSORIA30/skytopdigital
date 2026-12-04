@@ -1,0 +1,50 @@
+{
+  "flow": {
+    "a": {
+      "src": "/proto/audio/flow-a.mp3",
+      "bpm": 122,
+      "bars": 16,
+      "loopStart": 0.25,
+      "loopEnd": 31.72542
+    },
+    "b": {
+      "src": "/proto/audio/flow-b.mp3",
+      "bpm": 120,
+      "bars": 16,
+      "loopStart": 0.25,
+      "loopEnd": 32.25
+    }
+  },
+  "dimension": {
+    "a": {
+      "src": "/proto/audio/dimension-a.mp3",
+      "bpm": 108,
+      "bars": 16,
+      "loopStart": 0.25,
+      "loopEnd": 35.805556
+    },
+    "b": {
+      "src": "/proto/audio/dimension-b.mp3",
+      "bpm": 112,
+      "bars": 16,
+      "loopStart": 0.25,
+      "loopEnd": 34.535714
+    }
+  },
+  "motion": {
+    "a": {
+      "src": "/proto/audio/motion-a.mp3",
+      "bpm": 134,
+      "bars": 16,
+      "loopStart": 0.25,
+      "loopEnd": 28.906712
+    },
+    "b": {
+      "src": "/proto/audio/motion-b.mp3",
+      "bpm": 136,
+      "bars": 16,
+      "loopStart": 0.25,
+      "loopEnd": 28.485283
+    }
+  }
+}

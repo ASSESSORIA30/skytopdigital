@@ -37,10 +37,15 @@ test('sound is opt-in and follows the selected demo', async ({ page }) => {
   expect(tracks).toEqual([]);
   await page.getByRole('button', { name: 'SOUND OFF' }).click();
   await expect(page.getByRole('button', { name: 'SOUND ON' })).toHaveAttribute('aria-pressed', 'true');
-  await expect.poll(() => tracks).toEqual(['flow.mp3']);
+  // candidate A by default, with this style's interaction effects, loaded only now
+  await expect.poll(() => [...tracks].sort()).toEqual(['flow-a.mp3', 'flow-hover.wav', 'flow-select.wav']);
+  await page.getByRole('button', { name: 'Pista A. Cambia a la pista B' }).click();
+  await expect(page).toHaveURL(/pista=b/);
+  await expect.poll(() => tracks).toContain('flow-b.mp3');
   await switcher.getByRole('link', { name: 'MOTION' }).click();
-  await expect(page).toHaveURL(/\/es\/prototipos\/motion$/);
-  await expect.poll(() => tracks).toEqual(['flow.mp3', 'motion.mp3']);
+  await expect(page).toHaveURL(/\/es\/prototipos\/motion/);
+  await expect.poll(() => tracks).toEqual(expect.arrayContaining(['motion-b.mp3', 'motion-hover.wav', 'motion-select.wav']));
+  expect(tracks.some((t) => /^(flow|dimension|motion)\.mp3$/.test(t))).toBe(false);
   await page.getByRole('button', { name: 'SOUND ON' }).click();
   await expect(page.getByRole('button', { name: 'SOUND OFF' })).toHaveAttribute('aria-pressed', 'false');
   await expect.poll(() => page.evaluate(() => localStorage.getItem('skytop-creative-sound'))).toMatch(/^off:/);

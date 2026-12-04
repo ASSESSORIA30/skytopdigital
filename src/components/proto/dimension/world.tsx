@@ -6,23 +6,27 @@ import * as THREE from 'three';
 import type { Quality } from './config';
 import { jointFragment, jointVertex, skyFragment, skyVertex } from './shaders';
 
-/** Direction TO the sun (world space): high, from the front-left, so shadows fall back and to the right. */
-export const SUN = new THREE.Vector3(-0.5, 0.78, 0.38).normalize();
+/** Direction TO the key light (world space): low and from the side (left), so every volume shows a lit face and a shaded one. */
+export const SUN = new THREE.Vector3(-0.86, 0.46, 0.26).normalize();
 
-/** The haze every distance dissolves into: fog colour and sky horizon are the same value, so there is no horizon seam. */
-export const HAZE = '#efe7d9';
+/**
+ * Palette: graphite #171B1C (ground and air), slate #293638 (volumes), mineral green #8CA9A3 (glass),
+ * copper #BF8058 (reflections), ivory #F2EBE1 (type).
+ * The haze every distance dissolves into: fog colour and sky horizon are the same value, so there is no horizon seam.
+ */
+export const HAZE = '#1d2324';
 
 function skyUniforms(sun: number) {
   return {
     uHorizon: { value: new THREE.Color(HAZE) },
-    uMid: { value: new THREE.Color('#d9c9b5') },
-    uZenith: { value: new THREE.Color('#c9b29a') },
+    uMid: { value: new THREE.Color('#191e1f') },
+    uZenith: { value: new THREE.Color('#121516') },
     uSunDir: { value: SUN.clone() },
     uSun: { value: sun },
   };
 }
 
-/** Gradient dome that travels with the camera: the warm haze every slab stands against. */
+/** Gradient dome that travels with the camera: the graphite haze every slab stands against. */
 export function Sky() {
   const mesh = useRef<THREE.Mesh>(null);
   const uniforms = useMemo(() => skyUniforms(1), []);
@@ -38,9 +42,9 @@ export function Sky() {
 }
 
 /**
- * Image-based light built in the page (no HDR download): the same sky gradient, a broad overcast
- * softbox, the sun as a small hot card and two warm cards so glossy slabs pick up brand colour.
- * Rendered once into a cube map.
+ * Image-based light built in the page (no HDR download): the dark sky, a tall ivory strip on the key
+ * side, copper strips behind and on the right for the reflections on metal and lacquer, and a cool
+ * mineral card low on the far side. Rendered once into a cube map.
  */
 export function Daylight({ quality }: { quality: Quality }) {
   const uniforms = useMemo(() => skyUniforms(0), []);
@@ -50,16 +54,16 @@ export function Daylight({ quality }: { quality: Quality }) {
         <sphereGeometry args={[1, 32, 16]} />
         <shaderMaterial args={[{ uniforms, vertexShader: skyVertex, fragmentShader: skyFragment }]} side={THREE.BackSide} toneMapped={false} />
       </mesh>
-      {/* floor bounce: the white ground lights the underside of the slabs */}
+      {/* floor bounce: the dark ground gives the undersides almost nothing back */}
       <mesh rotation-x={Math.PI / 2} position-y={-6} scale={90}>
         <circleGeometry args={[1, 24]} />
-        <meshBasicMaterial color="#f4f0e8" side={THREE.DoubleSide} toneMapped={false} />
+        <meshBasicMaterial color="#171b1c" side={THREE.DoubleSide} toneMapped={false} />
       </mesh>
-      <Lightformer form="rect" intensity={3.2} color="#ffffff" position={[0, 14, 2]} rotation-x={Math.PI / 2} scale={[26, 14, 1]} />
-      <Lightformer form="circle" intensity={14} color="#fff4e2" position={[SUN.x * 20, SUN.y * 20, SUN.z * 20]} target={[0, 0, 0]} scale={3.2} />
-      <Lightformer form="rect" intensity={2.4} color="#fff0d9" position={[-16, 3, -4]} rotation-y={Math.PI / 2} scale={[18, 5, 1]} />
-      <Lightformer form="rect" intensity={1.5} color="#a16d36" position={[16, 2, 6]} rotation-y={-Math.PI / 2} scale={[12, 3, 1]} />
-      <Lightformer form="rect" intensity={1.8} color="#ffffff" position={[0, 4, -18]} scale={[30, 3, 1]} />
+      <Lightformer form="rect" intensity={0.5} color="#8ca9a3" position={[0, 14, 2]} rotation-x={Math.PI / 2} scale={[26, 14, 1]} />
+      <Lightformer form="rect" intensity={5} color="#f2ebe1" position={[SUN.x * 20, SUN.y * 20, SUN.z * 20]} target={[0, 0, 0]} scale={[4, 14, 1]} />
+      <Lightformer form="rect" intensity={1.5} color="#bf8058" position={[17, 12, -2]} rotation-y={-Math.PI / 2} scale={[7, 4, 1]} />
+      <Lightformer form="rect" intensity={1.4} color="#8ca9a3" position={[0, 3, -18]} scale={[26, 2.5, 1]} />
+      <Lightformer form="rect" intensity={1.1} color="#8ca9a3" position={[12, 1, 14]} target={[0, 0, 0]} scale={[14, 3, 1]} />
     </Environment>
   );
 }
@@ -70,7 +74,7 @@ export function Daylight({ quality }: { quality: Quality }) {
  * the hairline joints.
  */
 export function Floor({ quality }: { quality: Quality }) {
-  const joints = useMemo(() => ({ uCell: { value: 6 }, uJoint: { value: new THREE.Color('#b9a891') }, uOpacity: { value: 0.6 } }), []);
+  const joints = useMemo(() => ({ uCell: { value: 6 }, uJoint: { value: new THREE.Color('#33403f') }, uOpacity: { value: 0.55 } }), []);
   return (
     <group position={[0, 0, -20]}>
       <mesh rotation-x={-Math.PI / 2} receiveShadow>
@@ -84,13 +88,13 @@ export function Floor({ quality }: { quality: Quality }) {
             mirror={0.58}
             mixContrast={1}
             depthScale={0}
-            roughness={0.62}
+            roughness={0.55}
             metalness={0}
-            color="#f4f0e8"
-            envMapIntensity={0.35}
+            color="#20282a"
+            envMapIntensity={0.2}
           />
         ) : (
-          <meshStandardMaterial color="#eee6d9" roughness={0.4} envMapIntensity={0.5} />
+          <meshStandardMaterial color="#171c1d" roughness={0.42} envMapIntensity={0.6} />
         )}
       </mesh>
       <mesh rotation-x={-Math.PI / 2} position-y={0.004} renderOrder={1}>
@@ -104,7 +108,7 @@ export function Floor({ quality }: { quality: Quality }) {
 const focus = new THREE.Vector3();
 
 /**
- * Key light: one directional sun with a soft shadow map. The shadow frustum follows the point the
+ * Key light: one low side light with a soft shadow map, plus a copper rim from behind on the right. The shadow frustum follows the point the
  * camera looks at (snapped to whole texels so the shadow edges never crawl).
  */
 export function Sun({ quality, frameRef }: { quality: Quality; frameRef: React.RefObject<{ focus: THREE.Vector3 } | null> }) {
@@ -126,12 +130,13 @@ export function Sun({ quality, frameRef }: { quality: Quality; frameRef: React.R
   });
   return (
     <>
-      <hemisphereLight args={['#fff0dc', '#d9c9b5', 0.4]} />
+      <hemisphereLight args={['#8ca9a3', '#171b1c', 0.35]} />
+      <directionalLight position={[12, 16, -12]} intensity={0.35} color="#bf8058" />
       <directionalLight
         ref={light}
         castShadow
-        intensity={3}
-        color="#fff8ee"
+        intensity={3.6}
+        color="#eee9e1"
         shadow-mapSize={[size, size]}
         shadow-camera-left={-extent}
         shadow-camera-right={extent}

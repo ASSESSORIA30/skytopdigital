@@ -217,7 +217,7 @@ export function DimensionPrototype({ locale, copy, plans, projects }: ProtoProps
                   )}
                 </div>
               ) : null}
-              <div className={s.caption}>
+              <div className={s.caption} data-sfx="card">
                 <p className={s.count} data-soft><b>{project.index}</b> / {String(projects.length).padStart(2, '0')}</p>
                 <h3 className={s.name} id={`dim-p-${project.slug}`}>
                   <span className={s.mask}><span className={s.row} translate="no">{project.name}</span></span>
@@ -251,7 +251,7 @@ export function DimensionPrototype({ locale, copy, plans, projects }: ProtoProps
             <h3 className={s.plansTitle}>{copy.plansTitle}</h3>
             <ul className={s.planList}>
               {plans.map((plan) => (
-                <li key={plan.id}>
+                <li key={plan.id} data-sfx="card">
                   <span>{plan.name}</span>
                   <span>{plan.price}<small>{copy.perMonth}</small></span>
                 </li>

@@ -356,7 +356,7 @@ export function Projects({ copy, projects }: { copy: ProtoCopy; projects: ProtoP
             </>
           );
           return (
-            <li key={project.slug} className={styles.row} data-row data-v={n % ROWS.length} data-align={v.align}>
+            <li key={project.slug} className={styles.row} data-sfx="card" data-row data-v={n % ROWS.length} data-align={v.align}>
               {hasPage ? (
                 <Link href={{ pathname: '/projectes/[slug]', params: { slug: project.slug } }} className={styles.rowHit} data-hit data-cursor="media" aria-describedby={sumId}>
                   {inner}

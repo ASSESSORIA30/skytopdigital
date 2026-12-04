@@ -9,9 +9,9 @@ export const creativeStyles = {
   },
   dimension: {
     name: 'DIMENSION',
-    palette: ['#F4F0E8', '#D9C9B5', '#A16D36', '#776B5D', '#332C25'],
-    ca: 'Un recorregut cinematogràfic entre volums de pedra, bronze i vidre.',
-    es: 'Un recorrido cinematográfico entre volúmenes de piedra, bronce y vidrio.',
+    palette: ['#171B1C', '#293638', '#8CA9A3', '#BF8058', '#F2EBE1'],
+    ca: 'Un recorregut cinematogràfic entre volums de pissarra, coure i vidre mineral.',
+    es: 'Un recorrido cinematográfico entre volúmenes de pizarra, cobre y vidrio mineral.',
   },
   motion: {
     name: 'MOTION',

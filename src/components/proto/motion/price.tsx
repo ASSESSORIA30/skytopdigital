@@ -121,7 +121,7 @@ export function Price({ copy, plans }: { copy: ProtoCopy; plans: ProtoPlan[] }) 
           </h2>
           <ul className={styles.plans} data-plans>
             {plans.map((plan) => (
-              <li key={plan.id} className={styles.plan} data-plan>
+              <li key={plan.id} className={styles.plan} data-sfx="card" data-plan>
                 <span className={styles.planName}>{plan.name}</span>
                 <span className={styles.planPrice} data-plan-figure>
                   <span className="sr-only">

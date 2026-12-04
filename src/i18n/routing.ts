@@ -19,6 +19,7 @@ export const routing = defineRouting({
     '/insights': '/blog',
     '/insights/[slug]': '/blog/[slug]',
     '/prototips': { ca: '/prototips', es: '/prototipos' },
+    '/prototips/so': { ca: '/prototips/so', es: '/prototipos/sonido' },
     '/prototips/[concept]': { ca: '/prototips/[concept]', es: '/prototipos/[concept]' },
     '/nosaltres': { ca: '/nosaltres', es: '/nosotros' },
     '/avis-legal': { ca: '/avis-legal', es: '/aviso-legal' },

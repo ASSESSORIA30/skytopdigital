@@ -12,6 +12,8 @@ import s from './restaurant-menu.module.css';
 gsap.registerPlugin(useGSAP);
 
 const imagePath = (name: string, index: number) => `/projects/caliu/${name}-${index}.webp`;
+const brasaBacon = '/projects/caliu/bacon.webp';
+const brasaBrie = '/projects/caliu/brie.webp';
 const wrap = gsap.utils.wrap(0, dishes.length);
 
 export function RestaurantMenu({ locale }: { locale: Locale }) {
@@ -121,13 +123,13 @@ export function RestaurantMenu({ locale }: { locale: Locale }) {
               <div className={s.wordmark} data-wordmark aria-hidden>{item.name.join(" ")}</div>
               <div className={s.art} aria-hidden>
                 <div className={s.halo} />
-                <img className={`${s.mist} ${s.mistStart}`} alt="" src={imagePath('ingredient', item.theme === 'crimson' ? 0 : i)} />
-                <img className={`${s.mist} ${s.mistEnd}`} alt="" src={imagePath('ingredient', item.theme === 'crimson' ? 3 : i + 3)} />
-                <img data-float className={s.accent} alt="" src={imagePath('ingredient', item.theme === 'crimson' ? 3 : i + 3)} />
-                <img data-float className={`${s.accent} ${s.accentEnd}`} alt="" src={imagePath('ingredient', item.theme === 'crimson' ? 0 : i)} />
-                <img data-float className={s.far} alt="" src={imagePath('ingredient', item.theme === 'crimson' ? 0 : i)} />
+                <img className={`${s.mist} ${s.mistStart}`} alt="" src={item.theme === 'crimson' ? brasaBacon : imagePath('ingredient', i)} />
+                <img className={`${s.mist} ${s.mistEnd}`} alt="" src={item.theme === 'crimson' ? brasaBrie : imagePath('ingredient', i + 3)} />
+                <img data-float className={s.accent} alt="" src={item.theme === 'crimson' ? brasaBrie : imagePath('ingredient', i + 3)} />
+                <img data-float className={`${s.accent} ${s.accentEnd}`} alt="" src={item.theme === 'crimson' ? brasaBacon : imagePath('ingredient', i)} />
+                <img data-float className={s.far} alt="" src={item.theme === 'crimson' ? brasaBacon : imagePath('ingredient', i)} />
                 <div className={s.plate}><img data-food alt="" src={imagePath('burger', i)} fetchPriority={i === 0 ? 'high' : 'auto'} /></div>
-                <img data-float className={s.near} alt="" src={imagePath('ingredient', item.theme === 'crimson' ? 3 : i + 3)} />
+                <img data-float className={s.near} alt="" src={item.theme === 'crimson' ? brasaBrie : imagePath('ingredient', i + 3)} />
               </div>
               <div className={s.copy} data-copy>
                 <p className={s.label}><i />{item.cut[locale]}</p>

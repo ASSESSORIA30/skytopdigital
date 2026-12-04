@@ -168,3 +168,17 @@
 :global(.agency-home) .more { background:#191d16; color:#f5f6ef; }
 :global(.agency-home) .more:hover { background:#2b3321; }
 :global(.agency-home) .hint i { background:#f5f6ef42; }
+
+/* Keep the glass shot visible above the darker field that supports the headline. */
+:global(.agency-home) .sticky::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(0deg, #080909ed 0%, #080909a8 28%, transparent 76%),
+    linear-gradient(90deg, #08090966, transparent 76%);
+  opacity: calc(1 - var(--hero));
+}
+:global(.agency-home) .copy { color: #f5f6ef; }
+:global(.agency-home) .cta { box-shadow: none; }

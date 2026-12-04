@@ -38,14 +38,14 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
       />
       <CreativeShowcase locale={locale} />
       <section className="container-site py-14 md:py-24" aria-labelledby="caliu-title">
-        <Link href="/carta" prefetch={false} className="caliu-card grid overflow-hidden border border-line md:grid-cols-2">
+        <Link href="/carta" prefetch={false} className="caliu-card">
           <span className="caliu-photo" aria-hidden />
-          <span className="self-center p-7 md:p-12">
-            <span className="text-sm font-semibold text-electric-ink">{locale === 'ca' ? 'Demo per a restauració' : 'Demo para restauración'}</span>
-            <span id="caliu-title" className="mt-4 block text-6xl font-semibold tracking-tight text-ink">Caliu</span>
-            <span className="mt-3 block text-lg text-ink-soft">{locale === 'ca' ? 'Una carta interactiva amb selecció de plats i comanda de demostració.' : 'Una carta interactiva con selección de platos y pedido de demostración.'}</span>
-            <span className="mt-6 inline-block font-semibold text-electric-ink underline underline-offset-4">Explora la carta</span>
-          </span>
+          <div className="caliu-card-copy">
+            <p className="text-sm font-semibold text-electric-ink">{locale === 'ca' ? 'Projecte de demostració · Restauració' : 'Proyecto de demostración · Restauración'}</p>
+            <h2 id="caliu-title">Caliu<span>.</span></h2>
+            <p className="max-w-[35ch] text-lg text-ink-soft">{locale === 'ca' ? 'Una carta de brasa que pots explorar, plat a plat, fins a preparar la teva comanda.' : 'Una carta de brasa que puedes explorar, plato a plato, hasta preparar tu pedido.'}</p>
+            <span className="caliu-open">{locale === 'ca' ? 'Obre la carta' : 'Abrir la carta'} <span aria-hidden>↗</span></span>
+          </div>
         </Link>
       </section>
 
@@ -89,7 +89,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
             <p className="max-w-[54ch] text-lg text-ink-soft">{t('services.lead')}</p>
           </div>
           <Link href={{ pathname: '/serveis/[slug]', params: { slug: web!.slug[locale] } }} className="group relative block overflow-hidden rounded-[2.5rem] bg-[#161a10] p-8 shadow-[var(--shadow-float)] md:p-14">
-            <div aria-hidden className="absolute inset-0 bg-linear-to-r from-white/85 via-white/55 to-white/10" />
+            <div aria-hidden className="absolute inset-0 bg-linear-to-r from-[#191c16] to-[#242a1a]" />
             <div className="relative max-w-2xl">
               <p className="inline-flex rounded-full bg-action px-3 py-1 text-xs font-medium text-white">{t('services.main')}</p>
               <h3 className="mt-5 font-light tracking-[-0.04em] text-ink [font-size:clamp(2.4rem,1.5rem+3.4vw,4.8rem)] [line-height:0.95]">{web!.name[locale]}</h3>
@@ -165,11 +165,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
 
       <section aria-labelledby="final-title" className="relative isolate overflow-hidden py-32 md:py-40">
 
-        <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-b from-canvas via-[#11170b] to-[#171d0f]" />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-b from-canvas via-[#151815] to-canvas" />
         <div className="container-site text-center">
           <h2 id="final-title" className="font-light tracking-[-0.05em] text-navy [font-size:clamp(3.5rem,2rem+6vw,8rem)] [line-height:0.9]">{t('final.title')}</h2>
           <p className="mx-auto mt-7 max-w-[46ch] text-lg text-ink-soft">{t('final.lead')}</p>
-          <Link href="/configurador" className="mt-10 inline-flex rounded-full bg-action px-8 py-4 font-medium text-white shadow-[0_14px_30px_-12px_rgb(0_112_224/0.75)] hover:bg-action-hover">{t('final.cta')}</Link>
+          <Link href="/configurador" className="mt-10 inline-flex rounded-full bg-action px-8 py-4 font-medium text-white shadow-[0_14px_30px_-18px_#c8ff3840] hover:bg-action-hover">{t('final.cta')}</Link>
         </div>
       </section>
     </div>

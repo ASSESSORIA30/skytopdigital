@@ -117,6 +117,10 @@ export function RestaurantMenu({ locale }: { locale: Locale }) {
               <div className={s.wordmark} aria-hidden>{item.name.join(" ")}</div>
               <div className={s.art} aria-hidden>
                 <div className={s.halo} />
+                <img className={`${s.mist} ${s.mistStart}`} alt="" src={imagePath('ingredient', i)} />
+                <img className={`${s.mist} ${s.mistEnd}`} alt="" src={imagePath('ingredient', i + 3)} />
+                <img data-float className={s.accent} alt="" src={imagePath('ingredient', i + 3)} />
+                <img data-float className={`${s.accent} ${s.accentEnd}`} alt="" src={imagePath('ingredient', i)} />
                 <img data-float className={s.far} alt="" src={imagePath('ingredient', i)} />
                 <div className={s.plate}><img data-food alt="" src={imagePath('burger', i)} fetchPriority={i === 0 ? 'high' : 'auto'} /></div>
                 <img data-float className={s.near} alt="" src={imagePath('ingredient', i + 3)} />

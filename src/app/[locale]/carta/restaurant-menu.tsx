@@ -66,20 +66,21 @@ export function RestaurantMenu({ locale }: { locale: Locale }) {
     const photo = incoming.querySelector('[data-food]');
     const floating = incoming.querySelectorAll('[data-float]');
     if (fresh) {
-      tl.set(photo, { xPercent: 31 * sign, rotation: 9 * sign, scale: 0.92 }, 0)
+      tl.set(incoming, { '--field-opacity': 0 }, 0)
+        .set(photo, { xPercent: 88 * sign, rotation: 9 * sign, scale: 0.92 }, 0)
         .set(floating, { xPercent: 70 * sign, yPercent: -18, rotation: 18 * sign }, 0)
         .set(incoming.querySelector('[data-copy]'), { y: 16, opacity: 0 }, 0);
     }
-    tl.set(panels, { zIndex: 0 }, 0).set(incoming, { zIndex: 1 }, 0);
+    tl.set(panels, { zIndex: 0 }, 0).set(incoming, { zIndex: 1, opacity: 1 }, 0);
     // The background dissolves on top of the old scene while the two photographs travel independently.
     for (const panel of outgoing) {
-      tl.to(panel.querySelector('[data-food]'), { xPercent: -27 * sign, rotation: -7 * sign, scale: 0.94, duration: 0.64 }, 0)
+      tl.to(panel.querySelector('[data-food]'), { xPercent: -98 * sign, rotation: -7 * sign, scale: 0.94, duration: 0.86 }, 0)
         .to(panel.querySelector('[data-copy]'), { y: -8, opacity: 0, duration: 0.25 }, 0)
         .to(panel.querySelectorAll('[data-float]'), { xPercent: -53 * sign, duration: 0.62 }, 0)
-        .to(panel, { opacity: 0, duration: 0.29 }, 0.35);
+        .to(panel, { opacity: 0, duration: 0.2 }, 0.68);
     }
-    tl.to(incoming, { opacity: 1, duration: 0.63 }, 0)
-      .to(photo, { xPercent: 0, rotation: 0, scale: 1, duration: 0.78 }, 0)
+    tl.to(incoming, { '--field-opacity': 1, duration: 0.44 }, 0.36)
+      .to(photo, { xPercent: 0, rotation: 0, scale: 1, duration: 0.86 }, 0)
       .to(floating, { xPercent: 0, yPercent: 0, rotation: 0, duration: 0.82, stagger: 0.035 }, 0)
       .to(incoming.querySelector('[data-copy]'), { y: 0, opacity: 1, duration: 0.48 }, 0.08);
     current.current = selected;

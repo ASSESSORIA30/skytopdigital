@@ -163,3 +163,28 @@
   .controls { min-height: 3.6rem; padding-top: .2rem; }
   .controls > .counter { display: none; }
 }
+
+/* Solid typography and separate foreground and depth layers. */
+.wordmark { color: #5e1e17; -webkit-text-stroke: 0; font-size: clamp(5rem, 15.5vw, 19rem); }
+.scene[data-scene='lime'] .wordmark { color: #554914; }
+.scene[data-scene='forest'] .wordmark { color: #193d2d; }
+.copy h1 { font-size: clamp(2.6rem, 6.35vw, 8rem); }
+.ingredients { font-size: clamp(.85rem, 1.2vw, 1.22rem); }
+.ingredients h2 { font-size: 1.15em; }
+.accent, .mist { position: absolute; object-fit: contain; pointer-events: none; }
+.accent { left: 18%; top: 8%; width: 11%; rotate: -32deg; filter: drop-shadow(2px 6px 6px #16090370); }
+.accentEnd { top: auto; left: auto; right: 12%; bottom: 4%; width: 12%; rotate: 36deg; }
+.mist { width: 28%; z-index: -1; filter: blur(clamp(7px, 1.2vw, 18px)); }
+.mistStart { left: -15%; bottom: 9%; rotate: 28deg; }
+.mistEnd { right: -13%; top: 4%; rotate: -26deg; }
+@media (prefers-reduced-motion: no-preference) {
+  .scene:not([inert]) .accent { animation: caliu-ingredient 7.8s ease-in-out -2.7s infinite alternate; }
+  .scene:not([inert]) .accentEnd { animation-direction: alternate-reverse; }
+}
+@media (max-width: 720px) {
+  .copy h1 { font-size: clamp(2rem, 9.2vw, 3.8rem); }
+  .ingredients { font-size: clamp(.72rem, 2.4vw, .93rem); }
+  .wordmark { font-size: 19vw; }
+  .accent { left: 14%; }
+  .accentEnd { left: auto; right: 9%; }
+}

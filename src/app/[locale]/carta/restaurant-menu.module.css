@@ -30,6 +30,15 @@
   min-height: clamp(26rem, 66svh, 51rem);
   padding: clamp(1.5rem, 5svh, 4rem) var(--gutter);
   color: var(--ink);
+
+}
+.scene::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  pointer-events: none;
+  opacity: var(--field-opacity, 1);
   background: radial-gradient(ellipse at 75% 42%, var(--light), var(--field) 59%, var(--shade));
 }
 .scene:not(:first-child) { opacity: 0; }
@@ -132,11 +141,11 @@
 .ingredients p { margin-top: .45rem; line-height: 1.2; }
 .ingredients strong { display: block; }
 @media (prefers-reduced-motion: no-preference) {
-  .scene:not([inert]) .plate { animation: caliu-drift 8.5s ease-in-out infinite alternate; }
-  .scene:not([inert]) .far { animation: caliu-ingredient 9.5s ease-in-out -4s infinite alternate; }
-  .scene:not([inert]) .near { animation: caliu-ingredient 10.5s ease-in-out -1s infinite alternate-reverse; }
-  @keyframes caliu-drift { from { translate: 0 -.3rem; } to { translate: .38rem .48rem; } }
-  @keyframes caliu-ingredient { from { translate: -.3rem .44rem; } to { translate: .5rem -.48rem; } }
+  .scene:not([inert]) .plate { animation: caliu-drift 6.8s ease-in-out infinite alternate; }
+  .scene:not([inert]) .far { animation: caliu-ingredient 7.2s ease-in-out -4s infinite alternate; }
+  .scene:not([inert]) .near { animation: caliu-ingredient 8.2s ease-in-out -1s infinite alternate-reverse; }
+  @keyframes caliu-drift { from { translate: -.38rem -.78rem; } to { translate: .6rem .78rem; } }
+  @keyframes caliu-ingredient { from { translate: -.72rem .8rem; } to { translate: .82rem -.9rem; } }
 }
 @media (max-width: 720px) {
   .scene { padding: 4.1rem var(--gutter) 4.3rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; gap: .3rem; }

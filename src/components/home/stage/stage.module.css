@@ -159,3 +159,12 @@
   .price strong { font-size: 1.9rem; }
   .note { display: none; }
 }
+
+:global(.agency-home) .sticky {
+  background: radial-gradient(ellipse at 72% 24%, #222b18, transparent 62%), #080909;
+}
+:global(.agency-home) .cta { background:#c8ff38; color:#080909; }
+:global(.agency-home) .cta span { background:#080909; color:#c8ff38; }
+:global(.agency-home) .more { background:#191d16; color:#f5f6ef; }
+:global(.agency-home) .more:hover { background:#2b3321; }
+:global(.agency-home) .hint i { background:#f5f6ef42; }

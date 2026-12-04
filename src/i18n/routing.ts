@@ -18,6 +18,7 @@ export const routing = defineRouting({
     '/configurador': { ca: '/parlem', es: '/hablemos' },
     '/insights': '/blog',
     '/insights/[slug]': '/blog/[slug]',
+    '/carta': '/carta',
     '/prototips': { ca: '/prototips', es: '/prototipos' },
     '/prototips/[concept]': { ca: '/prototips/[concept]', es: '/prototipos/[concept]' },
     '/nosaltres': { ca: '/nosaltres', es: '/nosotros' },

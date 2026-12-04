@@ -1,0 +1,37 @@
+.menu { --cream:#f6eee0; --ember:#ffc271; min-height:100svh; padding:6rem 0 2rem; background:#14110f; color:var(--cream); }
+.top { display:flex; flex-wrap:wrap; align-items:end; justify-content:space-between; gap:1rem; width:min(92%,78rem); margin:0 auto 1rem; }
+.top h1 { font-size:clamp(2rem,4vw,4rem); line-height:.9; font-weight:850; letter-spacing:-.08em; }
+.top p, .info details p { color:#d5c7b6; }
+.menu button { min-height:2.75rem; cursor:pointer; padding:.45rem .85rem; border:1px solid #736055; border-radius:.4rem; }
+.menu button:disabled { opacity:.45; cursor:default; }
+.menu button:focus-visible, .rail:focus-visible, .menu summary:focus-visible { outline:2px solid var(--ember); outline-offset:3px; }
+.menu .orderButton, .purchase button { background:var(--ember); color:#251609; border-color:var(--ember); font-weight:750; }
+.orderButton span { margin-inline-start:.35rem; }
+.rail { position:relative; display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:thin; scrollbar-color:#a67349 #1d1714; }
+.dish { flex:0 0 100%; min-width:0; scroll-snap-align:start; display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); align-items:center; min-height:clamp(23rem,63svh,48rem); background:radial-gradient(ellipse at 30% 45%,#463021,#171210 62%); }
+.food { align-self:stretch; min-height:22rem; background-size:contain; background-repeat:no-repeat; background-position:center; }
+.info { padding:clamp(1.25rem,5vw,5rem); }
+.info h2 { font-size:clamp(2.4rem,7vw,7.3rem); font-weight:850; letter-spacing:-.066em; line-height:.91; }
+.info > p { margin:1.2rem 0; max-width:32ch; color:#e4d7c6; }
+.purchase { display:flex; align-items:center; gap:1rem; flex-wrap:wrap; margin-bottom:1rem; }
+.purchase strong { color:var(--ember); font-size:1.35rem; }
+.info summary { cursor:pointer; width:fit-content; text-decoration:underline; text-underline-offset:.2em; }
+.controls { display:flex; flex-wrap:wrap; justify-content:center; gap:.45rem; width:92%; margin:1.4rem auto; }
+.controls button[aria-current] { border-color:var(--ember); color:var(--ember); }
+.back { text-align:center; text-decoration:underline; text-underline-offset:.2em; }
+.drawer { inset:0 0 0 auto; margin:0; width:min(100%,27rem); max-width:none; height:100dvh; max-height:none; background:#211915; color:var(--cream); padding:1.5rem; border:none; }
+.drawer::backdrop { background:#0009; }
+.drawer form { text-align:right; }
+.drawer h2 { margin:1rem 0; font-size:2rem; line-height:1; }
+.drawer li { display:grid; grid-template-columns:1fr auto auto; align-items:center; gap:.5rem; padding:.6rem 0; border-top:1px solid #736055; }
+.drawer p { margin-top:.85rem; }
+@media (max-width:48rem) {
+  .dish { grid-template-columns:1fr; align-items:start; }
+  .food { min-height:0; height:clamp(14rem,50vw,22rem); }
+}
+.controls button { display:flex; align-items:center; gap:.3rem; }
+.thumbnail { width:1.75rem; aspect-ratio:1; border-radius:.2rem; background:center / cover no-repeat; }
+@media (prefers-reduced-motion:no-preference) {
+  .dish[data-active='true'] .info { animation:plate-arrival .42s ease-out; }
+  @keyframes plate-arrival { from { transform:translateY(.6rem); } }
+}

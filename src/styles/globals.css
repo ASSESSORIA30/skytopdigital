@@ -248,3 +248,32 @@
   }
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
 }
+
+/* The agency homepage uses charcoal and lime. Product demos keep their own palettes. */
+.agency-home {
+  --color-canvas: #080909;
+  --color-ink: #f5f6ef;
+  --color-ink-soft: #c1c6b8;
+  --color-ink-faint: #abb0a3;
+  --color-electric-ink: #c8ff38;
+  --color-navy: #d7ff70;
+  --color-action: #c8ff38;
+  --color-action-hover: #dcff8c;
+  --color-sky-50: #202418;
+  --color-line: #f5f6ef28;
+  --color-line-strong: #f5f6ef4d;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+}
+.agency-home :is(.bg-white, .bg-white\/80, .bg-white\/75) { background-color: #171a16; }
+.agency-home :is(.bg-action, .bg-navy).text-white { color: #080909; }
+.agency-home [class*="linear-gradient(180deg,#eaf5ff"] { background: #222918; }
+.agency-home .caliu-card { background:#11130f; border-radius:1.1rem; }
+.agency-home .caliu-card:hover { border-color:var(--color-action); }
+.caliu-photo { min-height:16rem; background:#251b14 url('/projects/caliu/dish-0.webp') center / cover no-repeat; }
+body:has(.agency-home) > header .glass { background:#11130ff5; --color-ink:#f5f6ef; --color-ink-soft:#d4d7cf; --shadow-glass:0 0 0 1px #ffffff3d; }
+body:has(.agency-home) > header a[class*="ffce42"] { background:#c8ff38; color:#080909; }
+body:has(.agency-home) > header svg path[fill="#001852"] { fill:#f5f6ef; }
+body:has(.agency-home) > header nav a:hover { color:#080909; }
+body:has(.agency-home) > header nav a[aria-current="page"] { color:#080909; }
+body:has(.agency-home) > header button span[aria-hidden] span { background:#080909; }

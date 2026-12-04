@@ -29,7 +29,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
   const work = publishedProjects();
   const [web, ...custom] = services;
   return (
-    <>
+    <div className="agency-home">
       <HomeStage
         copy={{
           titleA: t('hero.titleA'), titleB: t('hero.titleB'), claim: t('hero.claim'), from: t('hero.from'), price: t('hero.price'), perMonth: t('hero.perMonth'),
@@ -37,6 +37,17 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         }}
       />
       <CreativeShowcase locale={locale} />
+      <section className="container-site py-14 md:py-24" aria-labelledby="caliu-title">
+        <Link href="/carta" prefetch={false} className="caliu-card grid overflow-hidden border border-line md:grid-cols-2">
+          <span className="caliu-photo" aria-hidden />
+          <span className="self-center p-7 md:p-12">
+            <span className="text-sm font-semibold text-electric-ink">{locale === 'ca' ? 'Demo per a restauració' : 'Demo para restauración'}</span>
+            <span id="caliu-title" className="mt-4 block text-6xl font-semibold tracking-tight text-ink">Caliu</span>
+            <span className="mt-3 block text-lg text-ink-soft">{locale === 'ca' ? 'Una carta interactiva amb selecció de plats i comanda de demostració.' : 'Una carta interactiva con selección de platos y pedido de demostración.'}</span>
+            <span className="mt-6 inline-block font-semibold text-electric-ink underline underline-offset-4">Explora la carta</span>
+          </span>
+        </Link>
+      </section>
 
       {/* Projects: one cinematic scene per real project (shown only when its real media exists). */}
       {work.length ? (
@@ -77,7 +88,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
             <h2 id="services-title" className="font-light tracking-[-0.04em] text-ink [font-size:var(--text-headline)] [line-height:var(--text-headline--line-height)]">{t('services.title')}</h2>
             <p className="max-w-[54ch] text-lg text-ink-soft">{t('services.lead')}</p>
           </div>
-          <Link href={{ pathname: '/serveis/[slug]', params: { slug: web!.slug[locale] } }} className="group relative block overflow-hidden rounded-[2.5rem] bg-[url('/aero/sky-1280.webp')] bg-cover bg-center p-8 shadow-[var(--shadow-float)] md:p-14">
+          <Link href={{ pathname: '/serveis/[slug]', params: { slug: web!.slug[locale] } }} className="group relative block overflow-hidden rounded-[2.5rem] bg-[#161a10] p-8 shadow-[var(--shadow-float)] md:p-14">
             <div aria-hidden className="absolute inset-0 bg-linear-to-r from-white/85 via-white/55 to-white/10" />
             <div className="relative max-w-2xl">
               <p className="inline-flex rounded-full bg-action px-3 py-1 text-xs font-medium text-white">{t('services.main')}</p>
@@ -153,14 +164,14 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
       ) : null}
 
       <section aria-labelledby="final-title" className="relative isolate overflow-hidden py-32 md:py-40">
-        <div aria-hidden className="absolute inset-0 -z-10 bg-[url('/aero/sky-1280.webp')] bg-cover bg-center" />
-        <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-b from-canvas via-white/30 to-white/60" />
+
+        <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-b from-canvas via-[#11170b] to-[#171d0f]" />
         <div className="container-site text-center">
           <h2 id="final-title" className="font-light tracking-[-0.05em] text-navy [font-size:clamp(3.5rem,2rem+6vw,8rem)] [line-height:0.9]">{t('final.title')}</h2>
           <p className="mx-auto mt-7 max-w-[46ch] text-lg text-ink-soft">{t('final.lead')}</p>
           <Link href="/configurador" className="mt-10 inline-flex rounded-full bg-action px-8 py-4 font-medium text-white shadow-[0_14px_30px_-12px_rgb(0_112_224/0.75)] hover:bg-action-hover">{t('final.cta')}</Link>
         </div>
       </section>
-    </>
+    </div>
   );
 }

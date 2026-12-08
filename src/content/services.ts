@@ -201,13 +201,13 @@ export const services: Service[] = [
     short: { ca: 'Agents IA', es: 'Agentes IA' },
     headline: { ca: 'Respondre, qualificar i agendar, també a les tres de la matinada.', es: 'Responder, cualificar y agendar, también a las tres de la madrugada.' },
     intro: {
-      ca: 'Agents d’IA per a la teva web i per a WhatsApp Business, entrenats amb la informació del teu negoci. Saben quan han de passar la conversa a una persona, i cada pla té un límit mensual de converses perquè el cost sigui previsible.',
-      es: 'Agentes de IA para tu web y para WhatsApp Business, entrenados con la información de tu negocio. Saben cuándo deben pasar la conversación a una persona, y cada plan tiene un límite mensual de conversaciones para que el coste sea previsible.',
+      ca: 'Des de Lleida, per a empreses de Catalunya i de la resta d’Espanya: agents d’IA per a la teva web i WhatsApp IA per a empreses, entrenats amb la informació del teu negoci. Saben quan han de passar la conversa a una persona, i cada pla té un límit mensual de converses perquè el cost sigui previsible.',
+      es: 'Desde Lleida, para empresas de Cataluña y del resto de España: agentes de IA para tu web y WhatsApp IA para empresas, entrenados con la información de tu negocio. Saben cuándo deben pasar la conversación a una persona, y cada plan tiene un límite mensual de conversaciones para que el coste sea previsible.',
     },
-    seoTitle: { ca: 'Agents d’IA per a web i WhatsApp', es: 'Agentes de IA para web y WhatsApp' },
+    seoTitle: { ca: 'Agència d’IA a Lleida: agents i WhatsApp IA', es: 'Agencia de IA en Lleida: agentes y WhatsApp IA' },
     seoDescription: {
-      ca: 'Agent IA web des de 39 €/mes i agent IA per WhatsApp des de 59 €/mes, sense IVA. Converses limitades, traspàs humà i dades protegides.',
-      es: 'Agente IA web desde 39 €/mes y agente IA para WhatsApp desde 59 €/mes, sin IVA. Conversaciones limitadas, traspaso humano y datos protegidos.',
+      ca: 'Agència d’IA a Lleida: agent IA web des de 39 €/mes i WhatsApp IA per a empreses des de 59 €/mes, sense IVA. Converses limitades, traspàs humà i dades protegides.',
+      es: 'Agencia de IA en Lleida: agente IA web desde 39 €/mes y WhatsApp IA para empresas desde 59 €/mes, sin IVA. Conversaciones limitadas, traspaso humano y datos protegidos.',
     },
     builds: {
       ca: [
@@ -239,11 +239,15 @@ export const services: Service[] = [
     },
     faqs: {
       ca: [
+        { q: 'Què és WhatsApp IA per a empreses?', a: 'És un agent d’intel·ligència artificial connectat a l’API oficial de WhatsApp Business que respon preguntes freqüents, recull les dades del client i proposa cita a qualsevol hora. Per iniciar converses fa servir plantilles aprovades per Meta i necessita el consentiment del client. Quan un cas ho demana, traspassa la conversa a una persona amb tot el context.' },
+        { q: 'On sou?', a: 'L’estudi és a Lleida (Av. de les Garrigues, 21, local 1). Treballem amb empreses de Lleida i de la resta de Catalunya i Espanya.' },
         { q: 'L’agent pot inventar respostes?', a: 'Limitem l’agent a la informació que tu aproves i li indiquem que derivi a una persona quan no sap la resposta. Tot i això, revisem les converses cada mes.' },
         { q: 'Les tarifes de WhatsApp estan incloses?', a: 'No. Meta cobra les seves pròpies tarifes per conversa, que es facturen a part al cost.' },
         { q: 'Què passa amb la privadesa?', a: 'L’agent informa l’usuari, demana el consentiment quan cal i no fa servir les converses per a altres finalitats.' },
       ],
       es: [
+        { q: '¿Qué es WhatsApp IA para empresas?', a: 'Es un agente de inteligencia artificial conectado a la API oficial de WhatsApp Business que responde preguntas frecuentes, recoge los datos del cliente y propone cita a cualquier hora. Para iniciar conversaciones usa plantillas aprobadas por Meta y necesita el consentimiento del cliente. Cuando un caso lo requiere, traspasa la conversación a una persona con todo el contexto.' },
+        { q: '¿Dónde estáis?', a: 'El estudio está en Lleida (Av. de les Garrigues, 21, local 1). Trabajamos con empresas de Lleida y del resto de Cataluña y España.' },
         { q: '¿El agente puede inventar respuestas?', a: 'Limitamos al agente a la información que tú apruebas y le indicamos que derive a una persona cuando no sabe la respuesta. Aun así, revisamos las conversaciones cada mes.' },
         { q: '¿Las tarifas de WhatsApp están incluidas?', a: 'No. Meta cobra sus propias tarifas por conversación, que se facturan aparte al coste.' },
         { q: '¿Qué pasa con la privacidad?', a: 'El agente informa al usuario, pide el consentimiento cuando hace falta y no usa las conversaciones para otros fines.' },

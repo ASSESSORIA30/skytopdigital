@@ -5,10 +5,15 @@ import type { Locale } from '@/i18n/routing';
  * registered details before the site goes live. Placeholders in [brackets] are rendered highlighted.
  */
 export const company = {
-  legalName: '[Raó social]',
-  taxId: '[NIF]',
-  address: '[Adreça fiscal]',
-  email: '[Correu de contacte]',
+  legalName: process.env.LEGAL_OWNER_NAME || '[Raó social]',
+  taxId: process.env.LEGAL_OWNER_NIF || '[NIF]',
+  address: 'Av. de les Garrigues, 21, local 1, 25001 Lleida',
+  /** Structured parts of `address`, for schema.org and the footer NAP. */
+  street: 'Av. de les Garrigues, 21, local 1',
+  postalCode: '25001',
+  city: 'Lleida',
+  region: 'Catalunya',
+  email: 'hola@skytopdigital.com',
   registry: '[Dades d’inscripció registral, si escau]',
 };
 

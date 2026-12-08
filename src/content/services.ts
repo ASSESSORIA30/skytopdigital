@@ -89,27 +89,27 @@ export const services: Service[] = [
     productIds: [],
     customQuote: true,
     name: { ca: 'Software i automatització a mida', es: 'Software y automatización a medida' },
-    headline: { ca: 'Eines fetes per a com treballa el teu equip.', es: 'Herramientas hechas para cómo trabaja tu equipo.' },
+    headline: { ca: 'Automatització amb IA i eines fetes per a com treballa el teu equip.', es: 'Automatización con IA y herramientas hechas para cómo trabaja tu equipo.' },
     intro: {
       ca: 'CRM, portals de clients, eines internes i automatitzacions que connecten el que ja fas servir. Cada projecte es pressuposta a mida, amb fases clares i manteniment inclòs.',
       es: 'CRM, portales de clientes, herramientas internas y automatizaciones que conectan lo que ya usas. Cada proyecto se presupuesta a medida, con fases claras y mantenimiento incluido.',
     },
-    seoTitle: { ca: 'CRM, software i automatitzacions a mida', es: 'CRM, software y automatizaciones a medida' },
+    seoTitle: { ca: 'Automatització amb IA per a empreses', es: 'Automatización con IA para empresas' },
     seoDescription: {
-      ca: 'CRM personalitzats, portals privats, eines internes i automatitzacions per a empreses. Pressupost a mida.',
-      es: 'CRM personalizados, portales privados, herramientas internas y automatizaciones para empresas. Presupuesto a medida.',
+      ca: 'Automatització amb IA per a empreses: CRM a mida, portals privats, eines internes i fluxos que llegeixen i classifiquen documents. Pressupost a mida.',
+      es: 'Automatización con IA para empresas: CRM a medida, portales privados, herramientas internas y flujos que leen y clasifican documentos. Presupuesto a medida.',
     },
     builds: {
       ca: [
         { title: 'CRM a mida', text: 'Clients, oportunitats, pressupostos i seguiment adaptats al teu procés.' },
         { title: 'Portals privats', text: 'Un espai segur on els teus clients consulten documents i estats.' },
-        { title: 'Automatitzacions', text: 'Formularis, correu, facturació i dades que es mouen sols.' },
+        { title: 'Automatitzacions amb IA', text: 'Formularis, correu, facturació i dades que es mouen sols, amb IA quan cal llegir, classificar o resumir.' },
         { title: 'Eines internes', text: 'Comandes, reserves, expedients o el que el teu negoci necessiti.' },
       ],
       es: [
         { title: 'CRM a medida', text: 'Clientes, oportunidades, presupuestos y seguimiento adaptados a tu proceso.' },
         { title: 'Portales privados', text: 'Un espacio seguro donde tus clientes consultan documentos y estados.' },
-        { title: 'Automatizaciones', text: 'Formularios, correo, facturación y datos que se mueven solos.' },
+        { title: 'Automatizaciones con IA', text: 'Formularios, correo, facturación y datos que se mueven solos, con IA cuando hay que leer, clasificar o resumir.' },
         { title: 'Herramientas internas', text: 'Pedidos, reservas, expedientes o lo que tu negocio necesite.' },
       ],
     },
@@ -131,10 +131,12 @@ export const services: Service[] = [
       ca: [
         { q: 'Com es calcula el preu?', a: 'Segons l’abast del projecte. Després d’una primera conversa et preparem una proposta amb fases, terminis i quota mensual de manteniment.' },
         { q: 'Les meves dades estan protegides?', a: 'Sí. Treballem amb permisos per rols i separació estricta de dades entre clients.' },
+        { q: 'Què és l’automatització amb IA per a empreses?', a: 'És connectar les eines que ja fas servir perquè les tasques repetitives es facin soles, i afegir IA als passos que demanen llegir o decidir: classificar correus, extreure dades de factures i contractes o preparar un esborrany de resposta. Sempre amb regles clares i una persona que revisa el que importa.' },
       ],
       es: [
         { q: '¿Cómo se calcula el precio?', a: 'Según el alcance del proyecto. Tras una primera conversación te preparamos una propuesta con fases, plazos y cuota mensual de mantenimiento.' },
         { q: '¿Mis datos están protegidos?', a: 'Sí. Trabajamos con permisos por roles y separación estricta de datos entre clientes.' },
+        { q: '¿Qué es la automatización con IA para empresas?', a: 'Es conectar las herramientas que ya usas para que las tareas repetitivas se hagan solas, y añadir IA a los pasos que requieren leer o decidir: clasificar correos, extraer datos de facturas y contratos o preparar un borrador de respuesta. Siempre con reglas claras y una persona que revisa lo que importa.' },
       ],
     },
   },
@@ -144,15 +146,15 @@ export const services: Service[] = [
     productIds: [],
     customQuote: true,
     name: { ca: 'Intel·ligència artificial aplicada', es: 'Inteligencia artificial aplicada' },
-    headline: { ca: 'IA que treballa per al teu negoci, amb control humà.', es: 'IA que trabaja para tu negocio, con control humano.' },
+    headline: { ca: 'Agència d’IA a Lleida: IA que treballa per al teu negoci, amb control humà.', es: 'Agencia de IA en Lleida: IA que trabaja para tu negocio, con control humano.' },
     intro: {
-      ca: 'Agents per a la web i per a WhatsApp, recepcionistes virtuals i lectura automàtica de documents. Entrenats amb la teva informació, amb límits clars i traspàs a una persona quan cal.',
-      es: 'Agentes para la web y para WhatsApp, recepcionistas virtuales y lectura automática de documentos. Entrenados con tu información, con límites claros y traspaso a una persona cuando hace falta.',
+      ca: 'Des de Lleida, per a empreses de Catalunya i de la resta d’Espanya: agents per a la web, WhatsApp IA per a empreses, recepcionistes virtuals i lectura automàtica de documents. Entrenats amb la teva informació, amb límits clars i traspàs a una persona quan cal.',
+      es: 'Desde Lleida, para empresas de Cataluña y del resto de España: agentes para la web, WhatsApp IA para empresas, recepcionistas virtuales y lectura automática de documentos. Entrenados con tu información, con límites claros y traspaso a una persona cuando hace falta.',
     },
-    seoTitle: { ca: 'Agents d’IA i WhatsApp IA per a empreses', es: 'Agentes de IA y WhatsApp IA para empresas' },
+    seoTitle: { ca: 'Agència d’IA a Lleida: agents i WhatsApp IA', es: 'Agencia de IA en Lleida: agentes y WhatsApp IA' },
     seoDescription: {
-      ca: 'Agents d’IA per a web i WhatsApp, recepcionistes virtuals i lectura IA de documents. Pressupost a mida.',
-      es: 'Agentes de IA para web y WhatsApp, recepcionistas virtuales y lectura IA de documentos. Presupuesto a medida.',
+      ca: 'Agència d’IA a Lleida: agents per a la web, WhatsApp IA per a empreses amb l’API oficial, recepcionistes virtuals i lectura de documents. Pressupost a mida.',
+      es: 'Agencia de IA en Lleida: agentes para la web, WhatsApp IA para empresas con la API oficial, recepcionistas virtuales y lectura de documentos. Presupuesto a medida.',
     },
     builds: {
       ca: [
@@ -184,10 +186,14 @@ export const services: Service[] = [
     },
     faqs: {
       ca: [
+        { q: 'Què és WhatsApp IA per a empreses?', a: 'És un agent d’intel·ligència artificial connectat a l’API oficial de WhatsApp Business que respon preguntes freqüents, recull les dades del client i proposa cita a qualsevol hora. Per iniciar converses fa servir plantilles aprovades per Meta i necessita el consentiment del client. Quan un cas ho demana, traspassa la conversa a una persona amb tot el context.' },
+        { q: 'On sou?', a: 'L’estudi és a Lleida (Av. de les Garrigues, 21, local 1). Treballem amb empreses de Lleida i de la resta de Catalunya i Espanya.' },
         { q: 'L’agent pot inventar respostes?', a: 'El limitem a la informació que tu aproves i deriva a una persona quan no sap la resposta. Revisem les converses cada mes.' },
         { q: 'Les tarifes de WhatsApp estan incloses?', a: 'No. Meta cobra les seves pròpies tarifes per conversa, que es facturen a part.' },
       ],
       es: [
+        { q: '¿Qué es WhatsApp IA para empresas?', a: 'Es un agente de inteligencia artificial conectado a la API oficial de WhatsApp Business que responde preguntas frecuentes, recoge los datos del cliente y propone cita a cualquier hora. Para iniciar conversaciones usa plantillas aprobadas por Meta y necesita el consentimiento del cliente. Cuando un caso lo requiere, traspasa la conversación a una persona con todo el contexto.' },
+        { q: '¿Dónde estáis?', a: 'El estudio está en Lleida (Av. de les Garrigues, 21, local 1). Trabajamos con empresas de Lleida y del resto de Cataluña y España.' },
         { q: '¿El agente puede inventar respuestas?', a: 'Lo limitamos a la información que tú apruebas y deriva a una persona cuando no sabe la respuesta. Revisamos las conversaciones cada mes.' },
         { q: '¿Las tarifas de WhatsApp están incluidas?', a: 'No. Meta cobra sus propias tarifas por conversación, que se facturan aparte.' },
       ],

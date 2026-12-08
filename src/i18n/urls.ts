@@ -1,7 +1,8 @@
 import { getPathname } from './navigation';
 import { routing, type Locale } from './routing';
 
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://skytopdigital.com').replace(/\/$/, '');
+/** Canonical origin. The apex 308-redirects to www, so www is the default. */
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.skytopdigital.com').replace(/\/$/, '');
 
 type Href = Parameters<typeof getPathname>[0]['href'];
 

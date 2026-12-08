@@ -4,6 +4,7 @@ import type { Locale } from '@/i18n/routing';
 import { services } from '@/content/services';
 import { SkySymbol } from '@/components/brand/symbol';
 import { wordmark } from '@/components/brand/logo-data';
+import { company } from '@/content/legal';
 
 /** Glassy footer: a liquid-glass panel over the sky, with a giant translucent wordmark beneath it. */
 export async function Footer() {
@@ -28,6 +29,12 @@ export async function Footer() {
               </svg>
             </Link>
             <p className="mt-5 text-ink-soft">{t('footer.tagline')}</p>
+            <address className="mt-5 text-sm not-italic text-ink-soft">
+              <span className="sr-only">{t('footer.contact')}: </span>
+              SkyTopDigital · {company.street}, {company.postalCode} {company.city}
+              <br />
+              <a href={`mailto:${company.email}`} className={linkCls}>{company.email}</a>
+            </address>
             <Link href="/configurador" className="mt-6 inline-flex rounded-full bg-action px-5 py-3 text-sm font-medium text-white hover:bg-action-hover">
               {t('cta.configure')}
             </Link>

@@ -18,7 +18,7 @@
     "home": "Inicio"
   },
   "footer": {
-    "tagline": "Estudio digital: webs premium por suscripción y, cuando hace falta, software, automatizaciones e IA a medida.",
+    "tagline": "Estudio digital y de IA en Lleida: webs premium por suscripción y, cuando hace falta, software, automatizaciones e IA a medida.",
     "services": "Servicios",
     "company": "Empresa",
     "legal": "Legal",
@@ -27,7 +27,8 @@
     "cookies": "Cookies",
     "terms": "Condiciones de suscripción",
     "rights": "© {year} SkyTopDigital. Precios sin IVA.",
-    "backToTop": "Volver arriba"
+    "backToTop": "Volver arriba",
+    "contact": "Contacto"
   },
   "price": {
     "from": "desde",

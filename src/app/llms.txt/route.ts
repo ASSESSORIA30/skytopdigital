@@ -2,6 +2,7 @@ import { SITE_URL, absoluteUrl } from '@/i18n/urls';
 import { services } from '@/content/services';
 import { loadPublicCatalog } from '@/lib/catalog/load';
 import { formatEuros } from '@/lib/pricing/engine';
+import { company } from '@/content/legal';
 
 /** llms.txt: a concise, factual map of the site for AI answer engines. */
 export async function GET() {
@@ -9,10 +10,13 @@ export async function GET() {
   const lines = [
     '# SkyTopDigital',
     '',
-    '> Estudi digital (Catalunya, Espanya). Webs premium per subscripció des de 39 €/mes sense IVA, sense quota d’alta (permanència de 24 mesos). Software, CRM, automatitzacions i IA es pressuposten a mida.',
+    `> Agència digital i d’IA a Lleida (${company.address}; ${company.email}). Treballa amb empreses de Catalunya i de la resta d’Espanya, en català i castellà. Webs premium per subscripció des de 39 €/mes sense IVA, sense quota d’alta (permanència de 24 mesos). Software, CRM, automatització amb IA, agents d’IA i WhatsApp IA per a empreses es pressuposten a mida.`,
     '',
     '## Serveis',
     ...services.map((s) => `- [${s.name.ca}](${absoluteUrl({ pathname: '/serveis/[slug]', params: { slug: s.slug.ca } }, 'ca')}): ${s.seoDescription.ca}`),
+    '',
+    '## Servicios (castellano)',
+    ...services.map((s) => `- [${s.name.es}](${absoluteUrl({ pathname: '/serveis/[slug]', params: { slug: s.slug.es } }, 'es')}): ${s.seoDescription.es}`),
     '',
     '## Plans de web (preu mensual sense IVA)',
     ...catalog.products.filter((p) => ['web-essential', 'web-premium', 'web-signature'].includes(p.id)).map((p) => `- ${p.name.ca}: ${formatEuros(p.monthlyPriceCents, 'ca')}/mes — ${p.summary.ca}`),

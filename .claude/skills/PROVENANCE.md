@@ -20,8 +20,11 @@
 | copywriting | coreyhaines31/marketingskills | 68882ca |
 | cro | coreyhaines31/marketingskills | 68882ca |
 | pricing | coreyhaines31/marketingskills | 68882ca |
-| seo-audit | coreyhaines31/marketingskills | 68882ca |
-| ai-seo | coreyhaines31/marketingskills | 68882ca |
+| seo-audit | coreyhaines31/marketingskills | b985a4d (actualitzada 2026-12-08) |
+| ai-seo | coreyhaines31/marketingskills | b985a4d (actualitzada 2026-12-08) |
 | content-strategy | coreyhaines31/marketingskills | 68882ca |
 | site-architecture | coreyhaines31/marketingskills | 68882ca |
 | schema | coreyhaines31/marketingskills | 68882ca |
+| seo-local | AgriciDaniel/claude-seo | b209a09 (2026-12-08) |
+
+Des del 2026-12-08, seo-audit, ai-seo i seo-local s'instal·len amb `npx skills add` a `.agents/skills/` (Codex) i s'enllacen des de `.claude/skills/` (Claude Code). Versions fixades a `skills-lock.json`.

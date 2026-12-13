@@ -46,7 +46,7 @@ test('Caliu expands, displays four real in-flow scenes and links to the original
   await expect(page.locator('#immersive-ai')).toHaveAttribute('data-gate', 'open');
   const scenes = section.locator('[data-caliu-scene]');
   await expect(scenes).toHaveCount(4);
-  const viewport = page.viewportSize();
+  const viewportWidth = await page.evaluate(() => document.documentElement.clientWidth);
   for (let i = 0; i < 4; i++) {
     const scene = scenes.nth(i);
     const slide = section.locator('[data-caliu-slide]').nth(i);
@@ -60,7 +60,7 @@ test('Caliu expands, displays four real in-flow scenes and links to the original
     expect(imageBox?.width ?? 0).toBeGreaterThan(85);
     expect(imageBox?.height ?? 0).toBeGreaterThan(85);
     const sceneBox = await scene.boundingBox();
-    expect((sceneBox?.width ?? 0)).toBeGreaterThanOrEqual((viewport?.width ?? 0) - 4);
+    expect((sceneBox?.width ?? 0)).toBeGreaterThanOrEqual(viewportWidth - 4);
     await expect(scene.getByRole('link', { name: /Obre la carta de Caliu:/ })).toHaveAttribute('href', '/carta');
   }
   await section.evaluate(el => window.scrollTo({ top: window.scrollY + el.getBoundingClientRect().bottom + 150, behavior: 'instant' }));

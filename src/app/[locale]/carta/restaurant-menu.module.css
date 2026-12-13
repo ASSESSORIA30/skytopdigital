@@ -226,3 +226,7 @@
 @media(max-width:720px) {
   .scene[data-scene] .plate { width:min(90cqw,94cqh,68vw,30svh); }
 }
+
+/* Prevent an intrinsically tall photograph stretching its fixed optical square. */
+.scene[data-scene] .plate { display:block; }
+.scene[data-scene] .plate img { position:absolute;inset:0; }

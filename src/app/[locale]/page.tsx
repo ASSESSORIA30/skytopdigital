@@ -68,7 +68,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                     </Link>
                   </div>
                   <div className="scene-parallax">
-                    <ProjectStage project={p} locale={locale} />
+                    <ProjectStage project={p} locale={locale} interactive />
                   </div>
                 </article>
               ))}

@@ -36,7 +36,7 @@ test('styles are explicitly proposals with a demo and a selection link', async (
   }
 });
 
-test('Caliu expands to viewport, visits every dish and releases native scroll', async ({ page }) => {
+test('Caliu expands, displays four real in-flow scenes and links to the original menu', async ({ page }) => {
   await page.addInitScript(() => sessionStorage.setItem('skytop-entrance-v2', '1'));
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/');
@@ -44,24 +44,40 @@ test('Caliu expands to viewport, visits every dish and releases native scroll', 
   await expect(section).toHaveAttribute('data-enhanced', 'true');
   await page.keyboard.press('Escape');
   await expect(page.locator('#immersive-ai')).toHaveAttribute('data-gate', 'open');
-  async function scrollAt(fraction: number) {
-    await section.evaluate((el, f) => {
-      const start = el.getBoundingClientRect().top + window.scrollY;
-      const sticky = el.firstElementChild as HTMLElement;
-      window.scrollTo({ top: start + (el.getBoundingClientRect().height - sticky.getBoundingClientRect().height) * f, behavior: 'instant' });
-    }, fraction);
+  const scenes = section.locator('[data-caliu-scene]');
+  await expect(scenes).toHaveCount(4);
+  const viewport = page.viewportSize();
+  for (let i = 0; i < 4; i++) {
+    const scene = scenes.nth(i);
+    const slide = section.locator('[data-caliu-slide]').nth(i);
+    await slide.evaluate((el, index) => window.scrollTo({ top: window.scrollY + el.getBoundingClientRect().top + (index === 0 ? innerHeight * .26 : 0), behavior: 'instant' }), i);
+    await expect(scene).toBeInViewport({ ratio: .55 });
+    if (i === 0) await expect(section).toHaveAttribute('data-fullscreen', 'true');
+    const burger = scene.locator('img[src*="/burger-"]');
+    await expect(burger).toBeVisible();
+    await expect.poll(() => burger.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+    const imageBox = await burger.boundingBox();
+    expect(imageBox?.width ?? 0).toBeGreaterThan(85);
+    expect(imageBox?.height ?? 0).toBeGreaterThan(85);
+    const sceneBox = await scene.boundingBox();
+    expect((sceneBox?.width ?? 0)).toBeGreaterThanOrEqual((viewport?.width ?? 0) - 4);
+    await expect(scene.getByRole('link', { name: /Obre la carta de Caliu:/ })).toHaveAttribute('href', '/carta');
   }
-  await scrollAt(.20);
-  await expect(section).toHaveAttribute('data-fullscreen', 'true');
-  for (const [index, fraction] of [.18, .42, .66, .90].entries()) {
-    await scrollAt(fraction);
-    await expect(section).toHaveAttribute('data-selected', String(index));
-    await expect(section.locator('[data-caliu-scene]').nth(index)).toHaveAttribute('aria-hidden', 'false');
-  }
-  await expect(section.getByRole('link', { name: 'Obre la carta' })).toHaveAttribute('href', '/carta');
   await section.evaluate(el => window.scrollTo({ top: window.scrollY + el.getBoundingClientRect().bottom + 150, behavior: 'instant' }));
   await expect(section).toHaveAttribute('data-fullscreen', 'false');
   expect(await section.evaluate(el => el.getBoundingClientRect().bottom)).toBeLessThan(0);
+});
+
+test('website preview images are navigable, including private project fallback', async ({ page }) => {
+  await page.goto('/');
+  for (const style of ['flow', 'dimension', 'motion']) {
+    await expect(page.locator('[data-preview-link="' + style + '"]')).toHaveAttribute('href', '/prototips/' + style);
+  }
+  const modular = page.locator('[data-project-preview="modulardom"] [data-project-visit]');
+  await expect(modular).toHaveAttribute('href', 'https://www.modulardom.com');
+  await expect(modular).toHaveAttribute('target', '_blank');
+  await expect(page.locator('[data-project-preview="assessoria-3-0"] [data-project-visit]')).toHaveAttribute('href', 'https://www.assessoria30.com');
+  await expect(page.locator('[data-project-preview="crm-assessoria"] [data-project-visit]')).toHaveAttribute('href', '/projectes/crm-assessoria');
 });
 
 test('reduced motion skips the intro and all Caliu dishes remain readable', async ({ page }) => {

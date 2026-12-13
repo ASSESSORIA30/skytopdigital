@@ -1,0 +1,10 @@
+
+/* Sibling link rather than nesting a link around the video pause/play buttons.
+   Those controls already sit at z-index 10 and remain operable. */
+.visit { position:absolute;inset:0;z-index:5;display:grid;place-items:center;border-radius:1.2rem;cursor:pointer;transition:background .22s ease; }
+.visit:is(:hover,:focus-visible) { background:#08090926;outline:2px solid #c8ff38;outline-offset:3px }
+.action { display:flex;align-items:center;gap:1rem;padding:.65rem .7rem .65rem 1.15rem;background:#c8ff38;color:#080909;border-radius:999px;font-weight:750;font-size:.94rem;white-space:nowrap;box-shadow:0 12px 40px #0008;opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s;pointer-events:none }
+.action b { display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#080909;color:#c8ff38;font-size:1.15rem }
+.visit:is(:hover,:focus-visible) .action { opacity:1;transform:none }
+@media(hover:none) { .visit { align-items:end;padding-bottom:7%;justify-items:center }.action { opacity:1;transform:none;font-size:.8rem } }
+@media(prefers-reduced-motion:reduce) { .visit,.action { transition:none } }

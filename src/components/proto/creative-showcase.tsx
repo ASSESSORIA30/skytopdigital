@@ -55,8 +55,9 @@ export function CreativeShowcase({ locale, standalone = false }: { locale: Local
                     </Link>
                   </div>
                 </div>
-                <div className={s.preview} aria-hidden="true">
-                  <div className={s.browser}>
+                <Link prefetch={false} href={{ pathname: '/prototips/[concept]', params: { concept } }} className={s.preview}
+                  aria-label={(ca ? 'Obre la demo de ' : 'Abrir la demo de ') + style.name} data-preview-link={concept}>
+                  <div className={s.browser} aria-hidden="true">
                     <div className={s.browserBar}><i/><i/><i/><span>SKYTOP / {style.name}</span></div>
                     <div className={s.mockPage}>
                       <div className={s.art}><span/><span/><span/></div>
@@ -70,7 +71,8 @@ export function CreativeShowcase({ locale, standalone = false }: { locale: Local
                     </div>
                   </div>
                   <span className={s.previewLabel}>{ca ? 'EXEMPLE VISUAL · PERSONALITZABLE' : 'EJEMPLO VISUAL · PERSONALIZABLE'}</span>
-                </div>
+                  <span className={s.previewAction} aria-hidden="true">{ca ? 'Obre la demo' : 'Abrir la demo'} <b>↗</b></span>
+                </Link>
               </article>
             );
           })}

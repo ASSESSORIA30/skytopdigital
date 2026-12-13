@@ -64,3 +64,19 @@
 @media(max-width:850px) { .intro { grid-template-columns:1fr;gap:1rem }.row{grid-template-columns:1fr;gap:1.5rem}.body{max-width:650px}.name{font-size:clamp(3.8rem,12vw,6.5rem)}.preview{max-width:760px}.mockPage{min-height:0}.mockContent strong{font-size:clamp(2rem,7.8vw,5rem)}.mockSub{font-size:clamp(.62rem,1.8vw,.95rem)}.combine{align-items:flex-start;flex-direction:column;gap:1rem} }
 @media(max-width:420px) { .mockPage{aspect-ratio:1.42}.mockNav{font-size:.46rem}.mockContent{width:72%}.actions{gap:.4rem}.combineLink{font-size:.8rem;max-width:100%} }
 @media(prefers-reduced-motion:reduce) { .browser{transition:none}.row:hover .browser{transform:none} }
+
+
+/* The mock website itself is an actual link, not a decorative image. */
+.preview { display:block;cursor:pointer;text-decoration:none;transition:box-shadow .25s ease }
+.preview:is(:hover,:focus-visible) { box-shadow:0 0 0 2px #c8ff38;outline:none }
+.previewAction {
+  position:absolute;z-index:5;left:50%;top:50%;transform:translate(-50%,calc(-50% + 10px));
+  display:flex;align-items:center;gap:1rem;white-space:nowrap;min-height:48px;
+  padding:.55rem .65rem .55rem 1.15rem;border-radius:999px;background:#c8ff38;color:#080909;
+  font-size:.94rem;font-weight:800;box-shadow:0 12px 40px #0008;
+  opacity:0;transition:opacity .2s ease,transform .2s ease;pointer-events:none
+}
+.previewAction b { display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#080909;color:#c8ff38;font-size:1.15rem }
+.preview:is(:hover,:focus-visible) .previewAction { opacity:1;transform:translate(-50%,-50%) }
+@media(hover:none) { .previewAction { top:auto;bottom:2.4rem;transform:translate(-50%,0);opacity:1;font-size:.8rem;min-height:40px } }
+@media(prefers-reduced-motion:reduce) { .preview,.previewAction { transition:none } }

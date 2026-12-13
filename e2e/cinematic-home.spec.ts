@@ -36,7 +36,7 @@ test('styles are explicitly proposals with a demo and a selection link', async (
   }
 });
 
-test('Caliu expands, displays four real in-flow scenes and links to the original menu', async ({ page }) => {
+test('Caliu starts as a card, expands, pins and uses the original menu transitions', async ({ page }) => {
   await page.addInitScript(() => sessionStorage.setItem('skytop-entrance-v2', '1'));
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/');
@@ -44,26 +44,46 @@ test('Caliu expands, displays four real in-flow scenes and links to the original
   await expect(section).toHaveAttribute('data-enhanced', 'true');
   await page.keyboard.press('Escape');
   await expect(page.locator('#immersive-ai')).toHaveAttribute('data-gate', 'open');
-  const scenes = section.locator('[data-caliu-scene]');
-  await expect(scenes).toHaveCount(4);
+  const track = section.locator('[data-caliu-track]');
+  const sticky = section.locator('[data-caliu-sticky]');
+  const frame = section.locator('[data-caliu-frame]');
+  const menu = section.locator('[data-menu-mode="embedded"]');
   const viewportWidth = await page.evaluate(() => document.documentElement.clientWidth);
-  for (let i = 0; i < 4; i++) {
-    const scene = scenes.nth(i);
-    const slide = section.locator('[data-caliu-slide]').nth(i);
-    await slide.evaluate((el, index) => window.scrollTo({ top: window.scrollY + el.getBoundingClientRect().top + (index === 0 ? innerHeight * .26 : 0), behavior: 'instant' }), i);
-    await expect(scene).toBeInViewport({ ratio: .55 });
-    if (i === 0) await expect(section).toHaveAttribute('data-fullscreen', 'true');
-    const burger = scene.locator('img[src*="/burger-"]');
-    await expect(burger).toBeVisible();
-    await expect.poll(() => burger.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
-    const imageBox = await burger.boundingBox();
-    expect(imageBox?.width ?? 0).toBeGreaterThan(85);
-    expect(imageBox?.height ?? 0).toBeGreaterThan(85);
-    const sceneBox = await scene.boundingBox();
-    expect((sceneBox?.width ?? 0)).toBeGreaterThanOrEqual(viewportWidth - 4);
-    await expect(scene.getByRole('link', { name: /Obre la carta de Caliu:/ })).toHaveAttribute('href', '/carta');
+  const viewportHeight = await page.evaluate(() => innerHeight);
+  async function scrollAt(fraction: number) {
+    await track.evaluate((el, f) => {
+      const pin = el.querySelector('[data-caliu-sticky]')!;
+      window.scrollTo({ top: window.scrollY + el.getBoundingClientRect().top + (el.getBoundingClientRect().height - pin.getBoundingClientRect().height) * f, behavior: 'instant' });
+    }, fraction);
   }
-  await section.evaluate(el => window.scrollTo({ top: window.scrollY + el.getBoundingClientRect().bottom + 150, behavior: 'instant' }));
+  await scrollAt(0);
+  await expect(section).toHaveAttribute('data-fullscreen', 'false');
+  await expect.poll(async () => (await frame.boundingBox())?.width ?? Infinity).toBeLessThan(viewportWidth * .95);
+  await expect(menu.locator('[data-scene]')).toHaveCount(4);
+  await expect(page.locator('html')).not.toHaveCSS('overflow-y', 'hidden');
+  for (const [index, fraction] of [.23, .43, .63, .86].entries()) {
+    await scrollAt(fraction);
+    await expect(section).toHaveAttribute('data-fullscreen', 'true');
+    await expect(menu).toHaveAttribute('data-selected-dish', String(index));
+    await expect.poll(async () => Math.abs((await sticky.boundingBox())?.y ?? Infinity)).toBeLessThan(3);
+    await expect.poll(async () => Math.abs(((await frame.boundingBox())?.width ?? 0) - viewportWidth)).toBeLessThan(3);
+    await expect.poll(async () => Math.abs(((await frame.boundingBox())?.height ?? 0) - viewportHeight)).toBeLessThan(3);
+    const scene = menu.locator('[data-scene]').nth(index);
+    await expect(scene).not.toHaveAttribute('inert', '');
+    await expect(scene).toHaveCSS('opacity', '1');
+    const burger = scene.locator('[data-food]');
+    await expect.poll(() => burger.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+    await expect.poll(async () => (await burger.boundingBox())?.width ?? 0).toBeGreaterThan(85);
+    await expect(menu.getByRole('link', { name: /Obre la carta de Caliu:/ })).toHaveAttribute('href', '/carta');
+  }
+  // Reverse travel uses the same menu, without going back to the homepage hero.
+  await scrollAt(.43);
+  await expect(menu).toHaveAttribute('data-selected-dish', '1');
+  await menu.getByRole('button', { name: 'Fum de bosc' }).click();
+  await expect(menu).toHaveAttribute('data-selected-dish', '2');
+  await scrollAt(.96);
+  await expect(menu).toHaveAttribute('data-selected-dish', '3');
+  await track.evaluate(el => window.scrollTo({ top: window.scrollY + el.getBoundingClientRect().bottom + 150, behavior: 'instant' }));
   await expect(section).toHaveAttribute('data-fullscreen', 'false');
   expect(await section.evaluate(el => el.getBoundingClientRect().bottom)).toBeLessThan(0);
 });
@@ -86,8 +106,11 @@ test('reduced motion skips the intro and all Caliu dishes remain readable', asyn
   await expect(page.locator('[data-logo-entrance]')).not.toBeVisible();
   const section = page.locator('#caliu-experience');
   await expect(section).toHaveAttribute('data-enhanced', 'false');
-  await expect(section.getByRole('heading', { level: 3 })).toHaveCount(4);
-  await expect(section.locator('[aria-hidden="true"][data-caliu-scene]')).toHaveCount(0);
+  const menu = section.locator('[data-menu-mode="embedded"]');
+  await expect(menu.locator('[data-scene] h3')).toHaveCount(4);
+  await menu.getByRole('button', { name: 'Brasa vermella' }).click();
+  await expect(menu).toHaveAttribute('data-selected-dish', '3');
+  await expect(menu.getByRole('heading', { name: 'Brasa vermella', exact: true })).toBeVisible();
 });
 
 

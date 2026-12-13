@@ -16,9 +16,20 @@ const brasaBacon = '/projects/caliu/bacon.webp';
 const brasaBrie = '/projects/caliu/brie.webp';
 const wrap = gsap.utils.wrap(0, dishes.length);
 
-export function RestaurantMenu({ locale }: { locale: Locale }) {
+interface EmbeddedMenu {
+  selected: number;
+  onSelect: (index: number) => void;
+  scrollDriven: boolean;
+}
+
+/** One menu and one animation engine for the standalone carta and the homepage. */
+export function RestaurantMenu({ locale, embedded }: { locale: Locale; embedded?: EmbeddedMenu }) {
   const ca = locale === 'ca';
-  const [selected, setSelected] = useState(0);
+  const [localSelected, setLocalSelected] = useState(0);
+  const selected = embedded?.selected ?? localSelected;
+  const isEmbedded = Boolean(embedded);
+  const DishHeading = isEmbedded ? 'h3' : 'h1';
+  const IngredientHeading = isEmbedded ? 'h4' : 'h2';
   const [quantities, setQuantities] = useState<number[]>(dishes.map(() => 0));
   const root = useRef<HTMLDivElement>(null);
   const order = useRef<HTMLDialogElement>(null);
@@ -31,15 +42,26 @@ export function RestaurantMenu({ locale }: { locale: Locale }) {
   const cents = quantities.reduce((total, n, i) => total + n * dishes[i]!.cents, 0);
   const currency = new Intl.NumberFormat(locale, { style: 'currency', currency: 'EUR' });
   const price = (value: number) => currency.format(value / 100);
+  const select = (index: number) => {
+    if (embedded) {
+      embedded.onSelect(Math.max(0, Math.min(dishes.length - 1, index)));
+    } else {
+      direction.current = Math.sign(index - selected) || 1;
+      setLocalSelected(wrap(index));
+    }
+  };
   const step = (delta: number) => {
+    if (embedded) { select(selected + delta); return; }
     direction.current = Math.sign(delta);
-    setSelected((value) => wrap(value + delta));
+    setLocalSelected((value) => wrap(value + delta));
   };
   const quantity = (index: number, change: number) => {
     setQuantities((values) => values.map((n, i) => i === index ? Math.max(0, n + change) : n));
   };
 
   useEffect(() => {
+    // Embedded mode must never intercept the homepage's native scrolling or global keyboard.
+    if (isEmbedded) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.defaultPrevented || order.current?.open || event.altKey || event.ctrlKey || event.metaKey) return;
       if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
@@ -80,7 +102,7 @@ export function RestaurantMenu({ locale }: { locale: Locale }) {
       window.removeEventListener('keydown', onKey);
       window.removeEventListener('wheel', onWheel);
     };
-  }, []);
+  }, [isEmbedded]);
 
   useGSAP(() => {
     if (current.current === selected) {
@@ -89,7 +111,7 @@ export function RestaurantMenu({ locale }: { locale: Locale }) {
     }
     const panels = Array.from(root.current!.querySelectorAll<HTMLElement>('[data-scene]'));
     const incoming = panels[selected]!;
-    const sign = direction.current;
+    const sign = isEmbedded ? Math.sign(selected - current.current) || 1 : direction.current;
     // Keep every visible layer at its current position when a second input interrupts the mix.
     motion.current?.kill();
     const tl = gsap.timeline({ defaults: { ease: 'power2.inOut' } });
@@ -125,22 +147,25 @@ export function RestaurantMenu({ locale }: { locale: Locale }) {
   }, { scope: root, dependencies: [selected, reduced] });
 
   return (
-    <div ref={root} className={s.menu}>
+    <div ref={root} className={s.menu} data-menu-mode={isEmbedded ? 'embedded' : 'standalone'} data-selected-dish={selected}>
       <div className={s.screen}>
         <header className={s.bar}>
           <div className={s.identity}><b>Caliu<span>.</span></b><span>{ca ? 'Cuina de brasa' : 'Cocina a la brasa'}</span></div>
-          <Link href="/" className={s.demoCredit}>Demo de SkyTopDigital ↗</Link>
+          {isEmbedded ? <span className={s.demoCredit}>Demo de SkyTopDigital</span> : <Link href="/" className={s.demoCredit}>Demo de SkyTopDigital ↗</Link>}
           <div className={s.tools}>
-            <Link href="/carta" locale={ca ? 'es' : 'ca'} hrefLang={ca ? 'es' : 'ca'} aria-label={ca ? 'Castellano' : 'Català'}>{ca ? 'ES' : 'CA'}</Link>
+            {isEmbedded ? (
+              <Link href="/carta" className={s.openMenu} prefetch={false}>{ca ? 'Obre la carta' : 'Abrir la carta'} ↗</Link>
+            ) : <Link href="/carta" locale={ca ? 'es' : 'ca'} hrefLang={ca ? 'es' : 'ca'} aria-label={ca ? 'Castellano' : 'Català'}>{ca ? 'ES' : 'CA'}</Link>}
             <button type="button" className={s.orderButton} aria-haspopup="dialog" onClick={() => order.current?.showModal()}>
               {ca ? 'Comanda' : 'Pedido'} <span aria-live="polite">{count}</span>
             </button>
           </div>
         </header>
         <div className={s.stage}
-          onTouchStart={(e) => { const p = e.touches[0]!; touch.current = e.touches.length === 1 ? { x: p.clientX, y: p.clientY } : null; }}
+          onTouchStart={(e) => { if (isEmbedded) return; const p = e.touches[0]!; touch.current = e.touches.length === 1 ? { x: p.clientX, y: p.clientY } : null; }}
           onTouchCancel={() => { touch.current = null; }}
           onTouchEnd={(e) => {
+            if (isEmbedded) return;
             const start = touch.current;
             touch.current = null;
             if (!start) return;
@@ -154,7 +179,7 @@ export function RestaurantMenu({ locale }: { locale: Locale }) {
           {dishes.map((item, i) => (
             <article key={item.theme} data-scene={item.theme} className={s.scene} inert={i !== selected} aria-hidden={i !== selected}>
               <div className={s.wordmark} data-wordmark aria-hidden>{item.name.join(" ")}</div>
-              <div className={s.art} aria-hidden>
+              <div className={s.art} aria-hidden={isEmbedded ? undefined : true}>
                 <div className={s.halo} />
                 <img className={`${s.mist} ${s.mistStart}`} alt="" src={item.theme === 'crimson' ? brasaBacon : imagePath('ingredient', i)} />
                 <img className={`${s.mist} ${s.mistEnd}`} alt="" src={item.theme === 'crimson' ? brasaBrie : imagePath('ingredient', i + 3)} />
@@ -163,10 +188,11 @@ export function RestaurantMenu({ locale }: { locale: Locale }) {
                 <img data-float className={s.far} alt="" src={item.theme === 'crimson' ? brasaBacon : imagePath('ingredient', i)} />
                 <div className={s.plate}><img data-food alt="" src={imagePath('burger', i)} fetchPriority={i === 0 ? 'high' : 'auto'} /></div>
                 <img data-float className={s.near} alt="" src={item.theme === 'crimson' ? brasaBrie : imagePath('ingredient', i + 3)} />
+                {isEmbedded && <Link href="/carta" prefetch={false} className={s.embeddedArtLink} aria-label={(ca ? 'Obre la carta de Caliu: ' : 'Abrir la carta de Caliu: ') + item.name.join(' ')}><span>{ca ? 'Obre la carta' : 'Abrir la carta'} ↗</span></Link>}
               </div>
               <div className={s.copy} data-copy>
                 <p className={s.label}><i />{item.cut[locale]}</p>
-                <h1>{item.name[0]} <em>{item.name[1]}</em></h1>
+                <DishHeading>{item.name[0]} <em>{item.name[1]}</em></DishHeading>
                 <p className={s.description}>{item.description[locale]}</p>
               </div>
               <div className={s.purchase}>
@@ -174,7 +200,7 @@ export function RestaurantMenu({ locale }: { locale: Locale }) {
                 <button type="button" onClick={() => quantity(i, 1)}>{ca ? 'Afegeix a la comanda' : 'Añadir al pedido'} <span aria-hidden>＋</span></button>
               </div>
               <aside className={s.ingredients}>
-                <h2>{ca ? "Ingredients" : "Ingredientes"}</h2>
+                <IngredientHeading>{ca ? "Ingredients" : "Ingredientes"}</IngredientHeading>
                 <ul>{item.ingredients[locale].map((ingredient) => <li key={ingredient}>{ingredient}</li>)}</ul>
                 <p><strong>{ca ? "Al·lèrgens" : "Alérgenos"}</strong> {item.allergens[locale]}</p>
               </aside>
@@ -184,13 +210,14 @@ export function RestaurantMenu({ locale }: { locale: Locale }) {
         <nav className={s.controls} aria-label={ca ? 'Canvia de plat' : 'Cambiar de plato'}>
           <span className={s.counter}>{ca ? 'Plat' : 'Plato'} <b>{String(selected + 1).padStart(2, '0')}</b> / {String(dishes.length).padStart(2, '0')}</span>
           <div className={s.selector}>
-            <button className={s.arrow} aria-label="Anterior" onClick={() => step(-1)}>←</button>
+            <button className={s.arrow} aria-label="Anterior" disabled={isEmbedded && selected === 0} onClick={() => step(-1)}>←</button>
             {dishes.map((item, i) => <button key={item.theme} className={s.thumb} aria-label={item.name.join(' ')} aria-current={selected === i ? 'true' : undefined}
-              onClick={() => { direction.current = Math.sign(i - selected); setSelected(i); }}>
+              onClick={() => select(i)}>
               <img src={imagePath('burger', i)} alt="" />
             </button>)}
-            <button className={s.arrow} aria-label={ca ? 'Següent' : 'Siguiente'} onClick={() => step(1)}>→</button>
+            <button className={s.arrow} aria-label={ca ? 'Següent' : 'Siguiente'} disabled={isEmbedded && selected === dishes.length - 1} onClick={() => step(1)}>→</button>
           </div>
+          {embedded?.scrollDriven && <span className={s.scrollCue} aria-hidden="true">{selected === dishes.length - 1 ? (ca ? 'Continua explorant SkyTop' : 'Sigue explorando SkyTop') : (ca ? 'Fes scroll per al següent plat' : 'Haz scroll para el siguiente plato')} ↓</span>}
         </nav>
       </div>
       <dialog ref={order} className={s.drawer} aria-labelledby="caliu-order">

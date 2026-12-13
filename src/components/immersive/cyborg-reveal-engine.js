@@ -107,7 +107,9 @@ function createRevealHero(canvas, options = {}) {
   const context = canvas.getContext('2d', { alpha: true });
   const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   let reducedMotion = options.reducedMotion ?? motionQuery.matches;
-  let paused = false, auto = options.auto !== false, locked = false, showAll = false;
+  const manualOnly = options.manualOnly === true;
+  let firstReveal = false;
+  let paused = false, auto = !manualOnly && options.auto !== false, locked = false, showAll = false;
   let fullProgress = 0, fullOrigin = 0, fullElapsed = 0, fullDuration = 1.5, fullMoving = false;
   let intensity = clamp(Number.isFinite(options.intensity) ? options.intensity : 0.7, 0, 1);
   let ready = false, loading = true, destroyed = false, visible = true;
@@ -205,9 +207,9 @@ function createRevealHero(canvas, options = {}) {
   }
   function subjectBox() {
     const aspect = width / height;
-    const center = aspect > 1.05 ? 0.63 : 0.5;
+    const center = aspect > 1.05 ? (manualOnly ? 0.65 : 0.63) : 0.5;
     const naturalAspect = portrait ? portrait.width / portrait.height : 0.75;
-    const h = Math.min(height * (aspect > 1.05 ? 0.89 : 0.66), width * (aspect > 1.05 ? 0.70 : 1.18) / naturalAspect);
+    const h = Math.min(height * (aspect > 1.05 ? (manualOnly ? 1.02 : 0.89) : (manualOnly ? 0.94 : 0.66)), width * (aspect > 1.05 ? 0.70 : 1.18) / naturalAspect);
     return { x: width * center - h * naturalAspect / 2, y: height - h, w: h * naturalAspect, h };
   }
   function paintSubject(target, source) {
@@ -231,12 +233,41 @@ function createRevealHero(canvas, options = {}) {
     // Contours and their grey counterpart share the exact same reveal mask.
     backgroundContext.setTransform(dpr, 0, 0, dpr, 0, 0);
     backgroundContext.clearRect(0, 0, width, height);
-    backgroundContext.fillStyle = 'rgba(97, 234, 93, 0.15)';
-    backgroundContext.fillRect(0, 0, width, height);
+    if (manualOnly) {
+      // The entire digital world (not just the portrait) uses the same fluid mask.
+      const gradient = backgroundContext.createLinearGradient(0, 0, width, height);
+      gradient.addColorStop(0, '#566d17d9');
+      gradient.addColorStop(0.52, '#163d21df');
+      gradient.addColorStop(1, '#5b7d1adc');
+      backgroundContext.fillStyle = gradient;
+      backgroundContext.fillRect(0, 0, width, height);
+      const grid = Math.max(26, Math.min(64, width / 24));
+      backgroundContext.strokeStyle = '#c9ff5b50';
+      backgroundContext.lineWidth = 0.75;
+      backgroundContext.beginPath();
+      for (let x = 0; x <= width; x += grid) { backgroundContext.moveTo(x, 0); backgroundContext.lineTo(x, height); }
+      for (let y = 0; y <= height; y += grid) { backgroundContext.moveTo(0, y); backgroundContext.lineTo(width, y); }
+      backgroundContext.stroke();
+      backgroundContext.strokeStyle = '#d7ff70b8';
+      backgroundContext.lineWidth = 1.25;
+      for (let i = 0; i < 16; i++) {
+        const x = width * i / 15, offset = (i % 5 + 2) * grid;
+        backgroundContext.beginPath();
+        backgroundContext.moveTo(x, 0);
+        backgroundContext.lineTo(x, offset);
+        backgroundContext.lineTo(x + grid * 1.6, offset + grid * 1.6);
+        backgroundContext.lineTo(x + grid * 1.6, height);
+        backgroundContext.stroke();
+      }
+    } else {
+      backgroundContext.fillStyle = 'rgba(97, 234, 93, 0.15)';
+      backgroundContext.fillRect(0, 0, width, height);
+    }
     backgroundContext.globalCompositeOperation = 'destination-in';
     backgroundContext.drawImage(maskCanvas, 0, 0, width, height);
     backgroundContext.globalCompositeOperation = 'source-over';
     context.drawImage(backgroundCanvas, 0, 0, width, height);
+    if (!manualOnly) {
     context.lineWidth = 0.7;
     context.strokeStyle = 'rgba(122, 240, 104, 0.10)';
     for (let line = 0; line < 16; line++) {
@@ -250,6 +281,7 @@ function createRevealHero(canvas, options = {}) {
       }
       context.stroke();
     }
+    }
     // Replace both image states, including their alpha, so no hair or skin leaks
     // beyond the helmet silhouette when that area has been revealed.
     helmetContext.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -259,7 +291,7 @@ function createRevealHero(canvas, options = {}) {
     helmetContext.drawImage(maskCanvas, 0, 0, width, height);
     helmetContext.globalCompositeOperation = 'source-over';
     context.drawImage(helmetCanvas, 0, 0, width, height);
-    if (fullProgress < 1 && wireframe) {
+    if (!manualOnly && fullProgress < 1 && wireframe) {
       context.save(); context.globalAlpha = 0.21 * (1 - fullProgress); paintSubject(context, wireframe); context.restore();
     }
     helmetContext.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -269,6 +301,11 @@ function createRevealHero(canvas, options = {}) {
     helmetContext.drawImage(maskCanvas, 0, 0, width, height);
     helmetContext.globalCompositeOperation = 'source-over';
     context.drawImage(helmetCanvas, 0, 0, width, height);
+    canvas.dataset.coverage = coverage.toFixed(5);
+    if (manualOnly && !firstReveal && coverage >= 0.002 && !showAll) {
+      firstReveal = true;
+      try { options.onFirstReveal?.(); } catch { /* Rendering remains independent of the UI. */ }
+    }
   }
   function resize() {
     if (destroyed || !maskContext) return;
@@ -341,15 +378,24 @@ function createRevealHero(canvas, options = {}) {
     pointerQueue = [];
     field.step(dt);
     try { render(); } catch (problem) { fail(problem); return; }
+    if (manualOnly && !fullMoving && !pointerQueue.length && !showAll &&
+        performance.now() - lastInput > 1200 && coverage < 0.0002) {
+      field.clear();
+      pointer = easedPointer = { x: 0.5, y: 0.45 };
+      render();
+      lastFrame = 0;
+      return;
+    }
     raf = requestAnimationFrame(frame);
   }
   function pointerEvent(event) {
     const touch = event.pointerType === 'touch';
-    if (destroyed || paused || reducedMotion || (touch && !locked)) return;
-    if (touch) event.preventDefault();
+    if (destroyed || paused || reducedMotion || (touch && !locked && !manualOnly)) return;
+    if (manualOnly && !touch && event.type === 'pointerdown') return;
+    if (touch && locked && event.cancelable) event.preventDefault();
     if (touch && event.type === 'pointerdown') {
       activeTouch = event.pointerId;
-      try { canvas.setPointerCapture(event.pointerId); } catch { /* Pointer may have ended already. */ }
+      if (locked) try { canvas.setPointerCapture(event.pointerId); } catch { /* Pointer may have ended already. */ }
     }
     if (touch && activeTouch !== event.pointerId) return;
     const rect = canvas.getBoundingClientRect();
@@ -363,6 +409,7 @@ function createRevealHero(canvas, options = {}) {
     }
     lastPointer = { ...point, time: now };
     lastInput = now; autoElapsed = 0; autoPoint = null;
+    start();
   }
   function pointerEnd(event) {
     if (event.pointerId === activeTouch) activeTouch = null;
@@ -420,7 +467,7 @@ function createRevealHero(canvas, options = {}) {
     loadingTask.then(images => {
       if (destroyed || loadGeneration !== generation) return;
       [portrait, helmet] = images;
-      try { wireframe = makeWireframe(helmet); } catch { wireframe = null; }
+      if (!manualOnly) try { wireframe = makeWireframe(helmet); } catch { wireframe = null; }
       ready = true; loading = false;
       resize(); render(); emit(); start();
     }).catch(problem => { if (!destroyed && loadGeneration === generation) fail(problem); });
@@ -440,7 +487,7 @@ function createRevealHero(canvas, options = {}) {
     },
     setAuto(value) {
       if (destroyed) return;
-      auto = Boolean(value); autoElapsed = 0; autoPoint = null; lastInput = performance.now(); emit();
+      auto = !manualOnly && Boolean(value); autoElapsed = 0; autoPoint = null; lastInput = performance.now(); emit();
     },
     revealAll(value) {
       if (destroyed) return;

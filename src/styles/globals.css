@@ -327,3 +327,6 @@ body:has(.agency-home) > :is(header,footer) .bg-action { color: #080909; }
 .agency-home .agency-lime a.group span.bg-white { background: #c8ff38; color: #080909; }
 .agency-home .agency-lime > div > a.bg-action { background: #080909; color: #fff; }
 .agency-home .agency-lime > div > a.bg-action:hover { background: #262b18; }
+
+/* Immersive homepage: lock only the first pointer-led experience, never the navigation. */
+html[data-skytop-reveal-gate='locked'] { overflow: hidden; overscroll-behavior: none; }

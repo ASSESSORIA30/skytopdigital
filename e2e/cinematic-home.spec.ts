@@ -73,3 +73,27 @@ test('reduced motion skips the intro and all Caliu dishes remain readable', asyn
   await expect(section.getByRole('heading', { level: 3 })).toHaveCount(4);
   await expect(section.locator('[aria-hidden="true"][data-caliu-scene]')).toHaveCount(0);
 });
+
+
+test('logo fallback has independent depth layers and a prominent entrance action', async ({ page, isMobile }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/?gl=off&intro=1');
+  const intro = page.locator('[data-logo-entrance]');
+  await expect(intro).toBeVisible();
+  await expect(intro).toHaveAttribute('data-glass-live', 'false');
+  const notice = intro.getByRole('button', { name: 'Fes scroll per entrar' });
+  const bounds = await notice.boundingBox();
+  expect(bounds?.height).toBeGreaterThanOrEqual(70);
+  const piece = intro.locator('[data-logo-piece="peak"]');
+  await expect(piece.locator('svg')).toHaveCount(10);
+  if (!isMobile) {
+    await page.mouse.move(400, 300);
+    await page.mouse.wheel(0, 330);
+    await expect.poll(async () => Number(await intro.getAttribute('data-progress'))).toBeGreaterThan(.45);
+    await expect.poll(() => piece.evaluate(el => getComputedStyle(el).transform)).toMatch(/^matrix3d/);
+    await expect.poll(async () => Number(await intro.evaluate(el => (el as HTMLElement).style.getPropertyValue('--depth')))).toBeGreaterThan(.6);
+    await expect.poll(() => piece.locator('svg').first().evaluate(el => getComputedStyle(el).transform)).toMatch(/^matrix3d/);
+  }
+  await page.keyboard.press('Escape');
+  await expect(intro).not.toBeVisible();
+});

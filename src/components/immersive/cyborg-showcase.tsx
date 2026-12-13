@@ -1,87 +1,138 @@
-
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
 import { Link } from '@/i18n/navigation';
-import { createRevealHero, type RevealHero, type RevealHeroState } from './cyborg-reveal-engine.js';
+import { createRevealHero, type RevealHero } from './cyborg-reveal-engine.js';
 import s from './cyborg-showcase.module.css';
 
 type Locale = 'ca' | 'es';
-const copy = {
+interface HeroCopy {
+  titleA: string; titleB: string; claim: string; from: string; price: string;
+  perMonth: string; note: string; cta: string; more: string; scroll: string;
+}
+const messages = {
   ca: {
-    eyebrow: 'SKYTOP IMMERSIVE LAB / 03',
-    first: 'HUMÀ.', second: 'MÀQUINA.', third: 'IL·LIMITAT.',
-    lead: 'No és una imatge. És una experiència que respon a tu.',
-    detail: 'Mou el ratolí: sota la pell apareix un cíborg d’acer, circuits i llum. Així convertim una web en una cosa que la gent vol explorar.',
-    cta: 'Vull aquest efecte a la meva web',
-    hint: 'Mou el cursor sobre el retrat',
-    reveal: 'Revelat', full: 'Cíborg complet', interact: 'Interactua', exit: 'Surt del gest',
-    automatic: 'Automàtic', pause: 'Pausa', resume: 'Reprèn', intensity: 'Intensitat',
-    live: 'Demostració interactiva activada', static: 'Vista estàtica disponible',
+    effect: 'Vull aquest efecte a la meva web',
+    mouse: 'Mou el ratolí per descobrir l’efecte',
+    touch: 'Llisca el dit per descobrir l’efecte',
+    skip: 'Omet l’efecte i continua',
+    unlocked: 'Desplaça’t per explorar',
   },
   es: {
-    eyebrow: 'SKYTOP IMMERSIVE LAB / 03',
-    first: 'HUMANO.', second: 'MÁQUINA.', third: 'ILIMITADO.',
-    lead: 'No es una imagen. Es una experiencia que responde a ti.',
-    detail: 'Mueve el ratón: bajo la piel aparece un cíborg de acero, circuitos y luz. Así convertimos una web en algo que la gente quiere explorar.',
-    cta: 'Quiero este efecto en mi web',
-    hint: 'Mueve el cursor sobre el retrato',
-    reveal: 'Revelado', full: 'Cíborg completo', interact: 'Interactúa', exit: 'Salir del gesto',
-    automatic: 'Automático', pause: 'Pausa', resume: 'Reanudar', intensity: 'Intensidad',
-    live: 'Demostración interactiva activada', static: 'Vista estática disponible',
+    effect: 'Quiero este efecto en mi web',
+    mouse: 'Mueve el ratón para descubrir el efecto',
+    touch: 'Desliza el dedo para descubrir el efecto',
+    skip: 'Omitir el efecto y continuar',
+    unlocked: 'Desplázate para explorar',
   },
 } as const;
 
-const initial: RevealHeroState = {
-  renderer: 'fallback', ready: false, loading: true, locked: false, paused: false,
-  auto: true, revealAll: false, reducedMotion: false, intensity: 0.9,
-  error: null, coverage: 0, fullProgress: 0,
-};
-
-export function CyborgShowcase({ locale }: { locale: Locale }) {
-  const t = copy[locale];
+export function CyborgShowcase({ locale, copy }: { locale: Locale; copy: HeroCopy }) {
+  const t = messages[locale];
+  const rootRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const particlesRef = useRef<HTMLCanvasElement>(null);
-  const posterRef = useRef<HTMLDivElement>(null);
   const controller = useRef<RevealHero | null>(null);
-  const [state, setState] = useState<RevealHeroState>(initial);
+  const releaseGate = useRef<() => void>(() => {});
+  const [ready, setReady] = useState(false);
+  const [gate, setGate] = useState<'pending' | 'locked' | 'open'>('pending');
+  const [touch, setTouch] = useState(false);
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    const poster = posterRef.current;
-    if (!canvas || !poster) return;
-    const align = () => {
-      const width = canvas.clientWidth, height = canvas.clientHeight;
-      const wide = width / Math.max(height, 1) > 1.05;
-      const ratio = 627 / 970;
-      const h = Math.min(height * (wide ? 0.89 : 0.66), width * (wide ? 0.70 : 1.18) / ratio);
-      poster.style.width = h * ratio + 'px';
-      poster.style.height = h + 'px';
-      poster.style.left = (wide ? 63 : 50) + '%';
-    };
-    const observer = new ResizeObserver(align);
-    observer.observe(canvas); align();
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    let disposed = false;
+    const root = rootRef.current;
+    if (!canvas || !root) return;
+    const html = document.documentElement;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const coarse = window.matchMedia('(pointer: coarse)');
+    setTouch(coarse.matches);
+    // Never intercept deep links, restored scroll positions or reduced motion.
+    let locked = !reduced.matches && !window.location.hash && window.scrollY < 10;
+    let disposed = false, renderedReveal = false, touchActive = false;
+    let engineReady = false, revealTimer = 0, fallbackTimer = 0;
     let hero: RevealHero | null = null;
+
+    if (locked) html.dataset.skytopRevealGate = 'locked';
+    root.dataset.gate = locked ? 'locked' : 'open';
+    setGate(locked ? 'locked' : 'open');
+
+    const removeLock = () => {
+      if (locked) delete html.dataset.skytopRevealGate;
+      locked = false;
+      root.dataset.gate = 'open';
+    };
+    const unlock = () => {
+      if (disposed || !locked) return;
+      removeLock();
+      if (revealTimer) { window.clearTimeout(revealTimer); revealTimer = 0; }
+      hero?.setLocked(false);
+      setGate('open');
+    };
+    releaseGate.current = unlock;
+    const reveal = () => {
+      renderedReveal = true;
+      if (!locked || touchActive || revealTimer) return;
+      // Only release the scroll after a genuine, rendered fluid reveal.
+      revealTimer = window.setTimeout(unlock, 380);
+    };
+    const touchStart = (event: PointerEvent) => {
+      if (event.pointerType === 'touch') touchActive = true;
+    };
+    const touchEnd = (event: PointerEvent) => {
+      if (event.pointerType !== 'touch') return;
+      touchActive = false;
+      if (renderedReveal) unlock();
+    };
+    const wheel = (event: WheelEvent) => {
+      if (locked && event.cancelable && !event.ctrlKey) event.preventDefault();
+    };
+    const preventScrollTouch = (event: TouchEvent) => {
+      // Preserve the header's menu and native gestures outside the hero.
+      if (locked && event.cancelable && event.touches.length === 1 && root.contains(event.target as Node)) event.preventDefault();
+    };
+    const key = (event: KeyboardEvent) => {
+      // Keyboard users can proceed without a pointer. No focus or keyboard trap.
+      if (['Tab', 'Escape', 'PageDown', 'PageUp', 'ArrowDown', 'ArrowUp', 'Home', 'End', ' '].includes(event.key)) unlock();
+    };
+    canvas.addEventListener('pointerdown', touchStart, true);
+    window.addEventListener('pointerup', touchEnd, true);
+    window.addEventListener('pointercancel', touchEnd, true);
+    window.addEventListener('wheel', wheel, { passive: false, capture: true });
+    document.addEventListener('touchmove', preventScrollTouch, { passive: false, capture: true });
+    document.addEventListener('keydown', key, true);
+
     try {
       hero = createRevealHero(canvas, {
-        atlasSrc: '/immersive/cyborg-portrait.webp', intensity: 0.9, maxDpr: 1.4, auto: true,
-        onState: next => { if (!disposed) setState(next); },
+        atlasSrc: '/immersive/cyborg-portrait.webp', intensity: 1, maxDpr: 1.4,
+        auto: false, manualOnly: true, onFirstReveal: reveal,
+        onState: next => {
+          if (disposed) return;
+          engineReady = next.ready && next.renderer === 'canvas2d';
+          setReady(engineReady);
+          if ((!next.loading && !engineReady) || next.reducedMotion) unlock();
+        },
       });
       controller.current = hero;
-      setState(hero.getState());
+      if (locked) hero.setLocked(true);
+      // A slow or failed graphic must never make the website inaccessible.
+      fallbackTimer = window.setTimeout(() => { if (!engineReady) unlock(); }, 6000);
     } catch (error) {
       console.warn('El revelat no està disponible: es mostra la fotografia.', error);
-      setState(current => ({ ...current, loading: false, renderer: 'fallback' }));
+      setReady(false);
+      unlock();
     }
     return () => {
       disposed = true;
+      removeLock();
+      releaseGate.current = () => {};
+      window.clearTimeout(revealTimer);
+      window.clearTimeout(fallbackTimer);
+      canvas.removeEventListener('pointerdown', touchStart, true);
+      window.removeEventListener('pointerup', touchEnd, true);
+      window.removeEventListener('pointercancel', touchEnd, true);
+      window.removeEventListener('wheel', wheel, true);
+      document.removeEventListener('touchmove', preventScrollTouch, true);
+      document.removeEventListener('keydown', key, true);
       hero?.destroy();
       controller.current = null;
     };
@@ -132,7 +183,7 @@ export function CyborgShowcase({ locale }: { locale: Locale }) {
     const move = (event: PointerEvent) => {
       const mode = controller.current?.getState();
       if (!mode?.ready || mode.paused || mode.revealAll || mode.reducedMotion ||
-          (event.pointerType === 'touch' && !mode.locked)) return;
+          (event.pointerType === 'mouse' && event.type === 'pointerdown')) return;
       const box = canvas.getBoundingClientRect();
       const x = event.clientX - box.left, y = event.clientY - box.top;
       const dx = pointer ? x - pointer.x : 0, dy = pointer ? y - pointer.y : 0;
@@ -169,59 +220,38 @@ export function CyborgShowcase({ locale }: { locale: Locale }) {
     };
   }, []);
 
-  const sync = () => { if (controller.current) setState(controller.current.getState()); };
-  const full = (value: boolean) => {
-    if (value) controller.current?.setLocked(false);
-    controller.current?.revealAll(value);
-    if (controller.current) sync();
-    else setState(current => ({ ...current, revealAll: value }));
-  };
-  const ready = state.ready && state.renderer !== 'fallback';
 
   return (
-    <section className={s.root} id="immersive-ai" aria-labelledby="immersive-ai-title">
-      <div className={s.inner}>
-        <div className={s.copy}>
-          <p className={s.eyebrow}><span aria-hidden="true" className={s.dot} /> {t.eyebrow}</p>
-          <h2 className={s.title} id="immersive-ai-title">
-            {t.first}<br /><span className={s.outline}>{t.second}</span><br /><span className={s.lime}>{t.third}</span>
-          </h2>
-          <p className={s.lead}>{t.lead}</p>
-          <p className={s.detail}>{t.detail}</p>
-          <Link className={s.cta} href={{ pathname: '/configurador', query: { efecte: 'cyborg-reveal' } }}>
-            {t.cta} <span aria-hidden="true">↗</span>
-          </Link>
+    <section ref={rootRef} className={s.root} id="immersive-ai" data-gate={gate} aria-labelledby="hero-title">
+      <div className={s.visual} aria-hidden="true">
+        <div className={s.poster} data-hidden={ready}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/immersive/cyborg-portrait.webp" width="1254" height="970" alt="" decoding="async" fetchPriority="high" />
         </div>
-        <div className={s.visual}>
-          <div className={s.grid} aria-hidden="true" />
-          <div className={s.poster} ref={posterRef} data-hidden={ready} data-full={state.revealAll} aria-hidden="true">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/immersive/cyborg-portrait.webp" width="1254" height="970" alt="" decoding="async" loading="lazy" />
-          </div>
-          <canvas className={s.canvas} ref={canvasRef} data-ready={ready} aria-hidden="true" />
-          <canvas className={s.particles} ref={particlesRef} aria-hidden="true" />
-          <p className={s.hint}>{t.hint}</p>
-        </div>
-        <div className={s.controls} aria-label={locale === 'ca' ? 'Controls del revelat' : 'Controles del revelado'}>
-          <div className={s.switch} role="group" aria-label="Vista">
-            <button type="button" aria-pressed={!state.revealAll} onClick={() => full(false)}>{t.reveal}</button>
-            <button type="button" aria-pressed={state.revealAll} onClick={() => full(true)}>{t.full}</button>
-          </div>
-          <label className={s.intensity}>{t.intensity}
-            <input type="range" min="10" max="100" step="5" value={Math.round(state.intensity * 100)}
-              disabled={!ready || state.revealAll} onChange={event => { controller.current?.setIntensity(Number(event.target.value) / 100); sync(); }} />
-            <output>{Math.round(state.intensity * 100)}%</output>
-          </label>
-          <button type="button" className={s.action} aria-pressed={state.auto} disabled={!ready || state.revealAll || state.reducedMotion}
-            onClick={() => { controller.current?.setAuto(!state.auto); sync(); }}>{t.automatic}</button>
-          <button type="button" className={s.action} aria-pressed={state.paused} disabled={!ready || state.reducedMotion}
-            onClick={() => { controller.current?.setPaused(!state.paused); sync(); }}>{state.paused ? t.resume : t.pause}</button>
-          <button type="button" className={[s.action, s.touch].join(' ')} aria-pressed={state.locked}
-            disabled={!ready || state.revealAll || state.paused || state.reducedMotion}
-            onClick={() => { controller.current?.setLocked(!state.locked); sync(); }}>{state.locked ? t.exit : t.interact}</button>
-        </div>
-        <p className={s.status} role="status" aria-live="polite">{ready ? t.live : t.static}</p>
+        <canvas className={s.canvas} ref={canvasRef} data-ready={ready} aria-hidden="true" />
+        <canvas className={s.particles} ref={particlesRef} aria-hidden="true" />
       </div>
+      <div className={s.shade} aria-hidden="true" />
+      <div className={s.copy}>
+        <p className={s.eyebrow}>SKYTOPDIGITAL / IMMERSIVE EXPERIENCE</p>
+        <h1 className={s.title} id="hero-title">
+          <span>{copy.titleA}</span>
+          <strong>{copy.titleB}</strong>
+        </h1>
+        <p className={s.claim}>{copy.claim}</p>
+        <p className={s.price}><span>{copy.from}</span> <strong>{copy.price}</strong><span>{copy.perMonth}</span></p>
+        <p className={s.note}>{copy.note}</p>
+        <div className={s.actions}>
+          <Link className={s.primary} href="/configurador">{copy.cta}<span aria-hidden="true">↗</span></Link>
+          <Link className={s.secondary} href={{ pathname: '/configurador', query: { efecte: 'cyborg-reveal' } }}>{t.effect}<span aria-hidden="true">↗</span></Link>
+        </div>
+      </div>
+      <div className={s.hint} role="status" aria-live="polite">
+        <span className={s.hintDot} aria-hidden="true" />
+        {gate === 'open' ? t.unlocked : touch ? t.touch : t.mouse}
+        {gate === 'open' ? <a href="#estils" aria-label={copy.more} className={s.down}>↓</a> : <span aria-hidden="true" className={s.hintArrow}>↔</span>}
+      </div>
+      <a href="#estils" className={s.skip} onClick={() => releaseGate.current()}>{t.skip}</a>
     </section>
   );
 }

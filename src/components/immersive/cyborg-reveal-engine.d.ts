@@ -7,5 +7,5 @@ setLocked(value:boolean):void;setPaused(value:boolean):void;setAuto(value:boolea
 revealAll(value:boolean):void;setIntensity(value:number):void;getState():RevealHeroState;destroy():void;
 }
 export declare function createRevealHero(canvas:HTMLCanvasElement,options:{
-atlasSrc:string;maxDpr?:number;auto?:boolean;intensity?:number;onState?:(state:RevealHeroState)=>void
+atlasSrc:string;maxDpr?:number;auto?:boolean;intensity?:number;manualOnly?:boolean;onFirstReveal?:()=>void;onState?:(state:RevealHeroState)=>void
 }):RevealHero;

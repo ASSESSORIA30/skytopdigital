@@ -113,7 +113,9 @@ export function CyborgShowcase({ locale }: { locale: Locale }) {
       ctx.clearRect(0, 0, width, height);
       if (reduced.matches || controller.current?.getState().paused) { particles = []; return; }
       for (let i = particles.length - 1; i >= 0; i--) {
-        const p = particles[i]; p.age += dt;
+        const p = particles[i];
+        if (!p) continue;
+        p.age += dt;
         if (p.age >= p.life) { particles.splice(i, 1); continue; }
         p.x += p.vx * dt; p.y += p.vy * dt;
         p.vx *= 0.975; p.vy *= 0.975;

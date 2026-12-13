@@ -11,6 +11,7 @@ import { pageMetadata } from '@/lib/seo';
 import { CreativeShowcase } from '@/components/proto/creative-showcase';
 import { AudioDock } from '@/components/proto/audio-dock';
 import { HomeStage } from '@/components/home/stage';
+import { CyborgShowcase } from '@/components/immersive/cyborg-showcase';
 import { ProjectStage } from '@/components/showcase/project-stage';
 import { PlanSheet } from '@/components/pricing/plan-sheet';
 
@@ -38,6 +39,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
           note: t('hero.note'), cta: t('hero.cta'), more: t('hero.secondary'), scroll: t('hero.scroll'),
         }}
       />
+      <CyborgShowcase locale={locale} />
       <CreativeShowcase locale={locale} />
       <section className="container-site py-14 md:py-24" aria-labelledby="caliu-title">
         <Link href="/carta" prefetch={false} className="caliu-card">

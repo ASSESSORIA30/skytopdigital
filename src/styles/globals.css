@@ -330,3 +330,6 @@ body:has(.agency-home) > :is(header,footer) .bg-action { color: #080909; }
 
 /* Immersive homepage: lock only the first pointer-led experience, never the navigation. */
 html[data-skytop-reveal-gate='locked'] { overflow: hidden; overscroll-behavior: none; }
+
+/* Independent entrance gate: closing the logo never unlocks the underlying cyborg prematurely. */
+html[data-skytop-intro='active'] { overflow:hidden; overscroll-behavior:none; }

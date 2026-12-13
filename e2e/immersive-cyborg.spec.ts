@@ -20,6 +20,7 @@ test.describe('SkyTop immersive homepage — only manual reveal', () => {
 
   test('manual desktop input: no idle robot, wheel gated, unlock after real pixels', async ({ page, isMobile }) => {
     test.skip(isMobile, 'mouse input');
+    await page.addInitScript(() => sessionStorage.setItem('skytop-entrance-v1', '1'));
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.goto('/');
     const hero = page.locator('#immersive-ai');
@@ -41,6 +42,7 @@ test.describe('SkyTop immersive homepage — only manual reveal', () => {
   });
 
   test('escape and reduced motion never trap navigation', async ({ page }) => {
+    await page.addInitScript(() => sessionStorage.setItem('skytop-entrance-v1', '1'));
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.goto('/');
     const hero = page.locator('#immersive-ai');

@@ -107,3 +107,24 @@ export function domAt(progress: number) {
     art: inOut(range(0.06, 0.46)),
   };
 }
+
+
+/** Entrance: exactly the original four glass volumes aligned on the old axis camera.
+ * First the mark opens, then the viewer travels through the separated pieces.
+ * All transforms are deterministic functions of the scroll, including reverse scroll.
+ */
+export function entranceCameraAt(progress: number, aspect: number): Shot {
+  const p = clamp01(progress);
+  const approach = travel(clamp01((p - .23) / .77));
+  const sway = Math.sin(Math.PI * p);
+  const z = D - 17.5 * approach;
+  // Same apparent symbol size as the responsive SVG fallback.
+  const fraction = Math.max(.18, Math.min(.50, aspect * .72));
+  const initialFov = 2 * Math.atan(3.5 / (2 * D * fraction)) * 180 / Math.PI;
+  return {
+    pos: [-1.4 * sway, .65 * sway, z],
+    target: [.20 * sway, -.08 * sway, Math.min(0, z - 8)],
+    fov: lerp(initialFov, Math.max(initialFov, 44), approach),
+    shift: [0, 0], roll: .025 * sway, parallax: 0,
+  };
+}

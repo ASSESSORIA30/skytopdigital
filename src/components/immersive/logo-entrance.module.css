@@ -3,16 +3,24 @@
   position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;
   padding:0;border:0;background:transparent;color:#f5f6ef;overflow:hidden;
   touch-action:none;overscroll-behavior:none;
-  --veil:1;--logo-alpha:1;--hint-alpha:1;--logo-scale:1;
+  --veil:1;--logo-alpha:1;--hint-alpha:1;--spread:0;--fly:0;
 }
 .intro::backdrop { background:transparent }
 .veil { position:absolute;inset:0;background:#050606;opacity:var(--veil);pointer-events:none }
-.center { position:absolute;inset:0;display:grid;place-items:center;pointer-events:none }
-.logo {
-  display:block;width:min(42vw,35svh,360px);height:auto;max-height:62svh;object-fit:contain;
-  opacity:var(--logo-alpha);transform:scale(var(--logo-scale));transform-origin:center;
+.fallback,.glass { position:absolute;inset:0;pointer-events:none;transition:opacity .24s ease; }
+.fallback { display:grid;place-items:center;opacity:var(--logo-alpha);perspective:850px; }
+.glass { opacity:0 }
+.intro[data-glass-live="true"] .fallback { opacity:0 }
+.intro[data-glass-live="true"] .glass { opacity:var(--logo-alpha) }
+.symbol {
+  display:block;width:min(72vw,50svh);height:auto;overflow:visible;
+  transform:scale(calc(1 + var(--fly) * 2.2));transform-origin:center;
 }
-.grains { position:absolute;inset:0;width:100%;height:100%;pointer-events:none }
+.symbol g { transform-box:view-box;transform-origin:center; }
+.peak { transform:translate(calc(var(--spread) * -65%),calc(var(--spread) * -58%)) rotate(calc(var(--spread) * -19deg)) }
+.core { transform:translate(calc(var(--spread) * 72%),calc(var(--spread) * -20%)) rotate(calc(var(--spread) * 28deg)) }
+.base { transform:translate(calc(var(--spread) * -50%),calc(var(--spread) * 70%)) rotate(calc(var(--spread) * -25deg)) }
+.ribbon { transform:translate(calc(var(--spread) * 70%),calc(var(--spread) * 40%)) rotate(calc(var(--spread) * 19deg)) }
 .notice {
   position:absolute;bottom:max(2.4rem,calc(env(safe-area-inset-bottom) + 1.5rem));left:50%;transform:translateX(-50%);
   display:flex;align-items:center;gap:.8rem;white-space:nowrap;min-height:48px;
@@ -24,5 +32,4 @@
 .arrow { display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#c8ff38;color:#111;flex:none;font-size:1.15rem }
 .notice:focus-visible { outline:3px solid #fff;outline-offset:4px }
 .notice:hover { border-color:#c8ff38 }
-@media(max-width:720px) { .logo { width:min(64vw,33svh,285px) } }
 @media(prefers-reduced-motion:reduce) { .intro { display:none!important } }

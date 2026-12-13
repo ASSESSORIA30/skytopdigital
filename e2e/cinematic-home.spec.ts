@@ -5,20 +5,22 @@ test('entrance opens once per session, reverses before completion and reveals un
   await page.goto('/');
   const intro = page.locator('[data-logo-entrance]');
   await expect(intro).toBeVisible();
+  await expect(intro.locator('[data-logo-piece]')).toHaveCount(4);
   await expect(intro.getByRole('button', { name: 'Fes scroll per entrar' })).toBeVisible();
   if (!isMobile) {
     await page.mouse.move(400, 300);
     await page.mouse.wheel(0, 180);
-    await expect.poll(async () => Number(await intro.evaluate(el => (el as HTMLElement).style.getPropertyValue('--logo-alpha')))).toBeLessThan(0.9);
+    await expect.poll(async () => Number(await intro.getAttribute('data-progress'))).toBeGreaterThan(.25);
+    await expect.poll(async () => Number(await intro.evaluate(el => (el as HTMLElement).style.getPropertyValue('--spread')))).toBeGreaterThan(.2);
     await page.mouse.wheel(0, -180);
-    await expect.poll(async () => Number(await intro.evaluate(el => (el as HTMLElement).style.getPropertyValue('--logo-alpha')))).toBeGreaterThan(0.98);
+    await expect.poll(async () => Number(await intro.getAttribute('data-progress'))).toBeLessThan(.02);
     await page.mouse.wheel(0, 650);
   } else {
     await intro.getByRole('button', { name: 'Fes scroll per entrar' }).click();
   }
   await expect(intro).not.toBeVisible();
   await expect(page.locator('#immersive-ai')).toBeInViewport();
-  await expect.poll(() => page.evaluate(() => sessionStorage.getItem('skytop-entrance-v1'))).toBe('1');
+  await expect.poll(() => page.evaluate(() => sessionStorage.getItem('skytop-entrance-v2'))).toBe('1');
   await page.reload();
   await expect(intro).not.toBeVisible();
 });
@@ -35,7 +37,7 @@ test('styles are explicitly proposals with a demo and a selection link', async (
 });
 
 test('Caliu expands to viewport, visits every dish and releases native scroll', async ({ page }) => {
-  await page.addInitScript(() => sessionStorage.setItem('skytop-entrance-v1', '1'));
+  await page.addInitScript(() => sessionStorage.setItem('skytop-entrance-v2', '1'));
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/');
   const section = page.locator('#caliu-experience');

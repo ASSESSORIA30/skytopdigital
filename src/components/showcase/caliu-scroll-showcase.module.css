@@ -113,3 +113,22 @@
   .price { margin-top:.15rem }
   .section[data-enhanced='true'] .scene { padding-top:calc(4rem + var(--expand) * 3.7rem);padding-bottom:2.9rem }
 }
+
+
+/* Same optical footprint for the four differently cropped original photos.
+   The square box is shared; only uniform scaling varies, never the aspect ratio. */
+.art { container-type:size }
+.scene[data-caliu-scene='ember'] { --burger-scale:.74 }
+.scene[data-caliu-scene='lime'] { --burger-scale:.94 }
+.scene[data-caliu-scene='forest'] { --burger-scale:.89 }
+.scene[data-caliu-scene='crimson'] { --burger-scale:.84 }
+.plate {
+  inset:50% auto auto 50%; width:min(94cqw,90cqh,52svh);
+  height:auto;aspect-ratio:1;min-width:0;min-height:0;
+  transform:translate(-50%,-50%) rotate(var(--rotation)) scale(var(--burger-scale));
+  scale:none;
+}
+.plate img { display:block;width:100%;height:100%;object-fit:contain; }
+@media(max-width:850px) {
+  .plate { width:min(90cqw,94cqh,68vw,30svh); }
+}

@@ -6,7 +6,7 @@ import { ContactShadows } from '@react-three/drei';
 import * as THREE from 'three';
 import { SVGLoader } from 'three/examples/jsm/loaders/SVGLoader.js';
 import { symbolPaths } from '@/components/brand/logo-data';
-import { cameraAt, D, PIECES, type Layout, type StageState } from './journey';
+import { cameraAt, entranceCameraAt, D, PIECES, type Layout, type StageState } from './journey';
 
 /**
  * The SkyTop symbol as four pieces of cut glass placed at different depths. Seen from the axis
@@ -102,7 +102,7 @@ function geometryFor(d: string, depth: number, bevel: number, low: boolean) {
 
 const srgb = (hex: string) => new THREE.Color(hex).convertLinearToSRGB();
 
-function Pieces({ state, layout, low, still }: { state: React.RefObject<StageState>; layout: Layout; low: boolean; still: boolean }) {
+function Pieces({ state, layout, low, still, entrance = false }: { state: React.RefObject<StageState>; layout: Layout; low: boolean; still: boolean; entrance?: boolean }) {
   const { size, invalidate } = useThree();
   const meshes = useRef<(THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial> | null)[]>([]);
   const built = useMemo(
@@ -142,7 +142,7 @@ function Pieces({ state, layout, low, still }: { state: React.RefObject<StageSta
     const k = still ? 1 : 1 - Math.exp(-delta * 14);
     m.p = m.p < 0 ? s.p : m.p + (s.p - m.p) * k;
     if (Math.abs(s.p - m.p) < 1e-4) m.p = s.p;
-    const shot = cameraAt(m.p, layout);
+    const shot = entrance ? entranceCameraAt(m.p, size.width / Math.max(1, size.height)) : cameraAt(m.p, layout);
     pos.set(...shot.pos);
     target.set(...shot.target);
     // A little parallax from the pointer on large screens (damped, zero at rest).
@@ -165,13 +165,20 @@ function Pieces({ state, layout, low, still }: { state: React.RefObject<StageSta
     const intro = Math.min(1, (frame.clock.elapsedTime - s.born) / 2.6);
     const sweepTarget = still ? 0.6 : intro < 1 ? -4.5 + intro * 9 : 4.5 - Math.min(1, m.p / 0.5) * 9.5;
     m.sweep += (sweepTarget - m.sweep) * (intro < 1 ? 1 : Math.min(1, delta * 4));
+    const spread = THREE.MathUtils.smoothstep(m.p, 0.015, 0.76);
+    const offsets = [[-3.2, 2.8, -1.5], [3.1, 0.85, -0.75], [-2.4, -3, 0.5], [3.3, -1.65, 1.15]] as const;
     meshes.current.forEach((mesh, i) => {
       if (!mesh) return;
+      if (entrance) {
+        const offset = offsets[i]!;
+        mesh.position.set(offset[0] * spread, offset[1] * spread, PIECES[i]!.z + offset[2] * spread);
+        mesh.rotation.set(offset[1] * spread * 0.105, offset[0] * spread * 0.12, offset[0] * spread * 0.075);
+      }
       const u = mesh.material.uniforms;
       u.uSweep!.value = m.sweep;
       // Pieces the camera flies through fade before they cross the near plane.
       const dist = cam.position.distanceTo(mesh.position) - PIECES[i]!.radius;
-      u.uFade!.value = THREE.MathUtils.smoothstep(dist, 0.4, 2.2);
+      u.uFade!.value = THREE.MathUtils.smoothstep(dist, 0.4, 2.2) * (entrance ? 1 - THREE.MathUtils.smoothstep(m.p, 0.76, 1) : 1);
     });
   });
 
@@ -191,12 +198,12 @@ function Pieces({ state, layout, low, still }: { state: React.RefObject<StageSta
           />
         );
       })}
-      <ContactShadows position={[0, -2.75, -0.6]} scale={[16, 12]} far={6} blur={2.6} opacity={0.42} resolution={low ? 256 : 512} frames={1} color="#062a6b" />
+      {!entrance && <ContactShadows position={[0, -2.75, -0.6]} scale={[16, 12]} far={6} blur={2.6} opacity={0.42} resolution={low ? 256 : 512} frames={1} color="#062a6b" />}
     </group>
   );
 }
 
-export default function SymbolScene({ state, tier, layout, still, capture, onReady }: { state: React.RefObject<StageState>; tier: 'low' | 'high'; layout: Layout; still: boolean; capture?: boolean; onReady?: () => void }) {
+export default function SymbolScene({ state, tier, layout, still, capture, onReady, entrance = false }: { state: React.RefObject<StageState>; tier: 'low' | 'high'; layout: Layout; still: boolean; capture?: boolean; onReady?: () => void; entrance?: boolean }) {
   return (
     <Canvas
       dpr={tier === 'high' ? [1, 1.75] : [1, 1.5]}
@@ -207,7 +214,7 @@ export default function SymbolScene({ state, tier, layout, still, capture, onRea
       onCreated={() => onReady?.()}
       aria-hidden
     >
-      <Pieces state={state} layout={layout} low={tier === 'low'} still={still} />
+      <Pieces state={state} layout={layout} low={tier === 'low'} still={still} entrance={entrance} />
     </Canvas>
   );
 }

@@ -136,3 +136,42 @@ test('logo fallback has independent depth layers and a prominent entrance action
   await page.keyboard.press('Escape');
   await expect(intro).not.toBeVisible();
 });
+
+
+test('logo is visible before hydration and never exposes the homepage while idle', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  let release!: () => void;
+  const hydration = new Promise<void>(resolve => { release = resolve; });
+  await page.route('**/_next/static/chunks/**', async route => {
+    if (new URL(route.request().url()).pathname.endsWith('.js')) await hydration;
+    await route.continue();
+  });
+  try {
+    await page.goto('/?intro=1&gl=off', { waitUntil: 'commit' });
+    const intro = page.locator('[data-logo-entrance]');
+    await expect(page.locator('html')).toHaveAttribute('data-skytop-intro', 'prepaint');
+    await expect(intro).toBeVisible();
+    await expect(intro.getByRole('button', { name: 'Fes scroll per entrar' })).toBeVisible();
+    await expect(page.locator('#immersive-ai')).toHaveCSS('visibility', 'hidden');
+    release();
+    await expect(page.locator('html')).toHaveAttribute('data-skytop-intro', 'active');
+    await expect(intro).toHaveAttribute('open', '');
+    await expect(intro).toHaveAttribute('data-glass-live', 'false');
+    await expect(intro).toHaveAttribute('data-progress', '0.0000');
+    await expect.poll(() => intro.evaluate(el => (el as HTMLElement).style.getPropertyValue('--veil'))).toBe('1');
+    await intro.getByRole('button', { name: 'Fes scroll per entrar' }).click();
+    await expect(intro).not.toBeVisible();
+    await expect(page.locator('#immersive-ai')).toBeInViewport();
+  } finally { release(); }
+});
+
+test('WebGL readiness does not replace the idle server-rendered logo', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/?intro=1&gl=force');
+  const intro = page.locator('[data-logo-entrance]');
+  await expect(intro).toBeVisible();
+  await page.waitForTimeout(1400);
+  await expect(intro).toHaveAttribute('data-glass-live', 'false');
+  await expect(intro).toHaveAttribute('data-progress', '0.0000');
+  await expect.poll(() => intro.evaluate(el => (el as HTMLElement).style.getPropertyValue('--veil'))).toBe('1');
+});

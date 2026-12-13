@@ -33,6 +33,7 @@ export function LogoEntrance({ locale }: { locale: Locale }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const state = useRef<StageState>({ p: 0, px: 0, py: 0, born: 0 });
   const enter = useRef<() => void>(() => {});
+  const glassReady = useRef(false);
   const [active, setActive] = useState(false);
   const [live, setLive] = useState(false);
   const { tier } = useGLTier();
@@ -46,23 +47,36 @@ export function LogoEntrance({ locale }: { locale: Locale }) {
     let seen = false;
     try { seen = sessionStorage.getItem(SESSION_KEY) === '1'; } catch { /* private browsing */ }
     const replay = new URLSearchParams(window.location.search).get('intro') === '1';
-    if ((seen && !replay) || motion.matches || window.location.hash || window.scrollY > 10 || !modal.showModal) return;
+    const bypassed = html.dataset.skytopIntro === 'bypassed';
+    if (bypassed || (seen && !replay) || motion.matches || window.location.hash || window.scrollY > 10 || !modal.showModal) {
+      // The first-paint curtain is only a bridge to this mounted dialog.
+      if (html.dataset.skytopIntro === 'prepaint' || bypassed) delete html.dataset.skytopIntro;
+      return;
+    }
 
     let closed = false, disposed = false, raf = 0, target = 0, progress = 0, last = 0, touchY: number | null = null;
+    let rendererChosen = false;
+    glassReady.current = false;
     const close = (remember: boolean) => {
       if (closed) return;
       closed = true;
       if (raf) cancelAnimationFrame(raf);
       raf = 0;
-      delete html.dataset.skytopIntro;
       if (remember) { try { sessionStorage.setItem(SESSION_KEY, '1'); } catch { /* optional storage */ } }
       if (modal.open) modal.close();
+      delete html.dataset.skytopIntro;
       if (!disposed) { setActive(false); setLive(false); }
     };
 
     function paint(p: number) {
       // The fallback and the original 3D glass scene use exactly the same scroll timeline.
       state.current.p = p;
+      // Keep exactly the same server-rendered mark on screen while the user is idle.
+      // Choose the renderer once, at the beginning of actual scroll, never halfway through.
+      if (!rendererChosen && p > .025) {
+        rendererChosen = true;
+        if (glassReady.current) setLive(true);
+      }
       modal!.dataset.progress = p.toFixed(4);
       const spread = smooth(clamp((p - .025) / .505));
       const depth = smooth(clamp((p - .08) / .54));
@@ -123,9 +137,10 @@ export function LogoEntrance({ locale }: { locale: Locale }) {
     enter.current = () => change(1);
     try {
       state.current = { p: 0, px: 0, py: 0, born: 0 };
-      modal.showModal();
-      html.dataset.skytopIntro = 'active';
+      // Prepare the opaque first frame before exposing any of the page behind it.
       paint(0);
+      if (!modal.open) modal.showModal();
+      html.dataset.skytopIntro = 'active';
       setActive(true);
     } catch { close(false); return; }
     modal.addEventListener('wheel', wheel, { passive: false });
@@ -180,10 +195,9 @@ export function LogoEntrance({ locale }: { locale: Locale }) {
       </div>
       {canRenderGlass && (
         <div className={s.glass} aria-hidden="true">
-          <GlassBoundary onFailure={() => setLive(false)}>
+          <GlassBoundary onFailure={() => { glassReady.current = false; setLive(false); }}>
             <SymbolScene state={state} tier={tier} layout="wide" still={false} entrance onReady={() => {
-              // The layered fallback is already 3D; crossfade to real glass if it is ready during separation.
-              if (state.current.p < .65) setLive(true);
+              glassReady.current = true;
             }}/>
           </GlassBoundary>
         </div>

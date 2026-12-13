@@ -228,6 +228,24 @@ function Pieces({ state, layout, low, still, entrance = false }: { state: React.
   );
 }
 
+/** Signal only after a frame with the actual glass geometry has been rendered. */
+function EntranceFrameReady({ onReady }: { onReady?: () => void }) {
+  const callback = useRef(onReady);
+  const frames = useRef(0);
+  const sent = useRef(false);
+  const raf = useRef(0);
+  useEffect(() => { callback.current = onReady; }, [onReady]);
+  useEffect(() => () => { if (raf.current) cancelAnimationFrame(raf.current); }, []);
+  useFrame(({ gl, size }) => {
+    if (sent.current || size.width < 1 || size.height < 1 || gl.getContext().isContextLost()) return;
+    if (++frames.current < 2) return;
+    sent.current = true;
+    // R3F useFrame runs before rendering. The following animation frame is after this draw.
+    raf.current = requestAnimationFrame(() => { raf.current = 0; callback.current?.(); });
+  });
+  return null;
+}
+
 export default function SymbolScene({ state, tier, layout, still, capture, onReady, entrance = false }: { state: React.RefObject<StageState>; tier: 'low' | 'high'; layout: Layout; still: boolean; capture?: boolean; onReady?: () => void; entrance?: boolean }) {
   return (
     <Canvas
@@ -236,10 +254,11 @@ export default function SymbolScene({ state, tier, layout, still, capture, onRea
       gl={{ antialias: true, alpha: true, premultipliedAlpha: true, powerPreference: 'high-performance', preserveDrawingBuffer: Boolean(capture) }}
       frameloop={still ? 'demand' : 'always'}
       flat
-      onCreated={() => onReady?.()}
+      onCreated={() => { if (!entrance) onReady?.(); }}
       aria-hidden
     >
       <Pieces state={state} layout={layout} low={tier === 'low'} still={still} entrance={entrance} />
+      {entrance && <EntranceFrameReady onReady={onReady} />}
     </Canvas>
   );
 }

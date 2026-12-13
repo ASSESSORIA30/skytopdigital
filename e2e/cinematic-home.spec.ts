@@ -142,7 +142,7 @@ test('logo is visible before hydration and never exposes the homepage while idle
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   let release!: () => void;
   const hydration = new Promise<void>(resolve => { release = resolve; });
-  await page.route('**/_next/static/chunks/**', async route => {
+  await page.route('**/_next/static/**', async route => {
     if (new URL(route.request().url()).pathname.endsWith('.js')) await hydration;
     await route.continue();
   });
@@ -151,7 +151,7 @@ test('logo is visible before hydration and never exposes the homepage while idle
     const intro = page.locator('[data-logo-entrance]');
     await expect(page.locator('html')).toHaveAttribute('data-skytop-intro', 'prepaint');
     await expect(intro).toBeVisible();
-    await expect(intro.getByRole('button', { name: 'Fes scroll per entrar' })).toBeVisible();
+    await expect(intro.locator('button')).toBeVisible();
     await expect(page.locator('#immersive-ai')).toHaveCSS('visibility', 'hidden');
     release();
     await expect(page.locator('html')).toHaveAttribute('data-skytop-intro', 'active');

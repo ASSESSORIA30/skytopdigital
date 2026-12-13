@@ -336,9 +336,9 @@ html[data-skytop-intro='active'] { overflow:hidden; overscroll-behavior:none; }
 
 
 /* The logo animation is the transition. Do not animate a captured homepage underneath it. */
-html[data-skytop-intro='prepaint'] ::view-transition-old(root),
-html[data-skytop-intro='prepaint'] ::view-transition-new(root),
-html[data-skytop-intro='active'] ::view-transition-old(root),
-html[data-skytop-intro='active'] ::view-transition-new(root) {
+html[data-skytop-intro='prepaint']::view-transition-old(root),
+html[data-skytop-intro='prepaint']::view-transition-new(root),
+html[data-skytop-intro='active']::view-transition-old(root),
+html[data-skytop-intro='active']::view-transition-new(root) {
   animation-duration:0s!important;
 }

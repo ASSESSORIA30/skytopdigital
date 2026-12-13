@@ -30,6 +30,7 @@ interface SimpleConfiguratorProps {
   preselect?: string;
   initialStyles?: Concept[];
   initialWeb?: boolean;
+  requestedEffect?: 'cyborg-reveal';
   bookingUrl?: string;
   /** How the visitor arrived: `case:<slug>`, `plan:<id>`, `styles` or `direct`. Sent with the request. */
   entry?: string;
@@ -43,7 +44,7 @@ interface Received {
   quote: { lines: { productId: string; monthlyCents: number; minTermMonths: number }[]; netCents: number };
 }
 
-export function SimpleConfigurator({ catalog, preselect, initialStyles = [], initialWeb, bookingUrl, entry = 'direct', reference }: SimpleConfiguratorProps) {
+export function SimpleConfigurator({ catalog, preselect, initialStyles = [], initialWeb, requestedEffect, bookingUrl, entry = 'direct', reference }: SimpleConfiguratorProps) {
   const t = useTranslations('configurator');
   const locale = useLocale() as Locale;
   const formId = useId();
@@ -118,6 +119,7 @@ export function SimpleConfigurator({ catalog, preselect, initialStyles = [], ini
             customQuote: custom,
             creativeStyles: wantsWeb && styles.length ? styles : undefined,
             entry,
+            visualEffect: requestedEffect,
             referenceProject: reference?.slug,
           },
           items: plan ? [{ productId: plan }] : [],
@@ -211,6 +213,11 @@ export function SimpleConfigurator({ catalog, preselect, initialStyles = [], ini
       {reference ? (
         <p className="mb-5 inline-flex items-center gap-2 rounded-full bg-white/80 px-4 py-2 text-sm text-ink shadow-[0_0_0_1px_rgb(10_26_58/0.08)]">
           <span className="text-ink-faint">{t('reference')}</span> <span className="font-medium">{reference.name}</span>
+        </p>
+      ) : null}
+      {requestedEffect === 'cyborg-reveal' ? (
+        <p className="mb-5 inline-flex items-center gap-2 rounded-full bg-white/80 px-4 py-2 text-sm font-medium text-ink shadow-[0_0_0_1px_rgb(10_26_58/0.08)]">
+          {locale === 'ca' ? 'Efecte seleccionat: Humà → Cíborg (revelat fluid)' : 'Efecto seleccionado: Humano → Cíborg (revelado fluido)'}
         </p>
       ) : null}
       <h2 ref={heading} tabIndex={-1} className="text-3xl font-light tracking-tight text-ink focus:outline-none md:text-4xl">

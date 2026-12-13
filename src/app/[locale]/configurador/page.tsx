@@ -14,15 +14,16 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
 }
 
 /** "Parlem": the simple commercial configurator (3 steps) is the contact page. */
-export default async function TalkPage({ params, searchParams }: { params: Promise<{ locale: Locale }>; searchParams: Promise<{ p?: string | string[]; estil?: string | string[]; origen?: string | string[] }> }) {
+export default async function TalkPage({ params, searchParams }: { params: Promise<{ locale: Locale }>; searchParams: Promise<{ p?: string | string[]; estil?: string | string[]; origen?: string | string[]; efecte?: string | string[] }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const { p, estil, origen } = await searchParams;
+  const { p, estil, origen, efecte } = await searchParams;
+  const requestedEffect = efecte === 'cyborg-reveal' ? 'cyborg-reveal' : undefined;
   const styles = selectedStyles(estil);
   // Only known portfolio cases are accepted as a reference.
   const ref = typeof origen === 'string' ? publishedProjects().find((x) => x.slug === origen) : undefined;
   const plan = typeof p === 'string' ? p : undefined;
-  const entry = ref ? `case:${ref.slug}` : plan ? `plan:${plan}` : estil ? 'styles' : 'direct';
+  const entry = requestedEffect ? 'effect:cyborg-reveal' : ref ? `case:${ref.slug}` : plan ? `plan:${plan}` : estil ? 'styles' : 'direct';
   const t = await getTranslations('configurator');
   const catalog = await loadPublicCatalog();
   return (
@@ -34,11 +35,12 @@ export default async function TalkPage({ params, searchParams }: { params: Promi
           <p className="mt-5 max-w-[56ch] text-lg text-ink-soft">{t('lead')}</p>
         </header>
         <SimpleConfigurator
-          key={JSON.stringify([p, estil, origen])}
+          key={JSON.stringify([p, estil, origen, requestedEffect])}
           catalog={catalog}
           preselect={plan}
           initialStyles={styles}
-          initialWeb={estil === 'combina' || styles.length > 0 || Boolean(ref)}
+          initialWeb={estil === 'combina' || styles.length > 0 || Boolean(ref) || Boolean(requestedEffect)}
+          requestedEffect={requestedEffect}
           entry={entry}
           reference={ref ? { slug: ref.slug, name: ref.name } : undefined}
           bookingUrl={process.env.NEXT_PUBLIC_BOOKING_URL || undefined}

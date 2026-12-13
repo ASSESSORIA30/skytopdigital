@@ -13,6 +13,7 @@ import { HideOnProto } from '@/components/site/hide-on-proto';
 import { AlternatesProvider } from '@/components/site/alternates';
 import { organizationJsonLd, JsonLd } from '@/lib/seo';
 import { archivo } from '@/fonts';
+import { INTRO_FIRST_PAINT, INTRO_FIRST_PAINT_CSS } from '@/components/immersive/logo-entrance-bootstrap';
 import '@/styles/globals.css';
 
 export function generateStaticParams() {
@@ -49,8 +50,11 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const all = await getMessages();
   const clientMessages = { common: all.common, configurator: all.configurator };
   return (
-    <html lang={locale} id="top" className={archivo.variable}>
+    <html lang={locale} id="top" className={archivo.variable} suppressHydrationWarning>
       <head>
+        {/* Synchronous first-paint guard. Next's deferred scripts would arrive too late. */}
+        <style dangerouslySetInnerHTML={{ __html: INTRO_FIRST_PAINT_CSS }} />
+        <script dangerouslySetInnerHTML={{ __html: INTRO_FIRST_PAINT }} />
         {/* The daylight sky behind every page header: discovered early so it never delays LCP. */}
         <link rel="preload" as="image" href="/aero/sky-1280.webp" type="image/webp" fetchPriority="high" />
       </head>

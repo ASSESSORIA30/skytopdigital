@@ -1,0 +1,6 @@
+// Runs in the document head, before the first body paint or hydration.
+// The SSR dialog is the same logo that will animate; there is no second loading screen.
+export const INTRO_FIRST_PAINT = '(function(){try{var p=location.pathname.replace(/\\/+$/,"");if(p!==""&&p!=="/es"&&p!=="/ca")return;if(location.hash||matchMedia("(prefers-reduced-motion: reduce)").matches)return;var seen=false;try{seen=sessionStorage.getItem("skytop-entrance-v2")==="1"}catch(e){}if(seen&&new URLSearchParams(location.search).get("intro")!=="1")return;var h=document.documentElement;h.dataset.skytopIntro="prepaint";setTimeout(function(){if(h.dataset.skytopIntro==="prepaint")h.dataset.skytopIntro="bypassed"},12000)}catch(e){}})();';
+
+// Critical CSS is inlined in <head>, independent of JS bundles and CSS chunks.
+export const INTRO_FIRST_PAINT_CSS = 'html[data-skytop-intro="prepaint"],html[data-skytop-intro="prepaint"] body{background:#050606!important;overflow:hidden;overscroll-behavior:none}html[data-skytop-intro="prepaint"] body>*{visibility:hidden!important}html[data-skytop-intro="prepaint"] [data-logo-entrance]{display:block!important;visibility:visible!important;position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;z-index:2147483647;background:#050606;overflow:hidden}';

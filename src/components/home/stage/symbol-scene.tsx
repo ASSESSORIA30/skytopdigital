@@ -6,7 +6,7 @@ import { ContactShadows } from '@react-three/drei';
 import * as THREE from 'three';
 import { SVGLoader } from 'three/examples/jsm/loaders/SVGLoader.js';
 import { symbolPaths } from '@/components/brand/logo-data';
-import { cameraAt, D, PIECES, type Layout, type StageState } from './journey';
+import { cameraAt, entranceCameraAt, D, PIECES, type Layout, type StageState } from './journey';
 
 /**
  * The SkyTop symbol as four pieces of cut glass placed at different depths. Seen from the axis
@@ -23,7 +23,11 @@ const vertex = /* glsl */ `
   void main() {
     vec4 w = modelMatrix * vec4(position, 1.0);
     vWorld = w.xyz;
-    vNormal = normalize(mat3(modelMatrix) * normal);
+    // For non-uniform extrusion scale, correct the world-space normal using
+    // the reciprocal squared lengths of the orthogonal model-matrix axes.
+    mat3 axes = mat3(modelMatrix);
+    vec3 lengths = vec3(dot(axes[0],axes[0]),dot(axes[1],axes[1]),dot(axes[2],axes[2]));
+    vNormal = normalize(axes * (normal / max(lengths, vec3(0.00001))));
     vObjNormal = normal;
     gl_Position = projectionMatrix * viewMatrix * w;
   }
@@ -31,7 +35,7 @@ const vertex = /* glsl */ `
 
 const fragment = /* glsl */ `
   precision highp float;
-  uniform vec3 uTint, uDeep; uniform float uAbsorb, uSweep, uFade, uIri;
+  uniform vec3 uTint, uDeep; uniform float uAbsorb, uSweep, uFade, uIri, uEntrance;
   varying vec3 vWorld; varying vec3 vNormal; varying vec3 vObjNormal;
   const float TAU = 6.28318530718;
 
@@ -73,6 +77,11 @@ const fragment = /* glsl */ `
     col += vec3(1.0) * side * (0.18 + 1.25 * band);
     col += vec3(0.85, 0.96, 1.0) * (1.0 - side) * band * 0.22;
     col = mix(col, uDeep, side * 0.18 * uAbsorb);
+    // The opening scene emphasises the actual cut sidewalls and specular bevels.
+    vec3 studio = normalize(vec3(-0.45, 0.75, 0.65));
+    float specular = pow(max(dot(reflect(-studio, N), V), 0.0), 28.0);
+    vec3 glassEdge = mix(uDeep * 0.53, uTint * 1.17, 0.28 + 0.72 * F);
+    col = mix(col, mix(col, glassEdge, side * 0.52) + vec3(0.8, 0.94, 1.0) * (specular * 0.65 + band * side * 0.46), uEntrance);
     float a = clamp(mix(0.84, 1.0, max(F, side * 0.6)), 0.0, 1.0) * uFade;
     gl_FragColor = vec4(clamp(col, 0.0, 1.0) * a, a);
   }
@@ -102,14 +111,21 @@ function geometryFor(d: string, depth: number, bevel: number, low: boolean) {
 
 const srgb = (hex: string) => new THREE.Color(hex).convertLinearToSRGB();
 
-function Pieces({ state, layout, low, still }: { state: React.RefObject<StageState>; layout: Layout; low: boolean; still: boolean }) {
+function Pieces({ state, layout, low, still, entrance = false }: { state: React.RefObject<StageState>; layout: Layout; low: boolean; still: boolean; entrance?: boolean }) {
   const { size, invalidate } = useThree();
   const meshes = useRef<(THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial> | null)[]>([]);
   const built = useMemo(
     () =>
-      PIECES.map((p) => ({
-        p,
-        geometry: geometryFor(symbolPaths[p.path], p.depth, p.bevel, low),
+      PIECES.map((p) => {
+        const geometry = geometryFor(symbolPaths[p.path], p.depth * (entrance ? 2.45 : 1), p.bevel * (entrance ? 1.18 : 1), low);
+        const pivot = new THREE.Vector3();
+        if (entrance) {
+          geometry.computeBoundingBox();
+          geometry.boundingBox?.getCenter(pivot);
+          geometry.translate(-pivot.x, -pivot.y, -pivot.z);
+        }
+        return {
+        p, geometry, pivot,
         material: new THREE.ShaderMaterial({
           vertexShader: vertex,
           fragmentShader: fragment,
@@ -122,10 +138,11 @@ function Pieces({ state, layout, low, still }: { state: React.RefObject<StageSta
             uIri: { value: p.iri },
             uSweep: { value: -6 },
             uFade: { value: 1 },
+            uEntrance: { value: entrance ? 1 : 0 },
           },
         }),
-      })),
-    [low],
+      }; }),
+    [low, entrance],
   );
   useEffect(() => () => built.forEach((b) => { b.geometry.dispose(); b.material.dispose(); }), [built]);
 
@@ -142,7 +159,7 @@ function Pieces({ state, layout, low, still }: { state: React.RefObject<StageSta
     const k = still ? 1 : 1 - Math.exp(-delta * 14);
     m.p = m.p < 0 ? s.p : m.p + (s.p - m.p) * k;
     if (Math.abs(s.p - m.p) < 1e-4) m.p = s.p;
-    const shot = cameraAt(m.p, layout);
+    const shot = entrance ? entranceCameraAt(m.p, size.width / Math.max(1, size.height)) : cameraAt(m.p, layout);
     pos.set(...shot.pos);
     target.set(...shot.target);
     // A little parallax from the pointer on large screens (damped, zero at rest).
@@ -165,19 +182,34 @@ function Pieces({ state, layout, low, still }: { state: React.RefObject<StageSta
     const intro = Math.min(1, (frame.clock.elapsedTime - s.born) / 2.6);
     const sweepTarget = still ? 0.6 : intro < 1 ? -4.5 + intro * 9 : 4.5 - Math.min(1, m.p / 0.5) * 9.5;
     m.sweep += (sweepTarget - m.sweep) * (intro < 1 ? 1 : Math.min(1, delta * 4));
+    const spread = THREE.MathUtils.smoothstep(m.p, 0.025, 0.53);
+    const depth = THREE.MathUtils.smoothstep(m.p, 0.08, 0.62);
+    const portrait = size.width / Math.max(1, size.height) < 0.85;
+    const offsets = [[-2.65, 2.15, -3.2], [2.4, 0.6, 2.25], [-1.8, -2.35, -1.8], [2.1, -1.35, 3.15]] as const;
+    const angles = [[-0.60, -1.04, -0.24], [0.72, 0.92, 0.36], [0.92, -0.77, -0.40], [-0.74, 1.08, 0.34]] as const;
     meshes.current.forEach((mesh, i) => {
       if (!mesh) return;
+      if (entrance) {
+        const offset = offsets[i]!, angle = angles[i]!, piece = built[i]!;
+        const k = (D - piece.p.z) / D;
+        // Each solid turns about its own centre rather than about the centre of the whole logo.
+        mesh.position.set(piece.pivot.x * k + offset[0] * spread * (portrait ? .62 : 1),
+          piece.pivot.y * k + offset[1] * spread, piece.p.z + piece.pivot.z * k + offset[2] * depth);
+        mesh.rotation.set(angle[0] * spread, angle[1] * spread, angle[2] * spread);
+        mesh.scale.set(k, k, k * THREE.MathUtils.lerp(1 / 2.45, 1, depth));
+        mesh.renderOrder = 0;
+      }
       const u = mesh.material.uniforms;
       u.uSweep!.value = m.sweep;
       // Pieces the camera flies through fade before they cross the near plane.
       const dist = cam.position.distanceTo(mesh.position) - PIECES[i]!.radius;
-      u.uFade!.value = THREE.MathUtils.smoothstep(dist, 0.4, 2.2);
+      u.uFade!.value = THREE.MathUtils.smoothstep(dist, 0.4, 2.2) * (entrance ? 1 - THREE.MathUtils.smoothstep(m.p, 0.76, 1) : 1);
     });
   });
 
   return (
     <group>
-      {built.map(({ p, geometry, material }, i) => {
+      {built.map(({ p, geometry, material, pivot }, i) => {
         const k = (D - p.z) / D;
         return (
           <mesh
@@ -185,18 +217,36 @@ function Pieces({ state, layout, low, still }: { state: React.RefObject<StageSta
             ref={(el) => { meshes.current[i] = el as THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial> | null; }}
             geometry={geometry}
             material={material}
-            position={[0, 0, p.z]}
-            scale={k}
-            renderOrder={i}
+            position={[pivot.x * k, pivot.y * k, p.z + pivot.z * k]}
+            scale={entrance ? [k, k, k / 2.45] : k}
+            renderOrder={entrance ? 0 : i}
           />
         );
       })}
-      <ContactShadows position={[0, -2.75, -0.6]} scale={[16, 12]} far={6} blur={2.6} opacity={0.42} resolution={low ? 256 : 512} frames={1} color="#062a6b" />
+      {!entrance && <ContactShadows position={[0, -2.75, -0.6]} scale={[16, 12]} far={6} blur={2.6} opacity={0.42} resolution={low ? 256 : 512} frames={1} color="#062a6b" />}
     </group>
   );
 }
 
-export default function SymbolScene({ state, tier, layout, still, capture, onReady }: { state: React.RefObject<StageState>; tier: 'low' | 'high'; layout: Layout; still: boolean; capture?: boolean; onReady?: () => void }) {
+/** Signal only after a frame with the actual glass geometry has been rendered. */
+function EntranceFrameReady({ onReady }: { onReady?: () => void }) {
+  const callback = useRef(onReady);
+  const frames = useRef(0);
+  const sent = useRef(false);
+  const raf = useRef(0);
+  useEffect(() => { callback.current = onReady; }, [onReady]);
+  useEffect(() => () => { if (raf.current) cancelAnimationFrame(raf.current); }, []);
+  useFrame(({ gl, size }) => {
+    if (sent.current || size.width < 1 || size.height < 1 || gl.getContext().isContextLost()) return;
+    if (++frames.current < 2) return;
+    sent.current = true;
+    // R3F useFrame runs before rendering. The following animation frame is after this draw.
+    raf.current = requestAnimationFrame(() => { raf.current = 0; callback.current?.(); });
+  });
+  return null;
+}
+
+export default function SymbolScene({ state, tier, layout, still, capture, onReady, entrance = false }: { state: React.RefObject<StageState>; tier: 'low' | 'high'; layout: Layout; still: boolean; capture?: boolean; onReady?: () => void; entrance?: boolean }) {
   return (
     <Canvas
       dpr={tier === 'high' ? [1, 1.75] : [1, 1.5]}
@@ -204,10 +254,11 @@ export default function SymbolScene({ state, tier, layout, still, capture, onRea
       gl={{ antialias: true, alpha: true, premultipliedAlpha: true, powerPreference: 'high-performance', preserveDrawingBuffer: Boolean(capture) }}
       frameloop={still ? 'demand' : 'always'}
       flat
-      onCreated={() => onReady?.()}
+      onCreated={() => { if (!entrance) onReady?.(); }}
       aria-hidden
     >
-      <Pieces state={state} layout={layout} low={tier === 'low'} still={still} />
+      <Pieces state={state} layout={layout} low={tier === 'low'} still={still} entrance={entrance} />
+      {entrance && <EntranceFrameReady onReady={onReady} />}
     </Canvas>
   );
 }

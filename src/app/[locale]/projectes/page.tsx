@@ -37,7 +37,7 @@ export default async function WorkPage({ params }: { params: Promise<{ locale: L
                   </Link>
                 </div>
                 <div className="scene-parallax mx-auto max-w-6xl">
-                  <ProjectStage project={p} locale={locale} priority={i === 0} />
+                  <ProjectStage project={p} locale={locale} priority={i === 0} interactive />
                 </div>
               </article>
             ))}

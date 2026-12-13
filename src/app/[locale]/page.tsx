@@ -11,6 +11,8 @@ import { pageMetadata } from '@/lib/seo';
 import { CreativeShowcase } from '@/components/proto/creative-showcase';
 import { AudioDock } from '@/components/proto/audio-dock';
 import { CyborgShowcase } from '@/components/immersive/cyborg-showcase';
+import { LogoEntrance } from '@/components/immersive/logo-entrance';
+import { CaliuScrollShowcase } from '@/components/showcase/caliu-scroll-showcase';
 import { ProjectStage } from '@/components/showcase/project-stage';
 import { PlanSheet } from '@/components/pricing/plan-sheet';
 
@@ -31,6 +33,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
   const [web, ...custom] = services;
   return (
     <div className="agency-home">
+      <LogoEntrance locale={locale} />
       <AudioDock concept="home" ca={locale === 'ca'} />
       <CyborgShowcase
         locale={locale}
@@ -40,17 +43,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         }}
       />
       <CreativeShowcase locale={locale} />
-      <section className="container-site py-14 md:py-24" aria-labelledby="caliu-title">
-        <Link href="/carta" prefetch={false} className="caliu-card">
-          <span className="caliu-photo" aria-hidden />
-          <div className="caliu-card-copy">
-            <p className="text-sm font-semibold text-electric-ink">{locale === 'ca' ? 'Projecte de demostració · Restauració' : 'Proyecto de demostración · Restauración'}</p>
-            <h2 id="caliu-title">Caliu<span>.</span></h2>
-            <p className="max-w-[35ch] text-lg text-ink-soft">{locale === 'ca' ? 'Una carta de brasa que pots explorar, plat a plat, fins a preparar la teva comanda.' : 'Una carta de brasa que puedes explorar, plato a plato, hasta preparar tu pedido.'}</p>
-            <span className="caliu-open">{locale === 'ca' ? 'Obre la carta' : 'Abrir la carta'} <span aria-hidden>↗</span></span>
-          </div>
-        </Link>
-      </section>
+      <CaliuScrollShowcase locale={locale} />
 
       {/* Projects: one cinematic scene per real project (shown only when its real media exists). */}
       {work.length ? (
@@ -75,7 +68,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                     </Link>
                   </div>
                   <div className="scene-parallax">
-                    <ProjectStage project={p} locale={locale} />
+                    <ProjectStage project={p} locale={locale} interactive />
                   </div>
                 </article>
               ))}

@@ -92,6 +92,7 @@ export function CyborgShowcase({ locale, copy }: { locale: Locale; copy: HeroCop
     };
     const key = (event: KeyboardEvent) => {
       // Keyboard users can proceed without a pointer. No focus or keyboard trap.
+      if (html.dataset.skytopIntro === 'active') return;
       if (['Tab', 'Escape', 'PageDown', 'PageUp', 'ArrowDown', 'ArrowUp', 'Home', 'End', ' '].includes(event.key)) unlock();
     };
     canvas.addEventListener('pointerdown', touchStart, true);

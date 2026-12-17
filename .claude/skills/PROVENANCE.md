@@ -58,3 +58,7 @@ Installed with the official CLI: `npx skills@latest add coreyhaines31/marketings
 | copy-editing | coreyhaines31/marketingskills | 913b902 |
 | lead-magnets | coreyhaines31/marketingskills | 913b902 |
 | competitor-profiling | coreyhaines31/marketingskills | 913b902 |
+
+## Claude SEO (instal·lat 2026-12-17)
+
+Plugin de projecte (no hi ha còpia a `.claude/skills/`): declarat a `.claude/settings.json`, repo `AgriciDaniel/claude-seo`, etiqueta `v3.0.0` (MIT). Skills `claude-seo:*`; detall a `docs/claude-seo.md`.

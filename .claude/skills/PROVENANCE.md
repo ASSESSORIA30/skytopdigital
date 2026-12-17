@@ -25,3 +25,17 @@
 | content-strategy | coreyhaines31/marketingskills | 68882ca |
 | site-architecture | coreyhaines31/marketingskills | 68882ca |
 | schema | coreyhaines31/marketingskills | 68882ca |
+
+## UI UX Pro Max (installed 2026-12-17)
+
+Installed with the official CLI: `npx ui-ux-pro-max-cli@2.15.0 init --ai claude` (repo nextlevelbuilder/ui-ux-pro-max-skill, MIT, v2.15.0).
+
+| Skill | Source repo | Version |
+|---|---|---|
+| ui-ux-pro-max | nextlevelbuilder/ui-ux-pro-max-skill | 2.15.0 (npm `ui-ux-pro-max-cli`) |
+| design | nextlevelbuilder/ui-ux-pro-max-skill | 2.15.0 |
+| design-system | nextlevelbuilder/ui-ux-pro-max-skill | 2.15.0 |
+| ui-styling | nextlevelbuilder/ui-ux-pro-max-skill | 2.15.0 |
+| brand | nextlevelbuilder/ui-ux-pro-max-skill | 2.15.0 |
+| banner-design | nextlevelbuilder/ui-ux-pro-max-skill | 2.15.0 |
+| slides | nextlevelbuilder/ui-ux-pro-max-skill | 2.15.0 |

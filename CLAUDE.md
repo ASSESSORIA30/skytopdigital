@@ -25,3 +25,12 @@ Fes-la servir **sempre** abans de dissenyar, revisar o refer UI: web pública, C
 4. **Moviment immersiu amb disciplina:** GSAP (`@gsap/react`, ScrollTrigger) i R3F amb `prefers-reduced-motion` (estat final llegible), sense animar `width/height`, pausa fora de pantalla, `dpr` limitat i fallback estàtic al mòbil.
 5. **Responsiu i accessible:** proves a 375, 768, 1024 i 1440 px; contrast ≥ 4.5:1, focus visible, objectius tàctils ≥ 44 px. CRM i dashboards: densitat alta però llegible, taules i gràfics segons `--domain chart`.
 6. **Auditar no és modificar:** una auditoria visual només proposa canvis (document a `docs/`); el disseny no es toca sense aprovació.
+
+## Vendes — Marketing Skills i `sales-copilot`
+
+Skills de [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) a `.claude/skills/`, subagent `.claude/agents/sales-copilot.md`, playbook a `src/lib/sales/playbook/` i context per marca a `.agents/brands/<marca>/product-marketing.md`. Detall: [`docs/marketing-skills.md`](docs/marketing-skills.md).
+
+- Els missatges comercials són esborranys per a revisió humana: mai activar enviaments ni tocar `automation_settings` sense autorització explícita.
+- Correu i WhatsApp comercials només amb consentiment (o client actual i servei similar) i sempre amb baixa; la baixa mana sobre tot.
+- Primer contacte només a partir de senyals observats amb font; cap xifra, client ni preu inventat (els imports surten de `computeQuote`).
+- Escriure en l’idioma del client (català o castellà) i passar `lintMessage` abans de lliurar un esborrany.

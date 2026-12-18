@@ -39,3 +39,26 @@ Installed with the official CLI: `npx ui-ux-pro-max-cli@2.15.0 init --ai claude`
 | brand | nextlevelbuilder/ui-ux-pro-max-skill | 2.15.0 |
 | banner-design | nextlevelbuilder/ui-ux-pro-max-skill | 2.15.0 |
 | slides | nextlevelbuilder/ui-ux-pro-max-skill | 2.15.0 |
+
+## Marketing Skills — SkyTop Sales AI (installed 2026-12-17)
+
+Installed with the official CLI: `npx skills@latest add coreyhaines31/marketingskills -a claude-code -y --skill …` (MIT). Exact commit and hashes in `/skills-lock.json`. The eight marketing skills above (commit `68882ca`) were left untouched. Detail: [`docs/marketing-skills.md`](../../docs/marketing-skills.md).
+
+| Skill | Source repo | Commit |
+|---|---|---|
+| product-marketing | coreyhaines31/marketingskills | 913b902 |
+| prospecting | coreyhaines31/marketingskills | 913b902 |
+| cold-email | coreyhaines31/marketingskills | 913b902 |
+| emails | coreyhaines31/marketingskills | 913b902 |
+| sales-enablement | coreyhaines31/marketingskills | 913b902 |
+| revops | coreyhaines31/marketingskills | 913b902 |
+| offers | coreyhaines31/marketingskills | 913b902 |
+| customer-research | coreyhaines31/marketingskills | 913b902 |
+| marketing-psychology | coreyhaines31/marketingskills | 913b902 |
+| copy-editing | coreyhaines31/marketingskills | 913b902 |
+| lead-magnets | coreyhaines31/marketingskills | 913b902 |
+| competitor-profiling | coreyhaines31/marketingskills | 913b902 |
+
+## Claude SEO (instal·lat 2026-12-17)
+
+Plugin de projecte (no hi ha còpia a `.claude/skills/`): declarat a `.claude/settings.json`, repo `AgriciDaniel/claude-seo`, etiqueta `v3.0.0` (MIT). Skills `claude-seo:*`; detall a `docs/claude-seo.md`.

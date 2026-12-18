@@ -36,6 +36,32 @@ test('localized SEO: lang, canonical and hreflang', async ({ page }) => {
   await expect(page.locator('html')).toHaveAttribute('lang', 'es');
 });
 
+test('local and AI keyword targeting in both languages', async ({ page }) => {
+  const cases = [
+    { path: '/serveis/agents-ia', title: /Agència d’IA a Lleida/, faq: 'Què és WhatsApp IA per a empreses?' },
+    { path: '/es/servicios/agentes-ia', title: /Agencia de IA en Lleida/, faq: '¿Qué es WhatsApp IA para empresas?' },
+  ];
+  for (const c of cases) {
+    await page.goto(c.path);
+    await expect(page).toHaveTitle(c.title);
+    await expect(page.locator('summary', { hasText: c.faq })).toBeVisible();
+    // Visible NAP in the footer matches the LocalBusiness schema.
+    await expect(page.locator('footer address')).toContainText('Av. de les Garrigues, 21, local 1, 25001 Lleida');
+    const ld = await page.locator('script[type="application/ld+json"]').allTextContents();
+    const org = ld.map((t) => JSON.parse(t)).find((d) => d['@type'] === 'ProfessionalService');
+    expect(org.address.addressLocality).toBe('Lleida');
+    expect(org.address.postalCode).toBe('25001');
+  }
+});
+
+test('blog articles declare x-default and link to the related service', async ({ page }) => {
+  await page.goto('/insights/agents-ia-whatsapp-que-poden-fer');
+  const xd = await page.locator('link[rel="alternate"][hreflang="x-default"]').getAttribute('href');
+  expect(xd).toMatch(/\/insights\/agents-ia-whatsapp-que-poden-fer$/);
+  await page.getByRole('link', { name: /Agència d’IA a Lleida: agents i WhatsApp IA/ }).click();
+  await expect(page).toHaveURL(/\/serveis\/agents-ia$/);
+});
+
 test('language switcher keeps the equivalent page', async ({ page, isMobile }) => {
   test.skip(isMobile, 'switcher is identical on mobile');
   await page.goto('/serveis/agents-ia');

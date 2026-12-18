@@ -16,7 +16,7 @@
     "switchTo": "Llegir en català"
   },
   "footer": {
-    "tagline": "Webs premium, CRM a medida, automatizaciones y agentes de IA por cuota mensual.",
+    "tagline": "Agencia digital y de IA en Lleida: webs premium, CRM a medida, automatizaciones y agentes de IA por cuota mensual.",
     "services": "Servicios",
     "company": "Empresa",
     "legal": "Legal",
@@ -25,7 +25,8 @@
     "cookies": "Cookies",
     "terms": "Condiciones de suscripción",
     "rights": "© {year} SkyTopDigital. Precios sin IVA.",
-    "backToTop": "Volver arriba"
+    "backToTop": "Volver arriba",
+    "contact": "Contacto"
   },
   "price": {
     "from": "desde",

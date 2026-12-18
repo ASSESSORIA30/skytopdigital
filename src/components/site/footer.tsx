@@ -3,6 +3,7 @@ import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
 import { services } from '@/content/services';
 import { SkyLogo } from '@/components/brand/symbol';
+import { company } from '@/content/legal';
 
 export async function Footer() {
   const t = await getTranslations('common');
@@ -14,6 +15,12 @@ export async function Footer() {
         <div className="max-w-sm">
           <SkyLogo />
           <p className="mt-5 text-mist">{t('footer.tagline')}</p>
+          <address className="mt-5 text-sm not-italic text-mist">
+            <span className="sr-only">{t('footer.contact')}: </span>
+            SkyTopDigital · {company.street}, {company.postalCode} {company.city}
+            <br />
+            <a href={`mailto:${company.email}`} className="hover:text-ice">{company.email}</a>
+          </address>
           <Link href="/configurador" className="mt-6 inline-flex rounded-full border border-line-strong px-5 py-2.5 text-sm hover:border-cyan hover:text-cyan">
             {t('cta.configure')}
           </Link>

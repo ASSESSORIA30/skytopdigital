@@ -16,7 +16,10 @@ const NAV = [
   { href: '/nosaltres', key: 'about' },
 ] as const;
 
-export function Header() {
+/** For routes with localized slugs: slugMap[pathname][fromLocale][slug] = the same page's slug in the other locale. */
+export type SlugMap = Record<string, Record<Locale, Record<string, string>>>;
+
+export function Header({ slugMap = {} }: { slugMap?: SlugMap }) {
   const t = useTranslations('common.nav');
   const locale = useLocale() as Locale;
   const other: Locale = locale === 'ca' ? 'es' : 'ca';
@@ -57,6 +60,15 @@ export function Header() {
   }, [open]);
 
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  // Server-rendered fallback: translate the slug so the link never points to a page that doesn't exist.
+  // Prerendered pages report a concrete pathname ('/serveis/agentes-ia') and may report the localized
+  // segment, so match on the section and rebuild the route template.
+  const fallbackHref = () => {
+    const slug = typeof params.slug === 'string' ? params.slug : undefined;
+    const section = /^\/(serveis|servicios)\//.test(pathname) ? '/serveis/[slug]' : pathname.startsWith('/insights/') ? '/insights/[slug]' : '';
+    const translated = slug && section ? slugMap[section]?.[locale]?.[slug] : undefined;
+    return translated ? { pathname: section, params: { slug: translated } } : { pathname, params };
+  };
   const switchLabel = other === 'es' ? 'ES' : 'CA';
 
   const languageLink = alternates[other] ? (
@@ -65,7 +77,7 @@ export function Header() {
     </a>
   ) : (
     <Link
-      href={{ pathname, params } as any}
+      href={fallbackHref() as any}
       locale={other}
       hrefLang={other}
       lang={other}

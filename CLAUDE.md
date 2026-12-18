@@ -34,3 +34,12 @@ Skills de [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marke
 - Correu i WhatsApp comercials només amb consentiment (o client actual i servei similar) i sempre amb baixa; la baixa mana sobre tot.
 - Primer contacte només a partir de senyals observats amb font; cap xifra, client ni preu inventat (els imports surten de `computeQuote`).
 - Escriure en l’idioma del client (català o castellà) i passar `lintMessage` abans de lliurar un esborrany.
+
+## SEO — Claude SEO (plugin de projecte)
+
+Plugin [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) fixat a `v3.0.0` a `.claude/settings.json`; skills amb espai de noms `claude-seo:*`, sense substituir `seo-audit`, `ai-seo`, `schema`, `ui-ux-pro-max` ni cap altra. Detall i duplicitats: [`docs/claude-seo.md`](docs/claude-seo.md). Última auditoria: [`docs/seo-auditoria-2026-12.md`](docs/seo-auditoria-2026-12.md).
+
+- Auditar és només lectura: les propostes van a `docs/`; el disseny, el domini i els DNS no es toquen sense aprovació.
+- Cap volum de cerca, ressenya, client ni posició inventats; sense GSC/Bing, es diu que no hi ha dades.
+- Les fonts de pagament (DataForSEO, etc.) i les claus d'API queden apagades; només variables d'entorn de servidor.
+- Audit local: `SITE_LIVE=true npm run build` (robots és estàtic) i `CLAUDE_SEO_LOCAL_TARGETS=localhost:<port>`.

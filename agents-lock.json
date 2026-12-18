@@ -1,0 +1,67 @@
+{
+  "source": "https://github.com/wshobson/agents",
+  "license": "MIT",
+  "commit": "ec7a90c03fcb6a453bf79e14de611b23d04c1c53",
+  "agents": {
+    "wsh-backend-architect": {
+      "from": "plugins/backend-development/agents/backend-architect.md",
+      "upstreamSha256": "66598cd9077472e0d9a3406ea46635d12766defac27f84090f93c1903bcd3da2",
+      "sha256": "53c850b797cb7f6ffd65ce8e6b510df098175c11168acbb52d204b7aeab57370"
+    },
+    "wsh-architect-review": {
+      "from": "plugins/comprehensive-review/agents/architect-review.md",
+      "upstreamSha256": "09c9710a4d7f23acea644091cd757d391eb7f0be99210a51eb05bbc1c98c0c3b",
+      "sha256": "e3bdc1e41147f8f3f194572bda54d39d9f4e2a2a5a3fbc211ff6f66fad9f595a"
+    },
+    "wsh-ai-engineer": {
+      "from": "plugins/llm-application-dev/agents/ai-engineer.md",
+      "upstreamSha256": "3e337acbc20749df4cad66a968960f3aaec4c437b17d6ef2b2ea17cd63cd004c",
+      "sha256": "db1b883ae4b481668e66956d74681bdfd65c52dcd8bc50303f72c577f28486f2"
+    },
+    "wsh-debugger": {
+      "from": "plugins/incident-response/agents/debugger.md",
+      "upstreamSha256": "a90444e524687901eaaddb5e5b8f48ec75391f708e9008866884a3335244d3a8",
+      "sha256": "2206040340e9fc29aa876cb7d56253f74f88469820be3952bab104b2d2c5d78f"
+    },
+    "wsh-error-detective": {
+      "from": "plugins/error-debugging/agents/error-detective.md",
+      "upstreamSha256": "16bd1bcb56c93fc24deacf60c0e23e674ac3b7ddfc89c263e289b6e46a3c827a",
+      "sha256": "44199225b6df09feee09eed9d101ee9934d4c9aece1cfe50d6ea118ee0333158"
+    },
+    "wsh-test-automator": {
+      "from": "plugins/unit-testing/agents/test-automator.md",
+      "upstreamSha256": "439a44edf224638acaefd241258b6dc189b4f7ade5427ebc9d29b04e7f532017",
+      "sha256": "e1ea30b3f0f146e46629dc021e9e5973ddf9359437f8e25ba055abd95c0672d9"
+    },
+    "wsh-security-auditor": {
+      "from": "plugins/comprehensive-review/agents/security-auditor.md",
+      "upstreamSha256": "60cc935ebc0f3e651a88fbbf688202301cb3003be14a2e7dda58d6cb5bd38c56",
+      "sha256": "1484946ad4a62cf7b0cacacc55b1d912941c0da18fd78b2cd395cee213ffad52"
+    },
+    "wsh-backend-security-coder": {
+      "from": "plugins/backend-api-security/agents/backend-security-coder.md",
+      "upstreamSha256": "6cb40057bea051720e32abcef6680299c17ef648c4ec6f89f6c0dbc70750ba92",
+      "sha256": "1f2d6e8fdea485705fa3bf26b91e77b9c7783ce332b66422373288be229681c2"
+    },
+    "wsh-frontend-security-coder": {
+      "from": "plugins/frontend-mobile-security/agents/frontend-security-coder.md",
+      "upstreamSha256": "9b9220ea023280b772877c2dc31ec23f7bc5a190b0a400a5409eb5454cb68d86",
+      "sha256": "1dc761c5adb22b6d7eca8ee1b71495acbe192f0ca511a5d261187281c7997592"
+    },
+    "wsh-database-architect": {
+      "from": "plugins/database-design/agents/database-architect.md",
+      "upstreamSha256": "cada2f67ad4c0e6788007a8d0cef92ba333d88820cb0845e415c7a5d03151f4b",
+      "sha256": "4290a0c53a8e27868102d63c7eb6e26e04eb7c5024c6ef451a6a1fd654e1e1e9"
+    },
+    "wsh-database-optimizer": {
+      "from": "plugins/database-migrations/agents/database-optimizer.md",
+      "upstreamSha256": "fc3afa4b622ec767278e31ebd8fc2dfed4ba87cf3226683813ca52666d9f1855",
+      "sha256": "879451829bf111ba0ab5c70a90592e87e87d6e543c762484b29bf45cd9a404c8"
+    },
+    "wsh-deployment-engineer": {
+      "from": "plugins/cicd-automation/agents/deployment-engineer.md",
+      "upstreamSha256": "2ef346a4f85eec3e1ea48a61e96ef0b664ba9b862c7551b3a8a8f8936c31d172",
+      "sha256": "6deb45d712a1624b7093125fb964d760437d446ce937f10c6c2dbb450c278a26"
+    }
+  }
+}

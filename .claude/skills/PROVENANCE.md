@@ -62,3 +62,7 @@ Installed with the official CLI: `npx skills@latest add coreyhaines31/marketings
 ## Claude SEO (instal·lat 2026-12-17)
 
 Plugin de projecte (no hi ha còpia a `.claude/skills/`): declarat a `.claude/settings.json`, repo `AgriciDaniel/claude-seo`, etiqueta `v3.0.0` (MIT). Skills `claude-seo:*`; detall a `docs/claude-seo.md`.
+
+## Agents especialitzats (instal·lats 2026-12-18)
+
+12 agents `wsh-*` a `.claude/agents/` (no són skills), de `wshobson/agents`, commit `ec7a90c`, MIT. Selecció i hashes a `agents-lock.json`; detall a `docs/agents-especialitzats.md`.

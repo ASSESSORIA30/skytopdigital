@@ -71,7 +71,11 @@ Exemples:
 
 ## 5. Verificar en una sessió nova al núvol
 
-1. Sessió nova sobre la branca: `claude agents` ha de llistar els 12 `wsh-*` com a agents de projecte, més `sales-copilot`.
+1. Clonar la branca en un directori net i, dins, executar un torn mínim amb l'esdeveniment `init`:
+   ```bash
+   claude -p "ok" --output-format stream-json --verbose --max-turns 1 | grep '"subtype":"init"'
+   ```
+   El camp `agents` ha de contenir els 12 `wsh-*` i `sales-copilot` (comprovat el 2026-12-18 sobre un clon net: 13 de 20 agents totals; la resta són els integrats). `claude agents` **no** serveix: gestiona sessions en segon pla, no definicions.
 2. `npx vitest run src/lib/specialist-agents.test.ts` (16 proves).
 3. No cal instal·lar res ni confiar en cap plugin: són fitxers del repo.
 

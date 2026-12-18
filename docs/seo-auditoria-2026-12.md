@@ -1,7 +1,7 @@
 # Auditoria SEO tècnica i estratègia · SkyTopDigital 2.0
 
-Data: 2026-12-17 · Eina: Claude SEO `v3.0.0` (rastrejador, `agentic_check`) + Lighthouse 12 · Mètode: **només lectura**.
-No s'ha modificat cap pàgina, disseny, domini ni DNS. Les millores són **propostes** per aprovar.
+Data: 2026-12-17 (P0 aplicats 2026-12-18) · Eina: Claude SEO `v3.0.0` (rastrejador, `agentic_check`) + Lighthouse 12 · Mètode: **només lectura**.
+L'auditoria va ser de només lectura; les correccions P0 de §0 s'han aplicat després, sense tocar disseny, domini ni DNS. La resta són **propostes** per aprovar.
 
 **Abast i límits (honestedat de les dades)**
 - Auditat: la build de producció de la branca v2 (`SITE_LIVE=true`, 88 URL rastrejades, 0 errors de rastreig), servida en local. La web actual només s'ha llegit per comparar (títol, canònic, JSON-LD, `robots.txt`, `sitemap.xml`).
@@ -9,6 +9,21 @@ No s'ha modificat cap pàgina, disseny, domini ni DNS. Les millores són **propo
 - Lighthouse en local: la categoria SEO surt 92 perquè el canònic apunta a `skytopdigital.com` i no a `localhost` (artefacte de mesura, no un error). Rendiment, mòbil, entorn de proves, un sol mostreig: orientatiu.
 - No hi ha Chromium de rastreig renderitzat (host `cdn.playwright.dev` bloquejat); s'ha comprovat que el contingut principal arriba sense JavaScript (806 paraules a la home).
 - Visibilitat real a ChatGPT, Gemini i Perplexity: **no mesurable** sense eines de pagament o proves manuals; el que hi ha és la preparació tècnica (§5).
+
+## 0. Estat de les correccions P0 (2026-12-18)
+
+Aplicades a la mateixa PR, sense canvis de disseny (només contingut, enllaços i metadades). Verificat amb una build `SITE_LIVE=true`, 102 URL rastrejades (0 enllaços interns trencats, 0 cadenes de redirecció) i els 78 tests e2e (3 viewports).
+
+| # | Correcció | Com |
+|---|---|---|
+| 1 | Senyals locals de Lleida | Incorporat `89d2ff3` (`claude/seo-ia-lleida`) adaptat a v2: JSON-LD amb `PostalAddress`, `areaServed`, `email`, `knowsAbout`; NAP al peu (mateix disseny fosc de v2, bloc `<address>`); títol i descripció de la home amb Lleida; servei d'agents d'IA orientat a «agència IA a Lleida» i «WhatsApp IA per a empreses» amb FAQ; `llms.txt` amb adreça i servei en castellà; enllaç contextual article → servei i `x-default` als articles. **No** s'han portat els canvis estructurals de la branca antiga (3 serveis, peu clar, textos legals): v2 manté els seus 4 serveis, el seu peu i els seus legals. Els **H1 no canvien**: «Lleida» va a `title`, descripció, intro, FAQ i schema |
+| 2 | Domini canònic `www` | `SITE_URL` per defecte `https://www.skytopdigital.com`: canònics, hreflang, sitemap, `robots` i OG. **No s'ha tocat DNS.** Cal que `NEXT_PUBLIC_SITE_URL` a Vercel estigui **sense definir o igual a `www`** (si estigués a l'apex, ho sobreescriuria) |
+| 3 | 10 enllaços 404 del selector d'idioma | El selector renderitzat al servidor tradueix ara el *slug* (mapa servei/article generat al *layout*); abans només ho corregia JavaScript |
+| 4 | `robots.txt` en producció | Verificat: amb `SITE_LIVE=true` al build, `User-Agent: *` → `Allow: /` (només es tanquen `/admin`, `/api/`, àrea de client, propostes i accés) i `Sitemap: https://www…/sitemap.xml`. Prova automàtica (`src/app/robots.test.ts`): producció permet indexar i Googlebot, Bingbot, OAI-SearchBot, ChatGPT-User i PerplexityBot no queden bloquejats; fora de producció és `Disallow: /`. **Es manté el risc de build**: `SITE_LIVE=true` ha d'existir **en el build de Vercel** de producció |
+
+Dades legals: l'adreça i el correu públics (Av. de les Garrigues, 21, local 1, 25001 Lleida · hola@skytopdigital.com) vénen de la web actual i de la branca `claude/seo-ia-lleida`; la raó social, el NIF i les dades registrals continuen com a marcadors `[...]` (o `LEGAL_OWNER_NAME`/`LEGAL_OWNER_NIF`). **Cal que la propietat confirmi l'adreça** abans de publicar.
+
+Pendent (no P0): els P1–P3 següents, incloent la pàgina local `agencia-ia-lleida`.
 
 ## 1. Escala de classificació
 
@@ -130,4 +145,4 @@ Cada peça: `seo-content-brief` abans d'escriure, `copywriting` + `copy-editing`
 4. Pàgina `agencia-ia-lleida`, GBP i primers articles (§4, §7).
 5. Mesurar a 4 i 8 setmanes amb GSC i proves d'IA; re-rastrejar amb `seo-drift` contra aquesta base.
 
-Res d'això s'aplica sense aprovació. Cap pas contracta serveis de pagament.
+Els P0 de §0 estan aplicats i esperen revisió; la resta no s'aplica sense aprovació. Cap pas contracta serveis de pagament.

@@ -43,3 +43,10 @@ Plugin [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) fix
 - Cap volum de cerca, ressenya, client ni posició inventats; sense GSC/Bing, es diu que no hi ha dades.
 - Les fonts de pagament (DataForSEO, etc.) i les claus d'API queden apagades; només variables d'entorn de servidor.
 - Audit local: `SITE_LIVE=true npm run build` (robots és estàtic) i `CLAUDE_SEO_LOCAL_TARGETS=localhost:<port>`.
+
+## Agents especialitzats — wshobson/agents (12)
+
+Agents `wsh-*` a `.claude/agents/` (arquitectura, IA i automatització, depuració, proves, ciberseguretat, Supabase/BD, CI/CD), generats amb `scripts/sync-wshobson-agents.mjs` des de [wshobson/agents](https://github.com/wshobson/agents) (MIT, commit a `agents-lock.json`). Detall, selecció i descartats: [`docs/agents-especialitzats.md`](docs/agents-especialitzats.md).
+
+- Assessoren per defecte: mai desplegar, fusionar, fer push a `main`, executar SQL contra una base remota, contractar serveis ni tocar secrets.
+- No dupliquen Superpowers (mètode) ni Context7 (documentació) ni `sales-copilot`, `claude-seo:*` o `ui-ux-pro-max`. No editar els `wsh-*` a mà: es regeneren amb l'script.

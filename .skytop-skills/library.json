@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "library": ".claude/skill-library",
+  "indexes": {
+    "web-motion": {
+      "rows": [
+        [
+          "gsap-core",
+          "Official GSAP skill for the core API — gsap.to(), from(), fromTo(), easing, duration, stagger, defaults…"
+        ],
+        [
+          "gsap-frameworks",
+          "Official GSAP skill for Vue, Svelte, and other non-React frameworks — lifecycle, scoping selectors, cleanup…"
+        ],
+        [
+          "gsap-performance",
+          "Official GSAP skill for performance — prefer transforms, avoid layout thrashing, will-change, batching."
+        ],
+        [
+          "gsap-plugins",
+          "Official GSAP skill for GSAP plugins — registration, ScrollToPlugin, ScrollSmoother, Flip, Draggable…"
+        ],
+        [
+          "gsap-react",
+          "Official GSAP skill for React — useGSAP hook, refs, gsap.context(), cleanup."
+        ],
+        [
+          "gsap-scrolltrigger",
+          "Official GSAP skill for ScrollTrigger — scroll-linked animations, pinning, scrub, triggers."
+        ],
+        [
+          "gsap-timeline",
+          "Official GSAP skill for timelines — gsap.timeline(), position parameter, nesting, playback."
+        ],
+        [
+          "gsap-utils",
+          "Official GSAP skill for gsap.utils — clamp, mapRange, normalize, interpolate, random, snap, toArray, wrap…"
+        ],
+        [
+          "threejs-performance",
+          "Profile and optimize Three.js frame time, GPU workload, asset memory, and resource leaks."
+        ],
+        [
+          "threejs-r3f",
+          "Build or fix React Three Fiber scenes, Drei helpers, Suspense loading, events, and React lifecycle…"
+        ],
+        [
+          "threejs-shaders",
+          "Write and debug Three.js GLSL shaders, custom material effects, uniforms, and shader deformation."
+        ]
+      ]
+    }
+  },
+  "skills": {
+    "gsap-core": {
+      "index": "web-motion",
+      "sha256": "dfc8ba849fa8b81c8cc60964ee2a5fa8db4b2a2611801cf549a5b267b8284fa5"
+    },
+    "gsap-frameworks": {
+      "index": "web-motion",
+      "sha256": "25f2f1f85c3d7a6431623c50e894af58213cc96d4e6660564be80ca011b883f6"
+    },
+    "gsap-performance": {
+      "index": "web-motion",
+      "sha256": "4dd4382cad329927a248fbe55c426901f2bf4f5c598db6ef5ec38c19861b829f"
+    },
+    "gsap-plugins": {
+      "index": "web-motion",
+      "sha256": "328b52a98e9704c0349ba2cee23a6a92376c06b6b1fd3e60e5c20395b55e25e8"
+    },
+    "gsap-react": {
+      "index": "web-motion",
+      "sha256": "35fd08f2cbfc945f1a8cdd39e232882a19e27781a4043ee1bc71f65432f03389"
+    },
+    "gsap-scrolltrigger": {
+      "index": "web-motion",
+      "sha256": "c29c5a0fb1506a7f577fe68282eafc6df14b8d2b8ecd24f1f05836f5a0957b67"
+    },
+    "gsap-timeline": {
+      "index": "web-motion",
+      "sha256": "622140f48b7aa6bcf2f4d4c050b8fa20effa533688a1650854f5ffc1be169a0b"
+    },
+    "gsap-utils": {
+      "index": "web-motion",
+      "sha256": "d05b56284eea0118d481b8c673aff27cae66199282995bfe78315785f561002d"
+    },
+    "threejs-performance": {
+      "index": "web-motion",
+      "sha256": "063ea29b3ada42b145a2934562a028900cf97dcc08b1b98767561c85de0d6259"
+    },
+    "threejs-r3f": {
+      "index": "web-motion",
+      "sha256": "4eca6f00838a79b0ae6a836d189506bfc1ccef733d71cfd34dafea340fc81a95"
+    },
+    "threejs-shaders": {
+      "index": "web-motion",
+      "sha256": "0fbfc72b4ac3e5f23da14a375e1e3feec4825749bc914ea26c110ef5ea626b1a"
+    }
+  }
+}

@@ -15,7 +15,7 @@ Skill `ui-ux-pro-max` (i les seves companyes `design`, `design-system`, `ui-styl
 Fes-la servir **sempre** abans de dissenyar, revisar o refer UI: web pública, CRM/admin, dashboards, àrea de clients i vistes mòbils.
 
 1. **La marca mana.** Els tokens «ALTITUD» de `src/styles/globals.css` (blaus nit, elèctric/cian només com a llum, Archivo variable) i `brand/` tenen prioritat. Les paletes, fonts i estils que proposi el generador (`--design-system`) són referència, mai un substitut de la identitat.
-2. **Flux:** `ui-ux-pro-max` (regles UX, accessibilitat, checklist, `--stack nextjs|react|threejs`, `--domain gsap|ux|chart`) → `frontend-design` (direcció estètica pròpia) → skills `gsap-*` i `threejs-*` per implementar el moviment i el 3D → `web-design-guidelines` i `webapp-testing` per revisar.
+2. **Flux:** `ui-ux-pro-max` (regles UX, accessibilitat, checklist, `--stack nextjs|react|threejs`, `--domain gsap|ux|chart`) → `frontend-design` (direcció estètica pròpia) → skills `gsap-*` i `threejs-*` (sota demanda, índex `web-motion`) per implementar el moviment i el 3D → `web-design-guidelines` i `webapp-testing` per revisar.
    ```bash
    python3 .claude/skills/ui-ux-pro-max/scripts/search.py "<consulta>" --stack nextjs
    python3 .claude/skills/ui-ux-pro-max/scripts/search.py "<consulta>" --domain gsap

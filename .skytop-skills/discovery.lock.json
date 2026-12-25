@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "installed_at": "2026-12-25T00:24:03+00:00",
+  "registry_commit": "e52b72a",
+  "files": {
+    ".skytop-skills/discover.py": "31482801a9a6f1e20f19849b010332b7bbbc5cafa2c2282517cc4d4eab8db471",
+    ".skytop-skills/index.json": "916697248bef2d02e7ccbfe3ecab3c76cd44d61f6eaba4aeaf2e3a61982e9bcd",
+    ".claude/skills/skytop-find-skills/SKILL.md": "aedb4618ea622f14bd81a4adcb42945459cb650afb687a212f68edde17546e0e",
+    ".agents/skills/skytop-find-skills/SKILL.md": "aedb4618ea622f14bd81a4adcb42945459cb650afb687a212f68edde17546e0e"
+  },
+  "skill_dirs": [
+    ".claude/skills/skytop-find-skills",
+    ".agents/skills/skytop-find-skills"
+  ]
+}
